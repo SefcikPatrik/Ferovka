@@ -608,6 +608,38 @@
     }
   },
   {
+    "slug": "ford-c-max",
+    "file": "ford-c-max-analyza.html",
+    "name": "Ford C-Max",
+    "brand": "Ford",
+    "model": "C-Max",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Ford C-Max (druhá generácia 2011–2019, aj 7-miestny Grand C-Max) od 2 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 250 inzerátov (108 na bazoši, 78 na autobazar.eu, 64 na bazar.sk) – prezreli sme 88 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 145 rôznych áut zo Slovenska.",
+    "ads": 145,
+    "median": "5 499 €",
+    "r2": "83 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 96,
+      "total_count": 103,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 103,
+      "new_count": 7,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 5499,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:25:08"
+    }
+  },
+  {
     "slug": "ford-fiesta",
     "file": "ford-fiesta-analyza.html",
     "name": "Ford Fiesta",
@@ -1245,6 +1277,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:15:00"
+    }
+  },
+  {
+    "slug": "kia-xceed",
+    "file": "kia-xceed-analyza.html",
+    "name": "Kia XCeed",
+    "brand": "Kia",
+    "model": "XCeed",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Kia XCeed (2019–2025, bez nových áut z 2026) od 7 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 298 inzerátov (58 na bazoši, 161 na autobazar.eu, 79 na bazar.sk) – prezreli sme 76 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 181 rôznych áut zo Slovenska.",
+    "ads": 181,
+    "median": "18 950 €",
+    "r2": "91 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 81,
+      "total_count": 85,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 85,
+      "new_count": 4,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 19490,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T11:15:41"
     }
   },
   {
@@ -2141,6 +2205,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:11:33"
+    }
+  },
+  {
+    "slug": "suzuki-swift",
+    "file": "suzuki-swift-analyza.html",
+    "name": "Suzuki Swift",
+    "brand": "Suzuki",
+    "model": "Swift",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Suzuki Swift (tretia až piata generácia, 2010–2025, bez nových áut z 2026) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 184 inzerátov (53 na bazoši, 67 na autobazar.eu, 64 na bazar.sk) – prezreli sme 93 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 116 rôznych áut zo Slovenska.",
+    "ads": 116,
+    "median": "6 000 €",
+    "r2": "95 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 51,
+      "total_count": 54,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 54,
+      "new_count": 3,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 6300,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:24:36"
     }
   },
   {
@@ -6464,38 +6560,6 @@
     }
   },
   {
-    "slug": "ford-c-max",
-    "file": "ford-c-max-analyza.html",
-    "name": "Ford C-Max",
-    "brand": "Ford",
-    "model": "C-Max",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Ford C-Max (druhá generácia 2011–2019, aj 7-miestny Grand C-Max) od 2 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 252 inzerátov (107 na bazoši, 81 na autobazar.eu, 64 na bazar.sk) – prezreli sme 87 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 148 rôznych áut zo Slovenska.",
-    "ads": 148,
-    "median": "5 499 €",
-    "r2": "82 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 96,
-      "total_count": 103,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 103,
-      "new_count": 7,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 5499,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:25:08"
-    }
-  },
-  {
     "slug": "ford-fusion",
     "file": "ford-fusion-analyza.html",
     "name": "Ford Fusion",
@@ -7005,38 +7069,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T11:16:27"
-    }
-  },
-  {
-    "slug": "kia-xceed",
-    "file": "kia-xceed-analyza.html",
-    "name": "Kia XCeed",
-    "brand": "Kia",
-    "model": "XCeed",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Kia XCeed (2019–2025, bez nových áut z 2026) od 7 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 296 inzerátov (56 na bazoši, 158 na autobazar.eu, 82 na bazar.sk) – prezreli sme 75 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 175 rôznych áut zo Slovenska.",
-    "ads": 175,
-    "median": "19 490 €",
-    "r2": "91 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 81,
-      "total_count": 85,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 85,
-      "new_count": 4,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 19490,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T11:15:41"
     }
   },
   {
@@ -8381,38 +8413,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:46:57"
-    }
-  },
-  {
-    "slug": "suzuki-swift",
-    "file": "suzuki-swift-analyza.html",
-    "name": "Suzuki Swift",
-    "brand": "Suzuki",
-    "model": "Swift",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Suzuki Swift (tretia až piata generácia, 2010–2025, bez nových áut z 2026) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 184 inzerátov (51 na bazoši, 69 na autobazar.eu, 64 na bazar.sk) – prezreli sme 93 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 111 rôznych áut zo Slovenska.",
-    "ads": 111,
-    "median": "6 300 €",
-    "r2": "95 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 51,
-      "total_count": 54,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 54,
-      "new_count": 3,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 6300,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:24:36"
     }
   },
   {
