@@ -18,8 +18,9 @@ export function injectConsent(html, id = cookiebotId) {
   let out = html.replace(/<!-- cookie-consent -->[\s\S]*?<!-- \/cookie-consent -->/g, "");
   if (!id) return out;
   // parser-inserted (document.write while <head> is parsed): a script appended later loads but never shows the banner
-  const tag = `<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="${id}" data-blockingmode="manual" type="text/javascript"><\\/script>`;
-  const loader = `if(window.parent===window)document.write(${JSON.stringify(tag)});`;
+  const tag = `<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="${id}" data-blockingmode="manual" type="text/javascript"></script>`;
+  // "<\/" in the page source keeps the HTML parser from ending the outer <script> early; JS reads it as "</"
+  const loader = `if(window.parent===window)document.write(${JSON.stringify(tag).split("</").join("<\\/")});`;
   const block = `<!-- cookie-consent --><script data-cookieconsent="ignore">${GCM_DEFAULTS}${loader}</script><!-- /cookie-consent -->`;
   out = out.replace(/<head>/i, (m) => m + block);
   // our analytics follows the Cookiebot choice itself, Cookiebot must not hold it back

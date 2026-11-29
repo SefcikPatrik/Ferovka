@@ -53,11 +53,11 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
   const [modelSaved, setModel] = useState("");
   const [sort, setSort] = useState<Sort>("new");
 
-  // the filters survive a visit to an analysis and the way back (this tab only); restored after hydration
+  // the filters survive a visit to an analysis and closing the browser (localStorage); restored after hydration
   const [restored, setRestored] = useState(false);
   useEffect(() => {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(FILTERS_KEY) || "null");
+      const saved = JSON.parse(localStorage.getItem(FILTERS_KEY) || "null");
       if (saved && typeof saved === "object") {
         if (typeof saved.period === "string") setPeriod(saved.period as Period);
         if (typeof saved.brand === "string") setBrand(saved.brand);
@@ -72,7 +72,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
   useEffect(() => {
     if (!restored) return;
     try {
-      sessionStorage.setItem(FILTERS_KEY, JSON.stringify({ period, brand: brandSaved, model: modelSaved, sort }));
+      localStorage.setItem(FILTERS_KEY, JSON.stringify({ period, brand: brandSaved, model: modelSaved, sort }));
     } catch {
       /* the filters just won't be remembered */
     }
