@@ -96,6 +96,38 @@
     }
   },
   {
+    "slug": "audi-q3",
+    "file": "audi-q3-analyza.html",
+    "name": "Audi Q3",
+    "brand": "Audi",
+    "model": "Q3",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Audi Q3 (ojazdené 2015–2025, vrátane Sportback, bez nových áut z 2026) od 6 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 315 inzerátov (114 na bazoši, 116 na autobazar.eu, 85 na bazar.sk) – prezreli sme 73 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 168 rôznych áut zo Slovenska.",
+    "ads": 168,
+    "median": "22 500 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 101,
+      "total_count": 109,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 109,
+      "new_count": 8,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 22000,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T19:20:50"
+    }
+  },
+  {
     "slug": "audi-q5",
     "file": "audi-q5-analyza.html",
     "name": "Audi Q5",
@@ -701,6 +733,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:42:46"
+    }
+  },
+  {
+    "slug": "ford-puma",
+    "file": "ford-puma-analyza.html",
+    "name": "Ford Puma",
+    "brand": "Ford",
+    "model": "Puma",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Ford Puma (crossover 2019–2025, bez nových áut z 2026) od 7 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 186 inzerátov (20 na bazoši, 102 na autobazar.eu, 64 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 89 rôznych áut zo Slovenska.",
+    "ads": 89,
+    "median": "15 490 €",
+    "r2": "95 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 48,
+      "total_count": 52,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 52,
+      "new_count": 4,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 15495,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:19:47"
     }
   },
   {
@@ -2781,6 +2845,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:08:51"
+    }
+  },
+  {
+    "slug": "volvo-xc40",
+    "file": "volvo-xc40-analyza.html",
+    "name": "Volvo XC40",
+    "brand": "Volvo",
+    "model": "XC40",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Volvo XC40 (ojazdené 2018–2025, aj elektrické Recharge, bez nových áut z 2026) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 452 inzerátov (43 na bazoši, 203 na autobazar.eu, 206 na bazar.sk) – prezreli sme 56 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 140 rôznych áut zo Slovenska.",
+    "ads": 140,
+    "median": "22 250 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 86,
+      "total_count": 88,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 88,
+      "new_count": 2,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 22370,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:19:24"
     }
   },
   {
@@ -5728,38 +5824,6 @@
     }
   },
   {
-    "slug": "audi-q3",
-    "file": "audi-q3-analyza.html",
-    "name": "Audi Q3",
-    "brand": "Audi",
-    "model": "Q3",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Audi Q3 (ojazdené 2015–2025, vrátane Sportback, bez nových áut z 2026) od 6 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 318 inzerátov (122 na bazoši, 114 na autobazar.eu, 82 na bazar.sk) – prezreli sme 75 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 174 rôznych áut zo Slovenska.",
-    "ads": 174,
-    "median": "22 000 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 101,
-      "total_count": 109,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 109,
-      "new_count": 8,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 22000,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T19:20:50"
-    }
-  },
-  {
     "slug": "bmw-1",
     "file": "bmw-1-analyza.html",
     "name": "BMW 1",
@@ -6397,38 +6461,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T11:32:03"
-    }
-  },
-  {
-    "slug": "ford-puma",
-    "file": "ford-puma-analyza.html",
-    "name": "Ford Puma",
-    "brand": "Ford",
-    "model": "Puma",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Ford Puma (crossover 2019–2025, bez nových áut z 2026) od 7 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 184 inzerátov (18 na bazoši, 102 na autobazar.eu, 64 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 86 rôznych áut zo Slovenska.",
-    "ads": 86,
-    "median": "15 500 €",
-    "r2": "96 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 48,
-      "total_count": 52,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 52,
-      "new_count": 4,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 15495,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:19:47"
     }
   },
   {
@@ -8829,38 +8861,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T19:50:36"
-    }
-  },
-  {
-    "slug": "volvo-xc40",
-    "file": "volvo-xc40-analyza.html",
-    "name": "Volvo XC40",
-    "brand": "Volvo",
-    "model": "XC40",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Volvo XC40 (ojazdené 2018–2025, aj elektrické Recharge, bez nových áut z 2026) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 442 inzerátov (43 na bazoši, 200 na autobazar.eu, 199 na bazar.sk) – prezreli sme 56 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 141 rôznych áut zo Slovenska.",
-    "ads": 141,
-    "median": "22 490 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 86,
-      "total_count": 88,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 88,
-      "new_count": 2,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 22370,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:19:24"
     }
   },
   {
