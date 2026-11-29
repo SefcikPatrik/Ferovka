@@ -11,6 +11,12 @@ import { isFree } from "@/lib/access";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Google shows ~155 characters of a description – cut at a word boundary. */
+const shorten = (s: string, max = 158) => {
+  const t = s.replace(/\s+/g, " ").trim();
+  return t.length <= max ? t : t.slice(0, t.lastIndexOf(" ", max - 1)).replace(/[,;:–-]+$/, "") + "…";
+};
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -21,10 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getReport((await params).slug);
   if (!r) return {};
   const photo = photosFor(r)[0];
+  const title = `${r.name} – férová cena ojazdeného auta a výhodné ponuky`;
+  const description = shorten(
+    `${r.name} z druhej ruky: férová cena podľa roku, nájazdu a motora${r.ads ? ` z ${formatNum(r.ads)} inzerátov` : ""}, ` +
+      `najvýhodnejšie ponuky a podozrivo lacné autá na slovenskom trhu.`,
+  );
+  const url = `/analyza/${r.slug}/`;
   return {
-    title: `${r.name} – férové ceny`,
-    description: r.summary || `Prémiová analýza trhu ${r.name}: férové ceny, odporúčané ponuky a rebríček inzerátov.`,
-    openGraph: photo ? { images: [photo.src] } : undefined,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", url, title, description, ...(photo ? { images: [photo.src] } : {}) },
   };
 }
 
@@ -34,8 +47,34 @@ export default async function ReportPage({ params }: Props) {
   const src = `/reports/${r.file}`;
   const photos = photosFor(r);
   const free = isFree(r.slug);
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: `${r.name} – férová cena ojazdeného auta`,
+        description: r.summary || undefined,
+        datePublished: r.date,
+        dateModified: r.date,
+        inLanguage: "sk",
+        image: photos[0] ? `https://overauto.eu${photos[0].src}` : undefined,
+        mainEntityOfPage: `https://overauto.eu/analyza/${r.slug}/`,
+        author: { "@type": "Organization", name: "OverAuto", url: "https://overauto.eu/" },
+        publisher: { "@type": "Organization", name: "OverAuto", url: "https://overauto.eu/" },
+        isAccessibleForFree: free,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Analýzy", item: "https://overauto.eu/" },
+          { "@type": "ListItem", position: 2, name: r.name, item: `https://overauto.eu/analyza/${r.slug}/` },
+        ],
+      },
+    ],
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <header className="topbar viewer-bar">
         <div className="wrap">
           <Link href="/#analyzy" className="logo" aria-label="Späť na všetky analýzy">
@@ -110,6 +149,20 @@ export default async function ReportPage({ params }: Props) {
       ) : (
         <LockedReport src={src} title={`Analýza ${r.name}`} name={r.name} />
       )}
+      <section className="about-report" aria-labelledby="about-title">
+        <div className="wrap">
+          <h2 id="about-title">Ako sme analyzovali ceny – {r.name}</h2>
+          {r.summary && <p>{r.summary}</p>}
+          <p>
+            Férovú cenu počítame pre každé auto zvlášť podľa roku výroby, nájazdu, motora, prevodovky a karosérie z
+            porovnania so všetkými podobnými inzerátmi na slovenskom trhu. Ponuky výrazne pod férovou cenou prečítame a
+            upozorníme na podozrivé – napríklad stočené kilometre, havarované autá alebo ceny len pri financovaní.
+          </p>
+          <p>
+            <Link href="/#analyzy">Analýzy ďalších modelov →</Link>
+          </p>
+        </div>
+      </section>
       <FeedbackForm context={`/analyza/${r.slug}/`} />
     </>
   );

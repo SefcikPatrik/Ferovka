@@ -7,6 +7,28 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.overauto.eu"
+        }
+      ],
+      "destination": "https://overauto.eu/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ferovka-nine.vercel.app"
+        }
+      ],
+      "destination": "https://overauto.eu/:path*",
+      "permanent": true
+    },
+    {
       "source": "/analyza/octavia-combi/",
       "destination": "/analyza/skoda-octavia/",
       "permanent": true

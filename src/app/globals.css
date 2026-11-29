@@ -543,3 +543,9 @@ section#analyzy { padding: 72px 24px 40px; }
 .verdict .pick-row strong { font-family: var(--font-display), var(--font-sans), sans-serif; font-size: 18px; }
 .verdict .pick-fair { font-size: 13px; color: var(--text-2); }
 .verdict .pick-disc { margin-left: auto; font-size: 13px; font-weight: 700; color: #1E4ED8; background: #EEF2FD; padding: 2px 8px; border-radius: 999px; }
+
+/* SEO text under an analysis */
+.about-report { padding: 40px 0 8px; }
+.about-report .wrap { max-width: 860px; }
+.about-report h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 12px; }
+.about-report p { color: #4a524d; line-height: 1.65; margin: 0 0 12px; }
