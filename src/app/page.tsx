@@ -222,7 +222,6 @@ export default function Home() {
         <section className="oa-dark">
           <div className="wrap oa-final">
             <h2>Neprepláť ojazdenca.</h2>
-            <p>{FREE_SLUGS.length} analýz máš zadarmo, bez registrácie.</p>
             <a href="#analyzy">Pozrieť analýzy</a>
           </div>
         </section>
