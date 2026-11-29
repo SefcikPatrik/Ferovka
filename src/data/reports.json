@@ -448,6 +448,38 @@
     }
   },
   {
+    "slug": "citroen-c4-picasso",
+    "file": "citroen-c4-picasso-analyza.html",
+    "name": "Citroën C4 Picasso",
+    "brand": "Citroën",
+    "model": "C4 Picasso",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Citroën C4 Picasso (druhá generácia 2013–2022, aj 7-miestny Grand Picasso a C4 SpaceTourer) od 2 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 1 437 inzerátov (134 na bazoši, 1 191 na autobazar.eu, 112 na bazar.sk) – prezreli sme 19 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 178 rôznych áut zo Slovenska.",
+    "ads": 178,
+    "median": "6 150 €",
+    "r2": "76 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 84,
+      "total_count": 200,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 200,
+      "new_count": 116,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9500,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T19:49:09"
+    }
+  },
+  {
     "slug": "cupra-formentor",
     "file": "cupra-formentor-analyza.html",
     "name": "Cupra Formentor",
@@ -1117,6 +1149,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:35:52"
+    }
+  },
+  {
+    "slug": "hyundai-ix20",
+    "file": "hyundai-ix20-analyza.html",
+    "name": "Hyundai ix20",
+    "brand": "Hyundai",
+    "model": "ix20",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Hyundai ix20 (2010–2019) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 86 inzerátov (29 na bazoši, 30 na autobazar.eu, 27 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 55 rôznych áut zo Slovenska.",
+    "ads": 55,
+    "median": "5 990 €",
+    "r2": "84 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 50,
+      "total_count": 53,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 53,
+      "new_count": 3,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 5990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:39:57"
     }
   },
   {
@@ -2013,6 +2077,38 @@
       "seen_median": 7500,
       "seen_price_count": 381,
       "last_observed_at": "2026-11-29T14:46:43"
+    }
+  },
+  {
+    "slug": "opel-meriva",
+    "file": "opel-meriva-analyza.html",
+    "name": "Opel Meriva",
+    "brand": "Opel",
+    "model": "Meriva",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Opel Meriva (druhá generácia Meriva B, 2010–2017) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 159 inzerátov (42 na bazoši, 53 na autobazar.eu, 64 na bazar.sk) – prezreli sme 79 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 68 rôznych áut zo Slovenska.",
+    "ads": 68,
+    "median": "4 900 €",
+    "r2": "79 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 50,
+      "total_count": 51,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 51,
+      "new_count": 1,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 4800,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:58:27"
     }
   },
   {
@@ -6624,38 +6720,6 @@
     }
   },
   {
-    "slug": "citroen-c4-picasso",
-    "file": "citroen-c4-picasso-analyza.html",
-    "name": "Citroën C4 Picasso",
-    "brand": "Citroën",
-    "model": "C4 Picasso",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Citroën C4 Picasso (druhá generácia 2013–2022, aj 7-miestny Grand Picasso a C4 SpaceTourer) od 2 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 1 459 inzerátov (138 na bazoši, 1 208 na autobazar.eu, 113 na bazar.sk) – prezreli sme 20 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 182 rôznych áut zo Slovenska.",
-    "ads": 182,
-    "median": "6 075 €",
-    "r2": "80 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 84,
-      "total_count": 200,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 200,
-      "new_count": 116,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9500,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T19:49:09"
-    }
-  },
-  {
     "slug": "citroen-c5-aircross",
     "file": "citroen-c5-aircross-analyza.html",
     "name": "Citroën C5 Aircross",
@@ -7101,38 +7165,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T19:23:04"
-    }
-  },
-  {
-    "slug": "hyundai-ix20",
-    "file": "hyundai-ix20-analyza.html",
-    "name": "Hyundai ix20",
-    "brand": "Hyundai",
-    "model": "ix20",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Hyundai ix20 (2010–2019) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 86 inzerátov (33 na bazoši, 28 na autobazar.eu, 25 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 58 rôznych áut zo Slovenska.",
-    "ads": 58,
-    "median": "5 990 €",
-    "r2": "88 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 50,
-      "total_count": 53,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 53,
-      "new_count": 3,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 5990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:39:57"
     }
   },
   {
@@ -7997,38 +8029,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T20:06:25"
-    }
-  },
-  {
-    "slug": "opel-meriva",
-    "file": "opel-meriva-analyza.html",
-    "name": "Opel Meriva",
-    "brand": "Opel",
-    "model": "Meriva",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Opel Meriva (druhá generácia Meriva B, 2010–2017) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 170 inzerátov (46 na bazoši, 60 na autobazar.eu, 64 na bazar.sk) – prezreli sme 79 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 72 rôznych áut zo Slovenska.",
-    "ads": 72,
-    "median": "4 850 €",
-    "r2": "78 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 50,
-      "total_count": 51,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 51,
-      "new_count": 1,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 4800,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:58:27"
     }
   },
   {
