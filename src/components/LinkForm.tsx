@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type Item = { slug: string; name: string; brand: string; model: string };
@@ -12,13 +13,11 @@ type Hit = { slug: string; name: string; date: string | null; locked: boolean; a
 type Result =
   | { kind: "invalid" }
   | { kind: "loading" }
-  | { kind: "found"; hits: Hit[] }
+  | { kind: "found"; hit: Hit }
   | { kind: "missing"; item?: Item; unsupported?: boolean; offline?: boolean };
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const eur = (n: number) => `${Math.round(n).toLocaleString("sk-SK")} €`;
-const fmtDate = (d: string | null) => (d ? d.split("-").reverse().map(Number).join(". ") : "");
 
 /** The model analysis whose brand and model both appear in the ad's address (bazoš and most portals put them in the URL). */
 function matchModel(url: string, items: Item[]): Item | undefined {
@@ -38,65 +37,10 @@ function matchModel(url: string, items: Item[]): Item | undefined {
   return best;
 }
 
-function HitCard({ h }: { h: Hit }) {
-  const a = h.ad;
-  const facts = [a.year, a.km ? `${a.km.toLocaleString("sk-SK")} km` : null, a.engine, a.trim ? `výbava ${a.trim}` : null].filter(Boolean);
-  const d = a.discount ?? 0;
-  return (
-    <div className="lookup-hit">
-      <p className="lookup-head">
-        ✓ Tento inzerát máme v analýze <strong>{h.name}</strong>
-        {h.date && <> (údaje z {fmtDate(h.date)})</>}
-      </p>
-      <p className="lookup-title">
-        <a href={a.url} target="_blank" rel="noopener">
-          {a.title}
-        </a>
-        {a.pick && <span className="pill signal">odporúčaná ponuka</span>}
-      </p>
-      <p className="lookup-facts">{facts.join(" · ")}</p>
-      {h.locked ? (
-        <p className="lookup-locked">
-          Cena v inzeráte <strong>{eur(a.price)}</strong>. Férovú cenu tohto auta a jeho porovnanie s trhom nájdeš v prémiovej analýze{" "}
-          <Link href={`/analyza/${h.slug}/`}>{h.name} →</Link>
-        </p>
-      ) : (
-        <>
-          <div className="lookup-nums">
-            <div>
-              <span className="k">Cena v inzeráte</span>
-              <span className="v">{eur(a.price)}</span>
-            </div>
-            <div>
-              <span className="k">Férová cena</span>
-              <span className="v">{eur(a.fair ?? 0)}</span>
-            </div>
-            <div className={d >= 0 ? "good" : "bad"}>
-              <span className="k">{d >= 0 ? "Lacnejšie ako trh" : "Drahšie ako trh"}</span>
-              <span className="v">
-                {Math.abs(d).toLocaleString("sk-SK")} % {d >= 0 ? "pod trhom" : "nad trhom"}
-              </span>
-            </div>
-          </div>
-          {a.verdict && <p className="lookup-verdict">Hodnotenie: {a.verdict}</p>}
-          {!!a.flags?.length && (
-            <ul className="lookup-flags">
-              {a.flags.map((f) => (
-                <li key={f}>⚠ {f}</li>
-              ))}
-            </ul>
-          )}
-          <Link className="lookup-go" href={`/analyza/${h.slug}/`}>
-            Porovnať s ostatnými autami v analýze {h.name} →
-          </Link>
-        </>
-      )}
-    </div>
-  );
-}
 
 /** "Is my ad in your analyses?" – looks the ad up in the index of every rated ad (api/inzerat.js). */
 export default function LinkForm({ items }: { items: Item[] }) {
+  const router = useRouter();
   const [result, setResult] = useState<Result | null>(null);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -113,7 +57,11 @@ export default function LinkForm({ items }: { items: Item[] }) {
       if (r.status === 400) return setResult({ kind: "missing", item, unsupported: true });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
-      setResult(j.found ? { kind: "found", hits: j.results } : { kind: "missing", item });
+      if (!j.found) return setResult({ kind: "missing", item });
+      // found: straight to the ranking of that analysis, filtered to this ad (ReportFrame + report-filters.js)
+      const hit: Hit = j.results[0];
+      setResult({ kind: "found", hit });
+      router.push(`/analyza/${hit.slug}/?inzerat=${encodeURIComponent(j.key)}`);
     } catch {
       setResult({ kind: "missing", item, offline: true });
     }
@@ -121,15 +69,15 @@ export default function LinkForm({ items }: { items: Item[] }) {
 
   return (
     <form id="inzerat" className="oa-start oa-lookup" onSubmit={submit} noValidate>
-      <label htmlFor="link">Alebo vlož odkaz na inzerát a zisti, či ho máme v analýze</label>
+      <label htmlFor="link">Alebo vlož odkaz na inzerát – nájdeme ho v našich analýzach</label>
       <div className="row">
         <input id="link" name="link" type="url" inputMode="url" autoComplete="off" placeholder="https://auto.bazos.sk/inzerat/…" />
         <button type="submit" className="secondary" data-analytics-action="ad_lookup" disabled={result?.kind === "loading"}>
-          {result?.kind === "loading" ? "Hľadám…" : "Overiť inzerát"}
+          {result?.kind === "loading" ? "Hľadám…" : "Nájsť inzerát"}
         </button>
       </div>
       {result === null && (
-        <p className="hint">Inzeráty z bazoša, autobazar.eu a bazar.sk. Uvidíš férovú cenu auta a o koľko je pod trhom alebo nad ním.</p>
+        <p className="hint">Inzeráty z bazoša, autobazar.eu a bazar.sk. Ak ho máme, otvoríme ho priamo v rebríčku analýzy s férovou cenou.</p>
       )}
       {result?.kind === "invalid" && (
         <p className="notice" role="alert">
@@ -137,11 +85,9 @@ export default function LinkForm({ items }: { items: Item[] }) {
         </p>
       )}
       {result?.kind === "found" && (
-        <div role="status">
-          {result.hits.map((h) => (
-            <HitCard key={h.slug} h={h} />
-          ))}
-        </div>
+        <p className="notice" role="status">
+          ✓ Inzerát máme v analýze {result.hit.name} – otváram ho v rebríčku…
+        </p>
       )}
       {result?.kind === "missing" && (
         <p className="notice" role="status">

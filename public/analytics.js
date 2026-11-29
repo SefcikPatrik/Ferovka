@@ -6,6 +6,9 @@
   const id = window.FEROVKA_ANALYTICS_CONFIG?.measurementId || "";
   const embedded = window.parent !== window;
   const enabled = /^G-[A-Z0-9]{6,20}$/.test(id) && location.protocol === "https:";
+  // Cookiebot (consent.cookiebot.com, loaded before this script) owns the consent choice when present;
+  // the page then also sets the Google Consent Mode defaults itself and our own banner is not shown.
+  const cookiebot = !!document.getElementById?.("Cookiebot");
   let consent = "denied", lastPage = null, started = false;
   let panel, settings;
   const filterNames = {
@@ -32,7 +35,7 @@
     if (started) return;
     started = true;
     window.gtag = gtag;
-    gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    if (!cookiebot) gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     gtag("consent", "update", { analytics_storage: "granted" });
     gtag("js", new Date());
     gtag("config", id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
@@ -75,10 +78,10 @@
     } else return;
     track("listing_click", { report_slug: reportSlug(), portal, listing_id: listingId, placement });
   }
-  function setConsent(value) {
+  function setConsent(value, persist = !cookiebot) {
     if (embedded) { parentApi()?.setConsent(value); return; }
     consent = value === "granted" ? "granted" : "denied";
-    try { localStorage.setItem(KEY, consent); } catch { /* preference remains valid for this page */ }
+    if (persist) try { localStorage.setItem(KEY, consent); } catch { /* preference remains valid for this page */ }
     window["ga-disable-" + id] = consent !== "granted";
     if (consent === "granted") {
       if (started) gtag("consent", "update", { analytics_storage: "granted" });
@@ -148,6 +151,17 @@
     if (["light", "dark"].includes(event.detail)) track("theme_change", { theme: event.detail });
   });
   if (embedded || !enabled) return;
+
+  if (cookiebot) {
+    // Statistics consent from Cookiebot drives Google Analytics; Cookiebot shows its own banner and settings.
+    const sync = () => {
+      const granted = !!window.Cookiebot?.consent?.statistics;
+      if ((granted ? "granted" : "denied") !== consent) setConsent(granted ? "granted" : "denied", false);
+    };
+    for (const name of ["CookiebotOnConsentReady", "CookiebotOnAccept", "CookiebotOnDecline"]) window.addEventListener(name, sync);
+    if (window.Cookiebot?.hasResponse) sync();
+    return;
+  }
 
   // Load Google only after consent; clicks made beforehand are never queued or replayed.
   let saved;

@@ -13,6 +13,7 @@ const STALE_DAYS = 30; // "Staršie údaje" – ceny na trhu sa medzitým zmenil
 
 type Period = "" | "7" | "30" | "old" | `d:${string}`;
 type Sort = "new" | "old" | "name";
+const FILTERS_KEY = "oa-catalog-filters";
 
 const ageDays = (iso: string, now: number) => Math.floor((now - new Date(`${iso}T00:00:00`).getTime()) / DAY);
 
@@ -48,15 +49,42 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
   const lockedCount = all.length - all.filter((r) => isFree(r.slug)).length;
 
   const [period, setPeriod] = useState<Period>("");
-  const [brand, setBrand] = useState("");
-  const [model, setModel] = useState("");
+  const [brandSaved, setBrand] = useState("");
+  const [modelSaved, setModel] = useState("");
   const [sort, setSort] = useState<Sort>("new");
+
+  // the filters survive a visit to an analysis and closing the browser (localStorage); restored after hydration
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(FILTERS_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        if (typeof saved.period === "string") setPeriod(saved.period as Period);
+        if (typeof saved.brand === "string") setBrand(saved.brand);
+        if (typeof saved.model === "string") setModel(saved.model);
+        if (saved.sort === "new" || saved.sort === "old" || saved.sort === "name") setSort(saved.sort);
+      }
+    } catch {
+      /* no storage – start with the defaults */
+    }
+    setRestored(true);
+  }, []);
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      localStorage.setItem(FILTERS_KEY, JSON.stringify({ period, brand: brandSaved, model: modelSaved, sort }));
+    } catch {
+      /* the filters just won't be remembered */
+    }
+  }, [restored, period, brandSaved, modelSaved, sort]);
 
   const brands = useMemo(() => [...new Set(reports.map((r) => r.brand))].sort((a, b) => a.localeCompare(b, "sk")), [reports]);
   const models = useMemo(
-    () => [...new Set(reports.filter((r) => !brand || r.brand === brand).map((r) => r.model))].sort((a, b) => a.localeCompare(b, "sk")),
-    [reports, brand],
+    () => [...new Set(reports.filter((r) => !brands.includes(brandSaved) || r.brand === brandSaved).map((r) => r.model))].sort((a, b) => a.localeCompare(b, "sk")),
+    [reports, brands, brandSaved],
   );
+  const brand = brands.includes(brandSaved) ? brandSaved : "";
+  const model = models.includes(modelSaved) ? modelSaved : "";
   const dates = useMemo(() => [...new Set(reports.map((r) => r.date))].sort().reverse(), [reports]);
 
   const shown = reports

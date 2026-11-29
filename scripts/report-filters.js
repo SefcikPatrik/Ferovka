@@ -120,7 +120,18 @@
   // --- filtering --------------------------------------------------------------------------------------------------
   const val = (id) => ($(id) ? $(id).value : "");
   const num = (id) => { const v = parseFloat(val(id)); return Number.isFinite(v) ? v : null; };
+  // ?inzerat=<id>: the home page lookup ("je tvoj inzerát v analýze?") – show only that ad until the visitor clears it
+  let focus = null;
+  try { focus = new URLSearchParams(location.search).get("inzerat"); } catch { /* no URL */ }
+  if (focus && !ALL.some((d) => String(d.id) === focus || (d.also_listed || []).some((a) => String(a.id) === focus))) focus = null;
+  const isFocus = (d) => String(d.id) === focus || (d.also_listed || []).some((a) => String(a.id) === focus);
+  if (focus) {
+    box.insertAdjacentHTML("afterbegin", `<div class="fv-focus">Zobrazujeme inzerát, ktorý si hľadal. <button type="button" id="fvFocusOff" class="fv-reset">Zobraziť všetky inzeráty</button></div>`);
+    document.head.insertAdjacentHTML("beforeend", "<style>.fv-focus{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#EEF2FD;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-weight:600}</style>");
+    $("fvFocusOff").addEventListener("click", () => { focus = null; box.querySelector(".fv-focus")?.remove(); apply(); });
+  }
   function matches(d) {
+    if (focus && !isFocus(d)) return false;
     const yf = num("fvYearFrom"), yt = num("fvYearTo"), pmin = num("fvPriceMin"), pmax = num("fMax"), km = num("fvKm"), disc = num("fvDisc");
     const fuel = val("fvFuel"), grp = val("fvGroup"), q = norm(val("fvText")).trim();
     if (yf != null && !(d.year >= yf)) return false;

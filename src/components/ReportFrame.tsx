@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Shows a standalone HTML report in an iframe that grows to the report's full height,
@@ -8,6 +8,13 @@ import { useEffect, useRef } from "react";
  */
 export default function ReportFrame({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  // ?inzerat=<id> (home page lookup) goes on to the report, which then shows only that ad in its ranking
+  // (decided in the browser before the frame loads, so a big report is not loaded twice)
+  const [frameSrc, setFrameSrc] = useState<string | null>(null);
+  useEffect(() => {
+    const ad = new URLSearchParams(window.location.search).get("inzerat");
+    setFrameSrc(ad ? `${src}?inzerat=${encodeURIComponent(ad)}` : src);
+  }, [src]);
 
   useEffect(() => {
     const frame = ref.current;
@@ -34,6 +41,11 @@ export default function ReportFrame({ src, title }: { src: string; title: string
       // links to ads open in a new tab, not inside the frame
       doc.querySelectorAll("a[href^='http']").forEach((a) => a.setAttribute("target", "_blank"));
       fit();
+      // looked-up ad: scroll the page to the ranking that now shows it
+      if (new URLSearchParams(frame.contentWindow?.location.search ?? "").get("inzerat")) {
+        const target = doc.getElementById("filtre") ?? doc.getElementById("tbl");
+        if (target) setTimeout(() => window.scrollTo({ top: frame.getBoundingClientRect().top + window.scrollY + target.getBoundingClientRect().top - 90, behavior: "smooth" }), 150);
+      }
       observer?.disconnect();
       observer = new ResizeObserver(fit);
       observer.observe(doc.body);
@@ -47,7 +59,8 @@ export default function ReportFrame({ src, title }: { src: string; title: string
       window.removeEventListener("themechange", applyTheme);
       observer?.disconnect();
     };
-  }, []);
+  }, [frameSrc]);
 
-  return <iframe ref={ref} src={src} title={title} className="report-frame" />;
+  if (!frameSrc) return <div className="report-frame" aria-busy="true" />;
+  return <iframe ref={ref} src={frameSrc} title={title} className="report-frame" />;
 }

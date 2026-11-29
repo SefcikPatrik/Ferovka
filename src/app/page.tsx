@@ -5,6 +5,7 @@ import LinkForm from "@/components/LinkForm";
 import ReportGrid from "@/components/ReportGrid";
 import AccountLink from "@/components/AccountLink";
 import FeedbackForm from "@/components/FeedbackForm";
+import WhenLocked from "@/components/WhenLocked";
 import { FREE_SLUGS, isFree } from "@/lib/access";
 import { allPhotos, getReport, reports, sample as homeSample } from "@/lib/reports";
 
@@ -38,7 +39,9 @@ export default function Home() {
           <nav className="oa-nav" aria-label="Hlavná navigácia">
             <a href="#ako">Ako to funguje</a>
             <a href="#co">Čo dostaneš</a>
-            <a href="#cennik">Cenník</a>
+            <WhenLocked>
+              <a href="#cennik">Cenník</a>
+            </WhenLocked>
             <a href="#start" className="nav-cta">
               Vybrať model
             </a>
@@ -173,6 +176,8 @@ export default function Home() {
           </ul>
         </section>
 
+        {/* cenník len keď sú analýzy zamknuté (počas promo allFreeUntil je skrytý) */}
+        <WhenLocked>
         <section id="cennik" className="wrap oa-section">
           <h2>Cenník</h2>
           <div className="oa-prices">
@@ -201,6 +206,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        </WhenLocked>
 
         <section aria-label="Čo nevieme" className="wrap oa-honest">
           <div className="in">
