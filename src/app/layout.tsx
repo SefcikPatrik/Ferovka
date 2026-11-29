@@ -39,13 +39,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {consent.cookiebotId && (
           <>
-            {/* Google Consent Mode defaults, then the Cookiebot banner – both must come first (src/data/consent.json) */}
+            {/* Google Consent Mode defaults, then the Cookiebot banner (src/data/consent.json). Blocking mode "manual":
+                "auto" rewrites scripts before React hydrates (error 418) and React then drops the banner.
+                Google Analytics waits for the statistics consent itself (public/analytics.js). */}
             <script data-cookieconsent="ignore" dangerouslySetInnerHTML={{ __html: consent.gcmDefaults }} />
             <script
               id="Cookiebot"
               src="https://consent.cookiebot.com/uc.js"
               data-cbid={consent.cookiebotId}
-              data-blockingmode="auto"
+              data-blockingmode="manual"
               type="text/javascript"
             />
           </>

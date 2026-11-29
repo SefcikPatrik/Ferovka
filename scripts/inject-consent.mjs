@@ -19,7 +19,7 @@ export function injectConsent(html, id = cookiebotId) {
   if (!id) return out;
   const loader =
     `if(window.parent===window)(function(){var s=document.createElement("script");s.id="Cookiebot";s.src="https://consent.cookiebot.com/uc.js";` +
-    `s.setAttribute("data-cbid",${JSON.stringify(id)});s.setAttribute("data-blockingmode","auto");document.head.appendChild(s);})();`;
+    `s.setAttribute("data-cbid",${JSON.stringify(id)});s.setAttribute("data-blockingmode","manual");document.head.appendChild(s);})();`;
   const block = `<!-- cookie-consent --><script data-cookieconsent="ignore">${GCM_DEFAULTS}${loader}</script><!-- /cookie-consent -->`;
   out = out.replace(/<head>/i, (m) => m + block);
   // our analytics follows the Cookiebot choice itself, Cookiebot must not hold it back
