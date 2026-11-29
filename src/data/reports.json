@@ -576,6 +576,38 @@
     }
   },
   {
+    "slug": "ford-s-max",
+    "file": "ford-s-max-analyza.html",
+    "name": "Ford S-Max",
+    "brand": "Ford",
+    "model": "S-Max",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Ford S-Max (prvá generácia po facelifte a druhá generácia, 2010–2023, 5 aj 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 428 inzerátov (149 na bazoši, 151 na autobazar.eu, 128 na bazar.sk) – prezreli sme 91 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 238 rôznych áut zo Slovenska.",
+    "ads": 238,
+    "median": "10 440 €",
+    "r2": "87 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 175,
+      "total_count": 186,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 186,
+      "new_count": 11,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 10495,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:06:40"
+    }
+  },
+  {
     "slug": "honda-civic",
     "file": "honda-civic-analyza.html",
     "name": "Honda Civic",
@@ -605,6 +637,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:58:09"
+    }
+  },
+  {
+    "slug": "honda-cr-v",
+    "file": "honda-cr-v-analyza.html",
+    "name": "Honda CR-V",
+    "brand": "Honda",
+    "model": "CR-V",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Honda CR-V (štvrtá až šiesta generácia, 2012–2025) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 384 inzerátov (145 na bazoši, 111 na autobazar.eu, 128 na bazar.sk) – prezreli sme 91 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 257 rôznych áut zo Slovenska.",
+    "ads": 257,
+    "median": "13 500 €",
+    "r2": "96 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 154,
+      "total_count": 163,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 163,
+      "new_count": 9,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 13500,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:08:21"
     }
   },
   {
@@ -989,6 +1053,38 @@
       "seen_median": 39990,
       "seen_price_count": 440,
       "last_observed_at": "2026-11-29T14:14:39"
+    }
+  },
+  {
+    "slug": "mitsubishi-asx",
+    "file": "mitsubishi-asx-analyza.html",
+    "name": "Mitsubishi ASX",
+    "brand": "Mitsubishi",
+    "model": "ASX",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Mitsubishi ASX (prvá generácia 2010–2022 a nové ASX od 2023) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 230 inzerátov (61 na bazoši, 105 na autobazar.eu, 64 na bazar.sk) – prezreli sme 93 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 114 rôznych áut zo Slovenska.",
+    "ads": 114,
+    "median": "9 840 €",
+    "r2": "91 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 98,
+      "total_count": 101,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 101,
+      "new_count": 3,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9900,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:07:48"
     }
   },
   {
@@ -6016,38 +6112,6 @@
     }
   },
   {
-    "slug": "ford-s-max",
-    "file": "ford-s-max-analyza.html",
-    "name": "Ford S-Max",
-    "brand": "Ford",
-    "model": "S-Max",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Ford S-Max (prvá generácia po facelifte a druhá generácia, 2010–2023, 5 aj 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 392 inzerátov (143 na bazoši, 153 na autobazar.eu, 96 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 235 rôznych áut zo Slovenska.",
-    "ads": 235,
-    "median": "10 495 €",
-    "r2": "88 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 175,
-      "total_count": 186,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 186,
-      "new_count": 11,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 10495,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:06:40"
-    }
-  },
-  {
     "slug": "ford-tourneo-connect",
     "file": "ford-tourneo-connect-analyza.html",
     "name": "Ford Tourneo Connect",
@@ -6109,38 +6173,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T08:44:42"
-    }
-  },
-  {
-    "slug": "honda-cr-v",
-    "file": "honda-cr-v-analyza.html",
-    "name": "Honda CR-V",
-    "brand": "Honda",
-    "model": "CR-V",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Honda CR-V (štvrtá až šiesta generácia, 2012–2025) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 364 inzerátov (132 na bazoši, 104 na autobazar.eu, 128 na bazar.sk) – prezreli sme 91 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 241 rôznych áut zo Slovenska.",
-    "ads": 241,
-    "median": "13 630 €",
-    "r2": "96 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 154,
-      "total_count": 163,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 163,
-      "new_count": 9,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 13500,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:08:21"
     }
   },
   {
@@ -7357,38 +7389,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:22:07"
-    }
-  },
-  {
-    "slug": "mitsubishi-asx",
-    "file": "mitsubishi-asx-analyza.html",
-    "name": "Mitsubishi ASX",
-    "brand": "Mitsubishi",
-    "model": "ASX",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Mitsubishi ASX (prvá generácia 2010–2022 a nové ASX od 2023) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 237 inzerátov (66 na bazoši, 107 na autobazar.eu, 64 na bazar.sk) – prezreli sme 92 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 116 rôznych áut zo Slovenska.",
-    "ads": 116,
-    "median": "9 900 €",
-    "r2": "92 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 98,
-      "total_count": 101,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 101,
-      "new_count": 3,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9900,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:07:48"
     }
   },
   {
