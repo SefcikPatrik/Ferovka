@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SimpleHeader, { SimpleFooter } from "@/components/SimpleHeader";
+import WhenLocked from "@/components/WhenLocked";
 
 export const metadata: Metadata = { title: "Obchodné podmienky", robots: { index: false } };
 
@@ -28,9 +29,14 @@ export default function Terms() {
         <h2>3. Cena a platba</h2>
         <ul>
           <li>Analýzy 15 modelov (Octavia, Golf, Fabia, Passat, Superb a k tomu Kia Ceed SW, Toyota Yaris, Peugeot 3008, Hyundai Tucson, Mercedes-Benz GLC, Nissan Qashqai, Dacia Duster, Seat Leon, VW Tiguan a BMW 3): zadarmo.</li>
-          <li>Prístup ku všetkým analýzam modelov na 30 dní: 5 € (jednorazovo, automaticky sa neobnovuje).</li>
+          {/* cena len keď sú analýzy zamknuté (počas promo allFreeUntil je skrytá) */}
+          <WhenLocked>
+            <li>Prístup ku všetkým analýzam modelov na 30 dní: 5 € (jednorazovo, automaticky sa neobnovuje).</li>
+          </WhenLocked>
         </ul>
-        <p>Platby spracúva [platobná brána]. [Podmienky vrátenia peňazí a odstúpenia od zmluvy pri digitálnom obsahu.]</p>
+        <WhenLocked>
+          <p>Platby spracúva [platobná brána]. [Podmienky vrátenia peňazí a odstúpenia od zmluvy pri digitálnom obsahu.]</p>
+        </WhenLocked>
 
         <h2>4. Zodpovednosť</h2>
         <p>[Rozsah zodpovednosti prevádzkovateľa za správnosť hodnotenia a dostupnosť služby.]</p>
