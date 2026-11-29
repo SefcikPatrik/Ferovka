@@ -448,6 +448,38 @@
     }
   },
   {
+    "slug": "ford-kuga",
+    "file": "ford-kuga-analyza.html",
+    "name": "Ford Kuga",
+    "brand": "Ford",
+    "model": "Kuga",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Ford Kuga (Kuga I až III, 4x2 aj 4x4, vrátane hybridov) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 865 inzerátov (250 na bazoši, 359 na autobazar.eu, 256 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 442 rôznych áut zo Slovenska.",
+    "ads": 442,
+    "median": "14 000 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 357,
+      "total_count": 373,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 373,
+      "new_count": 16,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 13990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T17:38:18"
+    }
+  },
+  {
     "slug": "hyundai-i20",
     "file": "hyundai-i20-analyza.html",
     "name": "Hyundai i20",
@@ -541,6 +573,38 @@
       "seen_median": 16500,
       "seen_price_count": 907,
       "last_observed_at": "2026-11-29T14:18:03"
+    }
+  },
+  {
+    "slug": "mazda-cx-5",
+    "file": "mazda-cx-5-analyza.html",
+    "name": "Mazda CX-5",
+    "brand": "Mazda",
+    "model": "CX-5",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Mazda CX-5 (KE a KF, 2WD aj AWD) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 319 inzerátov (150 na bazoši, 161 na autobazar.eu, 8 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 223 rôznych áut zo Slovenska.",
+    "ads": 223,
+    "median": "12 990 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 191,
+      "total_count": 206,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 206,
+      "new_count": 15,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 12795,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T17:39:30"
     }
   },
   {
@@ -1053,6 +1117,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:01:42"
+    }
+  },
+  {
+    "slug": "toyota-rav4",
+    "file": "toyota-rav4-analyza.html",
+    "name": "Toyota RAV4",
+    "brand": "Toyota",
+    "model": "RAV4",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Toyota RAV4 (XA30 až XA50, 4x2 aj 4x4, vrátane hybridov) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 588 inzerátov (172 na bazoši, 225 na autobazar.eu, 191 na bazar.sk) – prezreli sme 95 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 332 rôznych áut zo Slovenska.",
+    "ads": 332,
+    "median": "22 700 €",
+    "r2": "97 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 246,
+      "total_count": 265,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 265,
+      "new_count": 19,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 22099,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T17:38:45"
     }
   },
   {
@@ -4960,38 +5056,6 @@
     }
   },
   {
-    "slug": "ford-kuga",
-    "file": "ford-kuga-analyza.html",
-    "name": "Ford Kuga",
-    "brand": "Ford",
-    "model": "Kuga",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Ford Kuga (Kuga I až III, 4x2 aj 4x4, vrátane hybridov) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 875 inzerátov (254 na bazoši, 365 na autobazar.eu, 256 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 439 rôznych áut zo Slovenska.",
-    "ads": 439,
-    "median": "14 000 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 357,
-      "total_count": 373,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 373,
-      "new_count": 16,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 13990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T17:38:18"
-    }
-  },
-  {
     "slug": "ford-mondeo",
     "file": "ford-mondeo-analyza.html",
     "name": "Ford Mondeo",
@@ -6205,38 +6269,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:22:44"
-    }
-  },
-  {
-    "slug": "mazda-cx-5",
-    "file": "mazda-cx-5-analyza.html",
-    "name": "Mazda CX-5",
-    "brand": "Mazda",
-    "model": "CX-5",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Mazda CX-5 (KE a KF, 2WD aj AWD) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 328 inzerátov (155 na bazoši, 165 na autobazar.eu, 8 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 224 rôznych áut zo Slovenska.",
-    "ads": 224,
-    "median": "12 945 €",
-    "r2": "95 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 191,
-      "total_count": 206,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 206,
-      "new_count": 15,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 12795,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T17:39:30"
     }
   },
   {
@@ -8317,38 +8349,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:01:48"
-    }
-  },
-  {
-    "slug": "toyota-rav4",
-    "file": "toyota-rav4-analyza.html",
-    "name": "Toyota RAV4",
-    "brand": "Toyota",
-    "model": "RAV4",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Toyota RAV4 (XA30 až XA50, 4x2 aj 4x4, vrátane hybridov) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 537 inzerátov (160 na bazoši, 218 na autobazar.eu, 159 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 317 rôznych áut zo Slovenska.",
-    "ads": 317,
-    "median": "22 000 €",
-    "r2": "97 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 246,
-      "total_count": 265,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 265,
-      "new_count": 19,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 22099,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T17:38:45"
     }
   },
   {
