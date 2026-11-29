@@ -416,6 +416,38 @@
     }
   },
   {
+    "slug": "dacia-sandero",
+    "file": "dacia-sandero-analyza.html",
+    "name": "Dacia Sandero",
+    "brand": "Dacia",
+    "model": "Sandero",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Dacia Sandero (Sandero I až III, vrátane Stepway) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 344 inzerátov (81 na bazoši, 167 na autobazar.eu, 96 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 197 rôznych áut zo Slovenska.",
+    "ads": 197,
+    "median": "7 490 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 153,
+      "total_count": 156,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 156,
+      "new_count": 3,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 7018,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T17:42:05"
+    }
+  },
+  {
     "slug": "ford-focus",
     "file": "ford-focus-analyza.html",
     "name": "Ford Focus",
@@ -477,6 +509,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:38:18"
+    }
+  },
+  {
+    "slug": "ford-mondeo",
+    "file": "ford-mondeo-analyza.html",
+    "name": "Ford Mondeo",
+    "brand": "Ford",
+    "model": "Mondeo",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Ford Mondeo (Mondeo Mk4 a Mk5, liftback, sedan aj kombi) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 625 inzerátov (251 na bazoši, 214 na autobazar.eu, 160 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 399 rôznych áut zo Slovenska.",
+    "ads": 399,
+    "median": "7 000 €",
+    "r2": "90 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 311,
+      "total_count": 322,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 322,
+      "new_count": 11,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 7200,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T17:42:46"
     }
   },
   {
@@ -989,6 +1053,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:34:13"
+    }
+  },
+  {
+    "slug": "seat-ibiza",
+    "file": "seat-ibiza-analyza.html",
+    "name": "Seat Ibiza",
+    "brand": "Seat",
+    "model": "Ibiza",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Seat Ibiza (Ibiza 6L, 6J a KJ, hatchback aj kombi ST, bez Cupra) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 276 inzerátov (143 na bazoši, 69 na autobazar.eu, 64 na bazar.sk) – prezreli sme 89 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 177 rôznych áut zo Slovenska.",
+    "ads": 177,
+    "median": "3 992 €",
+    "r2": "85 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 126,
+      "total_count": 145,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 145,
+      "new_count": 19,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 3750,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T17:43:42"
     }
   },
   {
@@ -4832,38 +4928,6 @@
     }
   },
   {
-    "slug": "dacia-sandero",
-    "file": "dacia-sandero-analyza.html",
-    "name": "Dacia Sandero",
-    "brand": "Dacia",
-    "model": "Sandero",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Dacia Sandero (Sandero I až III, vrátane Stepway) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 343 inzerátov (80 na bazoši, 167 na autobazar.eu, 96 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 186 rôznych áut zo Slovenska.",
-    "ads": 186,
-    "median": "7 067 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 153,
-      "total_count": 156,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 156,
-      "new_count": 3,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 7018,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T17:42:05"
-    }
-  },
-  {
     "slug": "fiat-500",
     "file": "fiat-500-analyza.html",
     "name": "Fiat 500",
@@ -5149,38 +5213,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:15:21"
-    }
-  },
-  {
-    "slug": "ford-mondeo",
-    "file": "ford-mondeo-analyza.html",
-    "name": "Ford Mondeo",
-    "brand": "Ford",
-    "model": "Mondeo",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Ford Mondeo (Mondeo Mk4 a Mk5, liftback, sedan aj kombi) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 634 inzerátov (253 na bazoši, 221 na autobazar.eu, 160 na bazar.sk) – prezreli sme 97 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 393 rôznych áut zo Slovenska.",
-    "ads": 393,
-    "median": "7 390 €",
-    "r2": "91 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 311,
-      "total_count": 322,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 322,
-      "new_count": 11,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 7200,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T17:42:46"
     }
   },
   {
@@ -7645,38 +7677,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:54:44"
-    }
-  },
-  {
-    "slug": "seat-ibiza",
-    "file": "seat-ibiza-analyza.html",
-    "name": "Seat Ibiza",
-    "brand": "Seat",
-    "model": "Ibiza",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Seat Ibiza (Ibiza 6L, 6J a KJ, hatchback aj kombi ST, bez Cupra) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 282 inzerátov (150 na bazoši, 68 na autobazar.eu, 64 na bazar.sk) – prezreli sme 89 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 186 rôznych áut zo Slovenska.",
-    "ads": 186,
-    "median": "3 750 €",
-    "r2": "86 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 126,
-      "total_count": 145,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 145,
-      "new_count": 19,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 3750,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T17:43:42"
     }
   },
   {
