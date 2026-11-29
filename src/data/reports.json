@@ -96,6 +96,38 @@
     }
   },
   {
+    "slug": "audi-q2",
+    "file": "audi-q2-analyza.html",
+    "name": "Audi Q2",
+    "brand": "Audi",
+    "model": "Q2",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Audi Q2 (2016–2025, bez nových áut z 2026) od 6 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 57 inzerátov (16 na bazoši, 20 na autobazar.eu, 21 na bazar.sk) – prezreli sme 70 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 37 rôznych áut zo Slovenska.",
+    "ads": 37,
+    "median": "17 245 €",
+    "r2": "92 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 29,
+      "total_count": 30,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 30,
+      "new_count": 1,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 16000,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T19:50:48"
+    }
+  },
+  {
     "slug": "audi-q3",
     "file": "audi-q3-analyza.html",
     "name": "Audi Q3",
@@ -1885,6 +1917,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T19:47:04"
+    }
+  },
+  {
+    "slug": "mercedes-b",
+    "file": "mercedes-b-analyza.html",
+    "name": "Mercedes-Benz B",
+    "brand": "Mercedes-Benz",
+    "model": "B",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Mercedes-Benz B (W246 a W247, 2012–2025, bez nových áut z 2026) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 3 669 inzerátov (3 483 na bazoši, 90 na autobazar.eu, 96 na bazar.sk) – prezreli sme 7 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 144 rôznych áut zo Slovenska.",
+    "ads": 144,
+    "median": "12 800 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 113,
+      "total_count": 118,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 118,
+      "new_count": 5,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 12950,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T19:55:34"
     }
   },
   {
@@ -3837,6 +3901,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:31:26"
+    }
+  },
+  {
+    "slug": "volvo-v40",
+    "file": "volvo-v40-analyza.html",
+    "name": "Volvo V40",
+    "brand": "Volvo",
+    "model": "V40",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Volvo V40 (hatchback 2012–2019, aj Cross Country) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 87 inzerátov (31 na bazoši, 34 na autobazar.eu, 22 na bazar.sk) – prezreli sme 97 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 53 rôznych áut zo Slovenska.",
+    "ads": 53,
+    "median": "9 100 €",
+    "r2": "85 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 41,
+      "total_count": 47,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 47,
+      "new_count": 6,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 8650,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T19:50:36"
     }
   },
   {
@@ -6848,38 +6944,6 @@
     }
   },
   {
-    "slug": "audi-q2",
-    "file": "audi-q2-analyza.html",
-    "name": "Audi Q2",
-    "brand": "Audi",
-    "model": "Q2",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Audi Q2 (2016–2025, bez nových áut z 2026) od 6 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 60 inzerátov (16 na bazoši, 22 na autobazar.eu, 22 na bazar.sk) – prezreli sme 70 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 37 rôznych áut zo Slovenska.",
-    "ads": 37,
-    "median": "16 800 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 29,
-      "total_count": 30,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 30,
-      "new_count": 1,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 16000,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T19:50:48"
-    }
-  },
-  {
     "slug": "bmw-2",
     "file": "bmw-2-analyza.html",
     "name": "BMW 2",
@@ -7709,38 +7773,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T09:25:06"
-    }
-  },
-  {
-    "slug": "mercedes-b",
-    "file": "mercedes-b-analyza.html",
-    "name": "Mercedes-Benz B",
-    "brand": "Mercedes-Benz",
-    "model": "B",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Mercedes-Benz B (W246 a W247, 2012–2025, bez nových áut z 2026) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 3 642 inzerátov (3 456 na bazoši, 90 na autobazar.eu, 96 na bazar.sk) – prezreli sme 7 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 143 rôznych áut zo Slovenska.",
-    "ads": 143,
-    "median": "12 999 €",
-    "r2": "95 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 113,
-      "total_count": 118,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 118,
-      "new_count": 5,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 12950,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T19:55:34"
     }
   },
   {
@@ -8861,38 +8893,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T09:48:51"
-    }
-  },
-  {
-    "slug": "volvo-v40",
-    "file": "volvo-v40-analyza.html",
-    "name": "Volvo V40",
-    "brand": "Volvo",
-    "model": "V40",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Volvo V40 (hatchback 2012–2019, aj Cross Country) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 91 inzerátov (32 na bazoši, 37 na autobazar.eu, 22 na bazar.sk) – prezreli sme 97 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 55 rôznych áut zo Slovenska.",
-    "ads": 55,
-    "median": "8 650 €",
-    "r2": "85 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 41,
-      "total_count": 47,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 47,
-      "new_count": 6,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 8650,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T19:50:36"
     }
   }
 ]
