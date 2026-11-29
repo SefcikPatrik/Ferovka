@@ -352,6 +352,38 @@
     }
   },
   {
+    "slug": "citroen-berlingo",
+    "file": "citroen-berlingo-analyza.html",
+    "name": "Citroën Berlingo",
+    "brand": "Citroën",
+    "model": "Berlingo",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Citroën Berlingo (osobný Berlingo / Multispace, 2010–2025, bez dodávky Van) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 458 inzerátov (151 na bazoši, 147 na autobazar.eu, 160 na bazar.sk) – prezreli sme 93 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 274 rôznych áut zo Slovenska.",
+    "ads": 274,
+    "median": "9 845 €",
+    "r2": "92 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 182,
+      "total_count": 192,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 192,
+      "new_count": 10,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9000,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:09:14"
+    }
+  },
+  {
     "slug": "cupra-formentor",
     "file": "cupra-formentor-analyza.html",
     "name": "Cupra Formentor",
@@ -413,6 +445,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:34:53"
+    }
+  },
+  {
+    "slug": "dacia-logan",
+    "file": "dacia-logan-analyza.html",
+    "name": "Dacia Logan",
+    "brand": "Dacia",
+    "model": "Logan",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Dacia Logan (druhá a tretia generácia, 2013–2025, sedan aj MCV kombi) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 133 inzerátov (51 na bazoši, 52 na autobazar.eu, 30 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 95 rôznych áut zo Slovenska.",
+    "ads": 95,
+    "median": "4 498 €",
+    "r2": "76 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 77,
+      "total_count": 80,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 80,
+      "new_count": 3,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 4650,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:09:35"
     }
   },
   {
@@ -2301,6 +2365,38 @@
       "seen_median": 20800,
       "seen_price_count": 1881,
       "last_observed_at": "2026-11-29T14:30:14"
+    }
+  },
+  {
+    "slug": "volvo-v60",
+    "file": "volvo-v60-analyza.html",
+    "name": "Volvo V60",
+    "brand": "Volvo",
+    "model": "V60",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Volvo V60 (prvá a druhá generácia, 2011–2025, kombi aj Cross Country) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 448 inzerátov (96 na bazoši, 199 na autobazar.eu, 153 na bazar.sk) – prezreli sme 67 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 178 rôznych áut zo Slovenska.",
+    "ads": 178,
+    "median": "19 999 €",
+    "r2": "95 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 142,
+      "total_count": 149,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 149,
+      "new_count": 7,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 19990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:08:51"
     }
   },
   {
@@ -5408,38 +5504,6 @@
     }
   },
   {
-    "slug": "citroen-berlingo",
-    "file": "citroen-berlingo-analyza.html",
-    "name": "Citroën Berlingo",
-    "brand": "Citroën",
-    "model": "Berlingo",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Citroën Berlingo (osobný Berlingo / Multispace, 2010–2025, bez dodávky Van) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 419 inzerátov (154 na bazoši, 137 na autobazar.eu, 128 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 263 rôznych áut zo Slovenska.",
-    "ads": 263,
-    "median": "9 500 €",
-    "r2": "92 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 182,
-      "total_count": 192,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 192,
-      "new_count": 10,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9000,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:09:14"
-    }
-  },
-  {
     "slug": "citroen-c-elysee",
     "file": "citroen-c-elysee-analyza.html",
     "name": "Citroën C-Elysée",
@@ -5757,38 +5821,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:26:44"
-    }
-  },
-  {
-    "slug": "dacia-logan",
-    "file": "dacia-logan-analyza.html",
-    "name": "Dacia Logan",
-    "brand": "Dacia",
-    "model": "Logan",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Dacia Logan (druhá a tretia generácia, 2013–2025, sedan aj MCV kombi) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 180 inzerátov (52 na bazoši, 64 na autobazar.eu, 64 na bazar.sk) – prezreli sme 80 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 102 rôznych áut zo Slovenska.",
-    "ads": 102,
-    "median": "4 500 €",
-    "r2": "78 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 77,
-      "total_count": 80,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 80,
-      "new_count": 3,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 4650,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:09:35"
     }
   },
   {
@@ -8797,38 +8829,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T19:50:36"
-    }
-  },
-  {
-    "slug": "volvo-v60",
-    "file": "volvo-v60-analyza.html",
-    "name": "Volvo V60",
-    "brand": "Volvo",
-    "model": "V60",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Volvo V60 (prvá a druhá generácia, 2011–2025, kombi aj Cross Country) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 445 inzerátov (101 na bazoši, 197 na autobazar.eu, 147 na bazar.sk) – prezreli sme 68 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 183 rôznych áut zo Slovenska.",
-    "ads": 183,
-    "median": "19 990 €",
-    "r2": "95 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 142,
-      "total_count": 149,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 149,
-      "new_count": 7,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 19990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:08:51"
     }
   },
   {
