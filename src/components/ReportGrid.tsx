@@ -229,11 +229,10 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                       </div>
                     </>
                   ) : (
-                    <p className="premium-note">
-                      {unlocked
-                        ? "Prémiová analýza – máš ju odomknutú."
-                        : "Prémiová analýza: odporúčané ponuky, porovnanie motorov a kompletný rebríček inzerátov. Odomkneš ju spolu so všetkými ostatnými na 30 dní za 5 €."}
-                    </p>
+                    <>
+                      <p>{r.summary}</p>
+                      {!unlocked && <p className="premium-note">Odomkneš ju spolu so všetkými ostatnými na 30 dní za 5 €.</p>}
+                    </>
                   )}
                   <span className="go">
                     {isFree(r.slug) || unlocked ? "Otvoriť analýzu" : "Odomknúť analýzu"} <span className="arrow">→</span>

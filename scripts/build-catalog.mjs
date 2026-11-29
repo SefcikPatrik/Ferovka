@@ -1,6 +1,6 @@
 // Writes src/data/catalog.json – the only catalogue the site imports (it ends up in the browser's JS bundle).
-// Premium analyses (not in src/data/access.json "free") keep only slug, file, name, brand, model, kind and date:
-// no summary, ad count, median, model accuracy or history numbers. Totals are pre-aggregated here.
+// Premium analyses (not in src/data/access.json "free") keep only slug, file, name, brand, model, kind, date and the
+// description (summary – scope and portals, no prices): no ad count, median, model accuracy or history numbers. Totals are pre-aggregated here.
 // Runs before every build / dev; src/data/reports.json (written by sync-reports.mjs) stays the source.
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +20,7 @@ const totals = {
 const reports = all.map((r) =>
   free.has(r.slug)
     ? r
-    : { slug: r.slug, file: r.file, name: r.name, brand: r.brand, model: r.model, kind: r.kind, date: r.date, summary: "", ads: null, median: null, r2: null },
+    : { slug: r.slug, file: r.file, name: r.name, brand: r.brand, model: r.model, kind: r.kind, date: r.date, summary: r.summary, ads: null, median: null, r2: null },
 );
 // Home page sample: the first recommended offers ("cards") of a free analysis, straight from its current report.
 const SAMPLE = read("src/data/access.json").sample ?? [...free][0];
