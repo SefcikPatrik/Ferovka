@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { RevealOnScroll } from "@/components/Motion";
 import AnalyticsNavigation from "@/components/AnalyticsNavigation";
+import consent from "@/data/consent.json";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
@@ -36,9 +37,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="sk" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
+        {consent.cookiebotId && (
+          <>
+            {/* Google Consent Mode defaults, then the Cookiebot banner – both must come first (src/data/consent.json) */}
+            <script data-cookieconsent="ignore" dangerouslySetInnerHTML={{ __html: consent.gcmDefaults }} />
+            <script
+              id="Cookiebot"
+              src="https://consent.cookiebot.com/uc.js"
+              data-cbid={consent.cookiebotId}
+              data-blockingmode="auto"
+              type="text/javascript"
+            />
+          </>
+        )}
         <script dangerouslySetInnerHTML={{ __html: jsScript }} />
-        <script defer src="/analytics-config.js" />
-        <script defer src="/analytics.js" />
+        <script data-cookieconsent="ignore" defer src="/analytics-config.js" />
+        <script data-cookieconsent="ignore" defer src="/analytics.js" />
       </head>
       <body>
         {children}

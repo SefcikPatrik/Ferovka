@@ -7,7 +7,7 @@ const runtime = fs.readFileSync(new URL("../public/analytics.js", import.meta.ur
 const chart = fs.readFileSync(new URL("../scripts/report-chart.js", import.meta.url), "utf8");
 const KEY = "fv-analytics-consent-v1";
 
-function browser({ saved, id = "G-TEST123456", parent, path = "/", query = "" } = {}) {
+function browser({ saved, id = "G-TEST123456", parent, path = "/", query = "", cookiebot } = {}) {
   const handlers = new Map(), windowHandlers = new Map(), children = [];
   const store = new Map(saved ? [[KEY, saved]] : []);
   const location = new URL("https://ferovka.example" + path + query);
@@ -20,12 +20,14 @@ function browser({ saved, id = "G-TEST123456", parent, path = "/", query = "" } 
     head: element("head"), body: element("body"), cookie: "", referrer: "https://search.example/find?q=private",
     documentElement: { dataset: {} }, createElement: element,
     addEventListener(name, fn) { handlers.set(name, fn); },
+    getElementById: (name) => (cookiebot && name === "Cookiebot" ? {} : null),
   };
   const window = {
     FEROVKA_ANALYTICS_CONFIG: { measurementId: id }, location,
     addEventListener(name, fn) { windowHandlers.set(name, fn); },
   };
   window.parent = parent || window;
+  if (cookiebot) window.Cookiebot = cookiebot;
   const sandbox = { window, document, location, URL, Date, queueMicrotask,
     localStorage: { getItem: (key) => store.get(key), setItem: (key, value) => store.set(key, value) } };
   vm.createContext(sandbox); vm.runInContext(runtime, sandbox);
@@ -167,4 +169,20 @@ test("chart counts the actual opened ad; touch tooltip is not a conversion", () 
   assert.equal(b.tracked[0][1], "chart");
   const broken = chartBrowser({ throws: true });
   broken.click(); assert.equal(broken.opened.length, 1);
+});
+
+test("with Cookiebot: no own banner, GA follows its statistics consent", () => {
+  const cb = { hasResponse: false, consent: { statistics: false } };
+  const b = browser({ cookiebot: cb, saved: "granted" });
+  assert.equal(b.children.filter((c) => c.className === "fv-consent").length, 0);
+  assert.equal(b.events().length, 0, "an old own-banner choice is ignored");
+  cb.hasResponse = true; cb.consent.statistics = true;
+  b.windowHandlers.get("CookiebotOnAccept")();
+  assert.equal(b.events().length, 1);
+  assert.equal(b.events()[0].name, "page_view");
+  assert.ok(!b.window.dataLayer.some((a) => a[0] === "consent" && a[1] === "default"), "defaults come from the page");
+  cb.consent.statistics = false;
+  b.windowHandlers.get("CookiebotOnDecline")();
+  b.api.listingClick("https://auto.bazos.sk/inzerat/123/auto.php", "chart");
+  assert.equal(b.events().length, 1);
 });

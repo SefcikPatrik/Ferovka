@@ -19,7 +19,7 @@ export default function Privacy() {
         <ul>
           <li>Odkaz na inzerát, ktorý vložíš, a výsledok jeho hodnotenia.</li>
           <li>Správy z formulára „Chýba ti model alebo niečo nesedí?“ a e-mail, ak ho dobrovoľne uvedieš.</li>
-          <li>Analytické cookies Google Analytics, iba s tvojím súhlasom.</li>
+          <li>Analytické cookies Google Analytics, iba s tvojím súhlasom. Súhlas so cookies spravuje služba Cookiebot (Usercentrics A/S), ktorá ukladá tvoju voľbu a anonymizovanú IP adresu.</li>
           <li>[Pri platbe: údaje potrebné na vystavenie dokladu; platobné údaje spracúva platobná brána.]</li>
         </ul>
         <p>
