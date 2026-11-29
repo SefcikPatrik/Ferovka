@@ -145,7 +145,7 @@ for (const r of reports) {
     : "";
   const html = sources[r.file]
     .replace(/<!-- ferovka-theme -->[\s\S]*?<!-- \/ferovka-theme -->/g, "")
-    .replace("</head>", `<!-- ferovka-theme -->${FONTS}<style id="ferovka-theme">${THEME}</style><!-- /ferovka-theme -->\n</head>`)
+    .replace("</head>", `<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/${r.slug}/">${FONTS}<style id="ferovka-theme">${THEME}</style><!-- /ferovka-theme -->\n</head>`)
     .replace(/<main>/, `<main><!-- ferovka-theme -->${hero}<!-- /ferovka-theme -->`)
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () =>
       `<!-- ferovka-theme --><script defer src="/analytics-config.js"></script><script defer src="/analytics.js"></script><script id="ferovka-chart">${CHART_JS}</script>` +
