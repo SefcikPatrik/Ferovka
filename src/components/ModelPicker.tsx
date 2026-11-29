@@ -52,8 +52,7 @@ export default function ModelPicker({ options }: { options: Option[] }) {
         </button>
       </div>
       <p className="hint">
-        {free.length} modelov je zadarmo a bez registrácie. Porovnávame inzeráty z bazos.sk, autobazar.eu a
-        bazar.sk.
+        Porovnávame inzeráty z bazos.sk, autobazar.eu a bazar.sk.
       </p>
     </form>
   );
