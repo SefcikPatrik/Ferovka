@@ -106,7 +106,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 48px; border-top: 1
 .theme-btn { float: right; background: var(--surface); color: var(--text-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; font-size: 13px; }
 @media (max-width: 640px) { h1 { font-size: 24px; } .prices { grid-template-columns: 1fr 1fr 1fr; } .big { font-size: 18px; } th, td { padding: 7px 6px; } }
 </style>
-<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/mitsubishi-l200/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"><style id="ferovka-theme">/* OverAuto look for the generated analyses – injected by sync-reports.mjs after each report's own <style>.
+<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/mitsubishi-l200/"><script data-cookieconsent="ignore">document.documentElement.classList.add("fv-limit0");if(window.parent!==window)document.documentElement.classList.add("fv-embedded")</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"><style id="ferovka-theme">/* OverAuto look for the generated analyses – injected by sync-reports.mjs after each report's own <style>.
    Same palette and type as the site (design/znacka.html). The site is light only, so the dark blocks repeat the light tokens.
    Chart colours (--s1..--s3) stay the report's validated set. */
 :root, :root[data-theme="dark"] {
@@ -163,39 +163,49 @@ h1, .lead, .kpis, .cards .card { animation: fv-up .6s cubic-bezier(.2,.7,.2,1) b
 
 /* touch: hint under the chart tooltip (report-chart.js) */
 .fv-hint { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border, rgba(127,127,127,.3)); font-weight: 700; color: var(--accent, #1E4ED8); }
+
+/* inside the analysis page the photo is shown above the frame – hide the report's own from the first paint */
+.fv-embedded .fv-hero, .fv-embedded #themeBtn { display: none; }
+/* ranking: 100 rows until report-table.js takes over with "show more" (keeps the first render light) */
+.fv-limit0 #tbl tbody tr:nth-child(n+101) { display: none; }
+.fv-more { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
+.fv-more[hidden] { display: none; }
+.fv-more button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border, rgba(127,127,127,.35)); background: var(--card, #fff); color: inherit; }
+.fv-more .fv-more-btn { background: var(--accent, #1E4ED8); border-color: transparent; color: #fff; }
 </style><!-- /ferovka-theme -->
 </head>
 <body>
 <main><!-- ferovka-theme --><figure class="fv-hero"><img src="/img/mitsubishi-l200.jpg" alt=""><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:2019_Mitsubishi_L200_Warrior_DI-D_2.3_Front.jpg" target="_blank" rel="noopener">Vauxford</a>, CC BY-SA 4.0 (Wikimedia Commons)</figcaption></figure><!-- /ferovka-theme -->
 <button class="theme-btn" id="themeBtn" type="button">Svetlý / tmavý</button>
 <h1>Mitsubishi L200 – ktorá ponuka sa oplatí</h1>
-<p class="lead">Analýza aktuálnych inzerátov Mitsubishi L200 (pick-up, 4. a 5. generácia 2010–2025, bez nových áut z 2026) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 103 inzerátov (63 na bazoši, 22 na autobazar.eu, 18 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 77 rôznych áut zo Slovenska. Každé auto sme porovnali
+<p class="lead">Analýza aktuálnych inzerátov Mitsubishi L200 (pick-up, 4. a 5. generácia 2010–2025, bez nových áut z 2026) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 109 inzerátov (66 na bazoši, 25 na autobazar.eu, 18 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 81 rôznych áut zo Slovenska. Každé auto sme porovnali
 s <b>férovou cenou</b>: tú vypočítal model naučený na celom trhu podľa veku, nájazdu, motora, prevodovky a typu predajcu.</p>
 
 <div class="kpis">
-  <div class="kpi"><div class="v">77</div><div class="l">inzerátov L200 (nad 5 000 €)</div></div>
-  <div class="kpi"><div class="v">35</div><div class="l">ohodnotených (majú rok aj km)</div></div>
+  <div class="kpi"><div class="v">81</div><div class="l">inzerátov L200 (nad 5 000 €)</div></div>
+  <div class="kpi"><div class="v">38</div><div class="l">ohodnotených (majú rok aj km)</div></div>
   <div class="kpi"><div class="v">17 000 €</div><div class="l">medián ceny s DPH</div></div>
-  <div class="kpi"><div class="v">92 %</div><div class="l">rozdielov v cenách vysvetlí model</div></div>
+  <div class="kpi"><div class="v">91 %</div><div class="l">rozdielov v cenách vysvetlí model</div></div>
 </div>
 
 
 <h2>Odkiaľ sú dáta: bazoš, autobazar.eu a bazar.sk</h2>
 <div class="kpis">
-  <div class="kpi"><div class="v">17</div><div class="l">ohodnotených z bazoša</div></div>
+  <div class="kpi"><div class="v">20</div><div class="l">ohodnotených z bazoša</div></div>
   <div class="kpi"><div class="v">8</div><div class="l">ohodnotených z autobazar.eu</div></div><div class="kpi"><div class="v">10</div><div class="l">ohodnotených z bazar.sk</div></div>
-  <div class="kpi"><div class="v">16</div><div class="l">áut bolo na viacerých portáloch – započítané raz</div></div>
-  <div class="kpi"><div class="v">5 / 10</div><div class="l">s uvedeným pôvodom SR / dovoz</div></div>
+  <div class="kpi"><div class="v">20</div><div class="l">áut bolo na viacerých portáloch – započítané raz</div></div>
+  <div class="kpi"><div class="v">6 / 10</div><div class="l">s uvedeným pôvodom SR / dovoz</div></div>
 </div>
 <div class="explain">
-  <p><b>Tri portály, jeden trh.</b> Bazoš prehľadal 62 inzerátov, autobazar.eu
-  22, bazar.sk 16. Ponuky z Česka (na autobazar.eu ich je veľa) sme vynechali. Autobazáre často dávajú
-  to isté auto na viac portálov. Takéto dvojice (11 v rebríčku) sme spojili podľa VIN alebo zhody roku, km a ceny,
+  <p><b>Tri portály, jeden trh.</b> Bazoš prehľadal 65 inzerátov, autobazar.eu
+  25, bazar.sk 17. Ponuky z Česka (na autobazar.eu ich je veľa) sme vynechali. Autobazáre často dávajú
+  to isté auto na viac portálov. Takéto dvojice (12 v rebríčku) sme spojili podľa VIN alebo zhody roku, km a ceny,
   aby sa v modeli nerátali dvakrát. Pri aute nájdeš odkaz na všetky ponuky – niekedy sa líšia cenou.</p>
-  <p><b>Rozdiel medzi portálmi:</b> rovnaké auto je na autobazar.eu v priemere -2,9 %
-  oproti bazošu. Na autobazar.eu predávajú hlavne firmy (4 z 8 ohodnotených). Na bazar.sk je rovnaké auto v priemere -2,7 % oproti bazošu.</p>
+  <p><b>Rozdiel medzi portálmi:</b> rovnaké auto je na autobazar.eu v priemere -3,7 %
+  oproti bazošu. Na autobazar.eu predávajú hlavne firmy (4 z 8 ohodnotených). Na bazar.sk je rovnaké auto v priemere +2,8 % oproti bazošu.</p>
   <p><b>Kúpené v SR vs. dovoz:</b> autá s uvedeným pôvodom zo SR sú oproti autám bez uvedeného pôvodu
-  -8,3 %, dovezené -3,3 %
+  -5,0 %, dovezené +0,6 %
   (pri rovnakom veku, nájazde a motore). Pôvod zo SR je výhoda pri overovaní histórie, trh zaň však nepripláca – väčšina
   inzerátov pôvod jednoducho neuvádza. V tabulke dole si môžeš nechať zobraziť len autá kúpené v SR.</p>
 </div>
@@ -204,18 +214,18 @@ s <b>férovou cenou</b>: tú vypočítal model naučený na celom trhu podľa ve
 <p class="section-lead">Toto sa model naučil z trhu. Keď porovnávaš dve autá, tieto čísla ti povedia, koľko má byť
 rozdiel v cene, aby to bolo fér.</p>
 <div class="kpis">
-  <div class="kpi"><div class="v">-1,4 %</div><div class="l">každých ďalších 10 000 km</div></div>
-  <div class="kpi"><div class="v">-5,7 %</div><div class="l">každý rok veku navyše</div></div>
-  <div class="kpi"><div class="v">+1 %</div><div class="l">príplatok za automat (DSG)</div></div>
-  <div class="kpi"><div class="v">-5,5 %</div><div class="l">príplatok u predajcu / firmy</div></div>
-  <div class="kpi"><div class="v">-11,0 %</div><div class="l">L200 od 2019 oproti cene podľa veku</div></div>
-  <div class="kpi"><div class="v">+1,4 %</div><div class="l">príplatok za automat</div></div>
+  <div class="kpi"><div class="v">-0,9 %</div><div class="l">každých ďalších 10 000 km</div></div>
+  <div class="kpi"><div class="v">-8,4 %</div><div class="l">každý rok veku navyše</div></div>
+  <div class="kpi"><div class="v">+-2 %</div><div class="l">príplatok za automat (DSG)</div></div>
+  <div class="kpi"><div class="v">-2,7 %</div><div class="l">príplatok u predajcu / firmy</div></div>
+  <div class="kpi"><div class="v">-26,0 %</div><div class="l">L200 od 2019 oproti cene podľa veku</div></div>
+  <div class="kpi"><div class="v">-1,8 %</div><div class="l">príplatok za automat</div></div>
 </div>
 <div class="explain">
   <p><b>Príklad:</b> dve rovnaké L200 2.2 DI-D Double Cab z roku 2020, jedno má 60 tis. km, druhé 120 tis. km. Druhé má byť
-  približne o 8 % lacnejšie (6 × -1,4 %). Ak je lacnejšie len o 5 %, preplácaš kilometre.</p>
+  približne o 5 % lacnejšie (6 × -0,9 %). Ak je lacnejšie len o 5 %, preplácaš kilometre.</p>
   <p><b>Ako čítať „pod trhom“:</b> +15 % znamená, že auto stojí o 15 % menej, než by malo podľa trhu. Bežný rozptyl
-  cien je asi ±21 %, takže až zľava nad ~10–15 % je naozaj výnimočná. Pri takej zľave vždy zisti, prečo je auto lacné
+  cien je asi ±22 %, takže až zľava nad ~10–15 % je naozaj výnimočná. Pri takej zľave vždy zisti, prečo je auto lacné
   (stav, história, nájazd).</p>
   <p><b>DPH:</b> ceny uvedené bez DPH (napr. „10 300 € netto“) sme prepočítali na cenu s DPH, ktorú zaplatí súkromná osoba.</p>
 </div>
@@ -232,12 +242,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>bazoš</b></div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">19 450 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">23 970 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+18.9 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">22 330 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+12.9 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:63%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:43%"></span></div>
   <ul class="pc"><li class="pro">2020, 2.2 DI-D 110 kW, 4x4, 6-st. manuál, Double Cab, 107 tis. km</li><li class="pro">Nehavarovaný</li><li class="pro">~19 % pod férovou cenou</li><li class="con">Základná výbava, pracovné využitie</li><li class="con">Predajca neistý</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke 11 dní (od 18. 11.)</p><!-- history-card:end --></article>
+</article>
 <article class="card">
   <div class="card-head"><span class="tag">Súkromník: L200 automat z 2020 z SR</span><span class="loc">Rovinka</span></div>
   <h3><a href="https://www.autobazar.eu/detail/mitsubishi-l-200-predam-l200-rv-2020/Aex5VWlQNU6/" target="_blank" rel="noopener">Mitsubishi L 200 Predám L200 rv 2020</a></h3>
@@ -245,12 +255,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>autobazar.eu</b> · kúpené v SR</div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">20 500 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">24 030 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+14.7 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">23 860 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+14.1 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:49%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:47%"></span></div>
   <ul class="pc"><li class="pro">2020, 2.2 DI-D, 4x4, automat, 154 tis. km</li><li class="pro">Kúpené v SR</li><li class="pro">~16 % pod férovou cenou</li><li class="con">Inzerát bez textu – over stav</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke 19 dní (od 10. 11.)</p><!-- history-card:end --></article>
+</article>
 <article class="card">
   <div class="card-head"><span class="tag">L200 Double Cab automat z 2020</span><span class="loc">Strážske</span></div>
   <h3><a href="https://www.autobazar.eu/detail/mitsubishi-l-200-110kw-double-cab-4x4/AeRrYNxG-ka/" target="_blank" rel="noopener">Mitsubishi L 200 110kW Double Cab 4x4</a></h3>
@@ -258,12 +268,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>autobazar.eu</b></div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">20 900 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">24 160 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+13.5 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">24 410 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+14.4 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:45%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:48%"></span></div>
   <ul class="pc"><li class="pro">2020, 2.2 DI-D 110 kW, 4x4, automat, Double Cab, 176 tis. km</li><li class="pro">~12 % pod férovou cenou</li><li class="con">Vysoký nájazd</li><li class="con">Inzerát bez textu</li><li class="con">Predajca neistý</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke 26 dní (od 3. 11.)</p><!-- history-card:end --></article></div>
+</article></div>
 <div class="subhead">Lacnejšie L200 do 16 000 €</div>
 <div class="cards">
 <article class="card">
@@ -273,12 +283,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>bazoš</b> · dovezené</div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">14 000 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">15 680 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+10.7 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">14 880 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+5.9 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:36%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:20%"></span></div>
   <ul class="pc"><li class="pro">2016, 2.4 DI-D, 4x4, 80 tis. km</li><li class="pro">Servisná knižka</li><li class="pro">~12 % pod férovou cenou</li><li class="con">Dovoz z Nemecka</li><li class="con">Veľmi krátky inzerát – over stav a históriu km</li><li class="con">Predajca neistý</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke aspoň 59 dní</p><!-- history-card:end --></article>
+</article>
 <article class="card">
   <div class="card-head"><span class="tag">L200 2.5 DI-D bez korózie</span><span class="loc">Žilina</span></div>
   <h3><a href="https://auto.bazos.sk/inzerat/196405664/mitsubishi-l200-2014-208-tkm.php" target="_blank" rel="noopener">Mitsubishi L200 2014 208 tkm</a></h3>
@@ -286,12 +296,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>bazoš</b></div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">10 500 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">12 000 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+12.5 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">11 870 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+11.6 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:42%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:39%"></span></div>
   <ul class="pc"><li class="pro">2014, 2.5 DI-D 100 kW, 4x4, 209 tis. km</li><li class="pro">Bez korózie, uzávierka, klimatizácia</li><li class="pro">~11 % pod férovou cenou</li><li class="con">Vysoký nájazd</li><li class="con">Predajca neistý</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke aspoň 49 dní</p><!-- history-card:end --></article>
+</article>
 <article class="card">
   <div class="card-head"><span class="tag">L200 2.5 DI-D s 98 tis. km za 9 900 €</span><span class="loc">Nitra</span></div>
   <h3><a href="https://auto.bazar.sk/35025319-mitsubishi-l-200/" target="_blank" rel="noopener">Mitsubishi L 200</a></h3>
@@ -299,12 +309,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>bazar.sk</b> · dovezené</div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">9 900 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">11 780 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+16.0 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">11 960 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+17.2 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:53%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:57%"></span></div>
   <ul class="pc"><li class="pro">11/2010, 2.5 DI-D 100 kW, 4x4, manuál, 98 tis. km</li><li class="pro">~17 % pod férovou cenou</li><li class="con">Dovoz</li><li class="con">Nízky nájazd na vek – over históriu km</li><li class="con">Predáva autobazár</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke 7 dní (od 22. 11.)</p><!-- history-card:end --></article>
+</article>
 <article class="card">
   <div class="card-head"><span class="tag">L200 2.5 DI-D Intense s redukciou a uzávierkou</span><span class="loc">Lučenec</span></div>
   <h3><a href="https://auto.bazos.sk/inzerat/197342258/mitsubishi-l-200-25-di-d-dc-intense-4wd-100kw-m5-4d.php" target="_blank" rel="noopener">Mitsubishi L 200 2.5 DI-D DC Intense 4WD, 100kW, M5, 4d.</a></h3>
@@ -312,12 +322,12 @@ Zoradené podľa toho, ako ich odporúčame.</p>
   <div class="facts src">zdroj: <b>bazoš</b> · dovezené</div>
   <div class="prices">
     <div><span class="lbl">Cena</span><span class="big">8 450 €</span></div>
-    <div><span class="lbl">Férová cena</span><span class="mid">9 250 €</span></div>
-    <div><span class="lbl">Pod trhom</span><span class="mid good">+8.6 %</span></div>
+    <div><span class="lbl">Férová cena</span><span class="mid">9 980 €</span></div>
+    <div><span class="lbl">Pod trhom</span><span class="mid good">+15.3 %</span></div>
   </div>
-  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:29%"></span></div>
+  <div class="meter" title="Zľava voči férovej cene (škála 0–30 %)"><span style="width:51%"></span></div>
   <ul class="pc"><li class="pro">2010, 2.5 DI-D 100 kW, 4x4, 5-st. manuál, výbava Intense, 282 tis. km</li><li class="pro">Redukcia, uzávierka diferenciálu</li><li class="pro">~9 % pod férovou cenou</li><li class="con">Veľmi vysoký nájazd</li><li class="con">Dovoz</li><li class="con">Predáva autobazár</li></ul>
-<!-- history-card:start --><p class="note fv-history-card">V ponuke 20 dní (od 9. 11.)</p><!-- history-card:end --></article></div>
+</article></div>
 <div class="subhead">Špeciálne prípady</div>
 <div class="cards"></div>
 
@@ -340,26 +350,26 @@ Krúžkom sú označené odporúčané ponuky. Prejdi myšou na bod a uvidíš d
 <tr>
   <td><b>2.2 DI-D 110 kW</b><div class="sub">Diesel 150 k (2019+), manuál alebo 6-st. automat. Úsporný; over AdBlue a DPF.</div></td>
   <td><span class="stars" aria-label="4 z 5">★★★★<span class="off">★</span></span></td>
-  <td class="num">11</td>
-  <td class="num"><div class="cellbar"><span style="width:100%"></span></div>20 990 €</td>
+  <td class="num">13</td>
+  <td class="num"><div class="cellbar"><span style="width:100%"></span></div>20 600 €</td>
   <td class="num">2020</td>
   <td class="num">125 000 km</td>
 </tr>
 <tr>
   <td><b>2.4 DI-D / MIVEC 113–133 kW</b><div class="sub">Hliníkový diesel 154–181 k (2015–2019). Ťahavý; over DPF a vstrekovače.</div></td>
   <td><span class="stars" aria-label="4 z 5">★★★★<span class="off">★</span></span></td>
-  <td class="num">9</td>
-  <td class="num"><div class="cellbar"><span style="width:91%"></span></div>19 200 €</td>
+  <td class="num">10</td>
+  <td class="num"><div class="cellbar"><span style="width:92%"></span></div>18 850 €</td>
   <td class="num">2017</td>
-  <td class="num">130 000 km</td>
+  <td class="num">147 175 km</td>
 </tr>
 <tr>
   <td><b>2.5 DI-D 100–131 kW</b><div class="sub">Starší diesel 136–178 k (do 2015). Odolný a jednoduchý; over turbo a spojku.</div></td>
   <td><span class="stars" aria-label="4 z 5">★★★★<span class="off">★</span></span></td>
   <td class="num">15</td>
-  <td class="num"><div class="cellbar"><span style="width:56%"></span></div>11 650 €</td>
+  <td class="num"><div class="cellbar"><span style="width:57%"></span></div>11 650 €</td>
   <td class="num">2011</td>
-  <td class="num">207 000 km</td>
+  <td class="num">200 378 km</td>
 </tr></tbody>
 </table>
 </div>
@@ -368,6 +378,15 @@ Krúžkom sú označené odporúčané ponuky. Prejdi myšou na bod a uvidíš d
   a Rangeru s rámom, pohonom 4x4 (Super Select) a ťažným do 3,1–3,5 t.</p>
   <p><b>Ktorý motor zvoliť?</b> Všetky sú diesely. <b>2.4 DI-D</b> (2015–2019) je najsilnejší, <b>2.2 DI-D</b> (2019+) je úspornejší.
   Kabína <b>Double Cab</b> má 5 miest, Club Cab je pracovná.</p>
+</div>
+
+<h2>Na čo si dať pozor</h2>
+<div class="warn">
+  <p><b>Lacné kvôli extrémnemu nájazdu</b> (viac ako 35 tis. km ročne, typicky flotila alebo taxi):</p>
+  <ul><li><a href='https://auto.bazos.sk/inzerat/196500474/mitsubishi-l200-triton.php' target='_blank' rel='noopener'>Mitsubishi L200 triton</a>: 2020, 310 000 km → 49 000 km/rok. Lacné je kvôli nájazdu.</li><li><a href='https://auto.bazar.sk/39774091-mitsubishi-l-200-2-2-di-d-work-edition-doppelkabine/' target='_blank' rel='noopener'>Mitsubishi L 200 2.2 DI-D WORK EDITION DOPPELKABINE</a>: 2021, 209 425 km → 39 000 km/rok. Lacné je kvôli nájazdu.</li></ul>
+  <p><b>Ďalšie veci, ktoré sme v inzerátoch našli:</b></p><ul><li>L200 je na Slovensku menej rozšírená (asi 40 inzerátov) – férová cena je preto menej presná než pri bežných modeloch.</li><li>Lacnejšia L200 z 2014 z Dunajskej Stredy má podľa inzerátu poškodenú zadnú časť – neodporúčame ju bez obhliadky.</li><li>Pick-upy sú často firemné autá – pri cene bez DPH počítame s cenou s DPH; over aj zápis v TP (N1 alebo M1).</li></ul><p><b>Pajero, Outlander a iné modely z vyhľadávania, nové autá z 2026, inzeráty s chybným nájazdom</b> (14 inzerátov) sme z rebríčka vynechali.</p>
+  <p>Ďalších <b>27</b> inzerátov nemá v texte rok alebo kilometre, takže ich nebolo možné ohodnotiť.
+  Ak ťa niektorý zaujme, predajcu sa na tieto údaje opýtaj.</p>
 </div>
 
 <h2>Kompletný rebríček</h2>
@@ -407,15 +426,15 @@ Krúžkom sú označené odporúčané ponuky. Prejdi myšou na bod a uvidíš d
 </ul>
 
 <footer>
-  Zdroj: auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (len ponuky zo Slovenska, to isté auto na viacerých portáloch je započítané raz), sťahované cez lokálny MCP server bazos-mcp (nástroj <code>fair_price</code>), 23. 11. 2026.
-  Model: ridge regresia log(ceny s DPH) podľa veku, veku², km, km², prevodovky, typu predajcu, motora, karosérie, pohonu 4x4, pôvodu (SR / dovoz) a portálu. Vzorka 35
-  inzerátov, R² 92 %. Parametre sú vyťažené z textu inzerátov, a preto môžu obsahovať chyby. Odporúčané ponuky sme overili
+  Zdroj: auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (len ponuky zo Slovenska, to isté auto na viacerých portáloch je započítané raz), sťahované cez lokálny MCP server bazos-mcp (nástroj <code>fair_price</code>), 29. 11. 2026.
+  Model: ridge regresia log(ceny s DPH) podľa veku, veku², km, km², prevodovky, typu predajcu, motora, karosérie, pohonu 4x4, pôvodu (SR / dovoz) a portálu. Vzorka 38
+  inzerátov, R² 91 %. Parametre sú vyťažené z textu inzerátov, a preto môžu obsahovať chyby. Odporúčané ponuky sme overili
   prečítaním celého inzerátu. Hodnotenie motorov je odborný odhad, nie výsledok modelu.
 </footer>
 </main>
 
 <script>
-const DATA = [{"id":"197666384","url":"https://auto.bazos.sk/inzerat/197666384/mitsubishi-l200-22-di-d-110-kw-double-cab-2020.php","title":"Mitsubishi L200 2.2 DI-D 110 kW, Double Cab, 2020","price":19450,"price_gross":19450,"fair_price":23970,"discount_pct":18.9,"verdict":"výrazne pod trhom – over prečo","year":2020,"km":107000,"km_per_year":16900,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"manual","seller_type":"uncertain","location":"Liptovský Mikuláš","flags":[],"pick":"top","source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"bs-35025319","url":"https://auto.bazar.sk/35025319-mitsubishi-l-200/","title":"Mitsubishi L 200","price":9900,"price_gross":9900,"fair_price":11780,"discount_pct":16,"verdict":"výrazne pod trhom – over prečo","year":2010,"km":98000,"km_per_year":6000,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Nitra","flags":[],"pick":"budget","source":"bazarsk","origin":"dovoz","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"ab-Aex5VWlQNU6","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-predam-l200-rv-2020/Aex5VWlQNU6/","title":"Mitsubishi L 200 Predám L200 rv 2020","price":20500,"price_gross":20500,"fair_price":24030,"discount_pct":14.7,"verdict":"pod trhom","year":2020,"km":154200,"km_per_year":24300,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"automatic","seller_type":"private","location":"Rovinka","flags":[],"pick":"top","source":"autobazar","origin":"SR","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"ab-AeRrYNxG-ka","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-110kw-double-cab-4x4/AeRrYNxG-ka/","title":"Mitsubishi L 200 110kW Double Cab 4x4","price":20900,"price_gross":20900,"fair_price":24160,"discount_pct":13.5,"verdict":"pod trhom","year":2020,"km":176052,"km_per_year":27800,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"automatic","seller_type":"uncertain","location":"Strážske","flags":[],"pick":"top","source":"autobazar","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"197446185","url":"https://auto.bazos.sk/inzerat/197446185/mitsubishi-l200-25-di-d.php","title":"Mitsubishi L200 2.5 DI-D","price":12450,"price_gross":12450,"fair_price":14290,"discount_pct":12.9,"verdict":"pod trhom","year":2014,"km":137889,"km_per_year":11200,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":null,"seller_type":"dealer","location":"Dunajská Streda","flags":["prevodovka nezistená"],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"196405664","url":"https://auto.bazos.sk/inzerat/196405664/mitsubishi-l200-2014-208-tkm.php","title":"Mitsubishi L200 2014 208 tkm","price":10500,"price_gross":10500,"fair_price":12000,"discount_pct":12.5,"verdict":"pod trhom","year":2014,"km":209000,"km_per_year":16900,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":null,"seller_type":"uncertain","location":"Žilina","flags":["prevodovka nezistená"],"pick":"budget","source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"196071713","url":"https://auto.bazos.sk/inzerat/196071713/l200-iba-80xxx-km.php","title":"L200  iba  iba 80000 km","price":14000,"price_gross":14000,"fair_price":15680,"discount_pct":10.7,"verdict":"pod trhom","year":2016,"km":80000,"km_per_year":7700,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":null,"seller_type":"uncertain","location":"Liptovský Mikuláš","flags":["prevodovka nezistená"],"pick":"budget","source":"bazos","origin":"dovoz","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"197514897","url":"https://auto.bazos.sk/inzerat/197514897/mitsubishi-l200-25-di-d-rallitronic-double-cab-invite-123kw.php","title":"MITSUBISHI L200 2.5 DI-D Rallitronic Double Cab Invite 123kw","price":8499,"price_gross":8499,"fair_price":9390,"discount_pct":9.5,"verdict":"pod trhom","year":2011,"km":348000,"km_per_year":22700,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"uncertain","location":"Humenné","flags":[],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":"Invite","tier":2},{"id":"ab-Amr0l8-6WbI","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-24-di-d-double-cab/Amr0l8-6WbI/","title":"Mitsubishi L 200 2.4 DI-D Double Cab","price":19200,"price_gross":19200,"fair_price":21180,"discount_pct":9.4,"verdict":"pod trhom","year":2017,"km":100000,"km_per_year":10700,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Dunajská Streda","flags":[],"pick":null,"source":"autobazar","origin":null,"also_listed":[{"source":"bazarsk","id":"bs-39677191","url":"https://auto.bazar.sk/39677191-mitsubishi-l-200-2-4-di-d-double-cab/","price":19200}],"body":"pickup","trim":null,"tier":null},{"id":"bs-39611949","url":"https://auto.bazar.sk/39611949-mitsubishi-l-200-2-5-di-d-131kw-a-t-2015-2016/","title":"Mitsubishi L 200 2.5 DI-D,131kW,A/T (2015-2016)","price":13600,"price_gross":13600,"fair_price":15000,"discount_pct":9.3,"verdict":"pod trhom","year":2015,"km":120000,"km_per_year":10600,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"automatic","seller_type":"dealer","location":"Zlaté Moravce","flags":[],"pick":null,"source":"bazarsk","origin":"dovoz","also_listed":[{"source":"autobazar","id":"ab-AmGaJYoOyhn","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-l200-24-di-d-mivec-double-cab-intense-at/AmGaJYoOyhn/","price":13600}],"body":"pickup","trim":null,"tier":null},{"id":"197342258","url":"https://auto.bazos.sk/inzerat/197342258/mitsubishi-l-200-25-di-d-dc-intense-4wd-100kw-m5-4d.php","title":"Mitsubishi L 200 2.5 DI-D DC Intense 4WD, 100kW, M5, 4d.","price":8450,"price_gross":8450,"fair_price":9250,"discount_pct":8.6,"verdict":"pod trhom","year":2010,"km":281910,"km_per_year":17300,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Lučenec","flags":[],"pick":"budget","source":"bazos","origin":"dovoz","also_listed":[],"body":"pickup","trim":"Intense","tier":3},{"id":"bs-39737405","url":"https://auto.bazar.sk/39737405-mitsubishi-l200-2-2-di-d/","title":"Mitsubishi L200 2.2 DI-D","price":20600,"price_gross":20600,"fair_price":21940,"discount_pct":6.1,"verdict":"férová cena","year":2020,"km":125325,"km_per_year":19800,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"manual","seller_type":"dealer","location":"Bratislava V - Petržalka","flags":[],"pick":null,"source":"bazarsk","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"bs-39506232","url":"https://auto.bazar.sk/39506232-mitsubishi-l-200-2-5d-131kw-aut/","title":"Mitsubishi L 200 2,5D 131KW AUT","price":13800,"price_gross":13800,"fair_price":14560,"discount_pct":5.2,"verdict":"férová cena","year":2015,"km":168000,"km_per_year":14800,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"automatic","seller_type":"dealer","location":"Modra","flags":[],"pick":null,"source":"bazarsk","origin":null,"also_listed":[{"source":"autobazar","id":"ab-AmxOklonMD3","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-25d-131kw-aut/AmxOklonMD3/","price":13800}],"body":"pickup","trim":null,"tier":null},{"id":"ab-AeTHV3jzqvn","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-2017/AeTHV3jzqvn/","title":"Mitsubishi L 200 Automat","price":18499,"price_gross":18499,"fair_price":19350,"discount_pct":4.4,"verdict":"férová cena","year":2017,"km":136000,"km_per_year":14600,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"automatic","seller_type":"private","location":"Chlmec","flags":[],"pick":null,"source":"autobazar","origin":"SR","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"bs-39774091","url":"https://auto.bazar.sk/39774091-mitsubishi-l-200-2-2-di-d-work-edition-doppelkabine/","title":"Mitsubishi L 200 2.2 DI-D WORK EDITION DOPPELKABINE","price":19900,"price_gross":19900,"fair_price":20800,"discount_pct":4.3,"verdict":"férová cena","year":2021,"km":209425,"km_per_year":39300,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"manual","seller_type":"dealer","location":"Kremnica","flags":["vysoký nájazd 39000 km/rok – flotila / taxi?"],"pick":null,"source":"bazarsk","origin":"SR","also_listed":[{"source":"autobazar","id":"ab-AeIaVufO9HG","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-22-di-d-work-edition-doppelkabine/AeIaVufO9HG/","price":19900}],"body":"pickup","trim":null,"tier":null},{"id":"ab-Amyvn2bx3ew","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-25-di-d-double-cab-intense-at/Amyvn2bx3ew/","title":"Mitsubishi L 200 2.5 DI-D Double Cab Intense A/T","price":10499,"price_gross":10499,"fair_price":10680,"discount_pct":1.7,"verdict":"férová cena","year":2010,"km":168000,"km_per_year":10300,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"automatic","seller_type":"dealer","location":"Dunajská Streda","flags":[],"pick":null,"source":"autobazar","origin":null,"also_listed":[{"source":"bazarsk","id":"bs-39677340","url":"https://auto.bazar.sk/39677340-mitsubishi-l-200-2-5-di-d-double-cab-intense-a-t/","price":10499}],"body":"pickup","trim":"Intense","tier":3},{"id":"bs-39025854","url":"https://auto.bazar.sk/39025854-mitsubishi-l-200-2019-2-4-di-d-110kw-double-cab-4x4/","title":"Mitsubishi L 200 2019 2.4 DI-D 110kW Double Cab 4x4","price":20990,"price_gross":20990,"fair_price":21330,"discount_pct":1.6,"verdict":"férová cena","year":2019,"km":106592,"km_per_year":14500,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"manual","seller_type":"dealer","location":"Spišská Nová Ves","flags":[],"pick":null,"source":"bazarsk","origin":"dovoz","also_listed":[{"source":"autobazar","id":"ab-AmPQkaw4QXR","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-2019-24-di-d-110kw-double-cab-4x4/AmPQkaw4QXR/","price":20990}],"body":"pickup","trim":null,"tier":null},{"id":"197315838","url":"https://auto.bazos.sk/inzerat/197315838/mitsubishi-l200-24-di-d-double-cab.php","title":"Mitsubishi L200 2.4 DI-D Double Cab (133 kW / 181 koní)","price":19500,"price_gross":19500,"fair_price":19500,"discount_pct":0,"verdict":"férová cena","year":2018,"km":199500,"km_per_year":23900,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"manual","seller_type":"uncertain","location":"Spišská Nová Ves","flags":[],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"197536895","url":"https://auto.bazos.sk/inzerat/197536895/mitsubishi-l200-25-13ikw-manual.php","title":"mitsubishi l200 2,5 131kw manual","price":11650,"price_gross":11650,"fair_price":11560,"discount_pct":-0.8,"verdict":"férová cena","year":2011,"km":207000,"km_per_year":13500,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Čadca","flags":[],"pick":null,"source":"bazos","origin":"dovoz","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"197253485","url":"https://auto.bazos.sk/inzerat/197253485/mitsubishi-l200-25-di-d-super-select.php","title":"Mitsubishi l200 2.5 DI-D Super select","price":12000,"price_gross":12000,"fair_price":11780,"discount_pct":-1.9,"verdict":"férová cena","year":2012,"km":231000,"km_per_year":16100,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":null,"seller_type":"uncertain","location":"Bánovce nad Bebravou","flags":["prevodovka nezistená"],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"196707415","url":"https://auto.bazos.sk/inzerat/196707415/mitsubishi-l-200.php","title":"Mitsubishi L 200","price":8640,"price_gross":8640,"fair_price":8480,"discount_pct":-1.9,"verdict":"férová cena","year":2011,"km":260000,"km_per_year":17000,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":null,"seller_type":"uncertain","location":"Bratislava","flags":["prevodovka nezistená"],"pick":null,"source":"bazos","origin":"SR","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"197453156","url":"https://auto.bazos.sk/inzerat/197453156/l200-25-tdi-2011.php","title":"L200 2.5 TDi 2011","price":10800,"price_gross":10800,"fair_price":10470,"discount_pct":-3.2,"verdict":"férová cena","year":2011,"km":221340,"km_per_year":14400,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":null,"seller_type":"uncertain","location":"Brezno","flags":["prevodovka nezistená"],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"bs-39754928","url":"https://auto.bazar.sk/39754928-mitsubishi-l-200-2-5-di-d-double-cabin-100kw-na-splatky-na-protiucet/","title":"Mitsubishi L 200 2.5 DI-D Double Cabin 100kW / NA SPLÁTKY / NA PROTIÚČET","price":11990,"price_gross":11990,"fair_price":11420,"discount_pct":-5,"verdict":"férová cena","year":2011,"km":213603,"km_per_year":13900,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Bratislava","flags":[],"pick":null,"source":"bazarsk","origin":null,"also_listed":[{"source":"bazos","id":"197372731","url":"https://auto.bazos.sk/inzerat/197372731/mitsubishi-l-200-25-di-d-double-cabin-100kw.php","price":11990},{"source":"autobazar","id":"ab-AmNoNPl94K2","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-25-di-d-double-cabin-100kw-na-splatky-na-protiucet/AmNoNPl94K2/","price":11990}],"body":"pickup","trim":null,"tier":null},{"id":"ab-Ae_veX_C8_U","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-2022/Ae_veX_C8_U/","title":"Mitsubishi L 200 2022","price":35000,"price_gross":35000,"fair_price":32840,"discount_pct":-6.6,"verdict":"férová cena","year":2022,"km":108000,"km_per_year":24900,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"automatic","seller_type":"dealer","location":"Tvrdošín","flags":[],"pick":null,"source":"autobazar","origin":null,"also_listed":[{"source":"bazos","id":"197123508","url":"https://auto.bazos.sk/inzerat/197123508/mitsubishi-l200-4x4-2022.php","price":28500}],"body":"pickup","trim":null,"tier":null},{"id":"bs-39516102","url":"https://auto.bazar.sk/39516102-mitsubishi-l-200-l200-2-4-di-d-double-cab-intense-4wd-a-t/","title":"Mitsubishi L 200 L200 2.4 DI-D Double Cab Intense 4WD A/T","price":25999,"price_gross":25999,"fair_price":24240,"discount_pct":-7.3,"verdict":"nad trhom","year":2020,"km":124250,"km_per_year":19600,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"automatic","seller_type":"dealer","location":"Prievidza","flags":[],"pick":null,"source":"bazarsk","origin":null,"also_listed":[{"source":"bazos","id":"197636637","url":"https://auto.bazos.sk/inzerat/197636637/mitsubishi-l-200-top-stav.php","price":25999},{"source":"autobazar","id":"ab-AmPeqwiSsAV","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-l200-24-di-d-double-cab-intense-4wd-at/AmPeqwiSsAV/","price":25999}],"body":"pickup","trim":"Intense","tier":3},{"id":"bs-39734289","url":"https://auto.bazar.sk/39734289-mitsubishi-l200-2-4-di-d/","title":"Mitsubishi L200 2.4 DI-D","price":23000,"price_gross":23000,"fair_price":21380,"discount_pct":-7.6,"verdict":"nad trhom","year":2017,"km":94814,"km_per_year":10200,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Bratislava V - Petržalka","flags":[],"pick":null,"source":"bazarsk","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"197441172","url":"https://auto.bazos.sk/inzerat/197441172/mitsubishi-l200-25-did.php","title":"MITSUBISHI L200 2,5 DID","price":17000,"price_gross":17000,"fair_price":15480,"discount_pct":-9.8,"verdict":"nad trhom","year":2014,"km":154000,"km_per_year":12500,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Prievidza","flags":[],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"bs-39533206","url":"https://auto.bazar.sk/39533206-mitsubishi-l-200-l200-2-4-di-d-mivec-double-cab-intense/","title":"Mitsubishi L 200 L200 2.4 DI-D MIVEC Double Cab Intense","price":19900,"price_gross":19900,"fair_price":18050,"discount_pct":-10.2,"verdict":"nad trhom","year":2017,"km":158350,"km_per_year":17000,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Rovinka","flags":[],"pick":null,"source":"bazarsk","origin":"SR","also_listed":[{"source":"autobazar","id":"ab-Am95nJAnOr8","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-l200-24-di-d-mivec-double-cab-intense/Am95nJAnOr8/","price":19900},{"source":"bazos","id":"196079087","url":"https://auto.bazos.sk/inzerat/196079087/mitsubishi-l-200-l200-24-di-d-mivec-double-cab-intense.php","price":19900}],"body":"pickup","trim":"Intense","tier":3},{"id":"196500474","url":"https://auto.bazos.sk/inzerat/196500474/mitsubishi-l200-triton.php","title":"Mitsubishi L200 triton","price":21500,"price_gross":21500,"fair_price":19240,"discount_pct":-11.7,"verdict":"nad trhom","year":2020,"km":310000,"km_per_year":48900,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":null,"seller_type":"uncertain","location":"Dunajská Streda","flags":["vysoký nájazd 49000 km/rok – flotila / taxi?","prevodovka nezistená"],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"196880741","url":"https://auto.bazos.sk/inzerat/196880741/mitsubishi-l200-25-di-d-double-cab-intense.php","title":"Mitsubishi  L200 2.5 DI-D Double Cab Intense","price":12500,"price_gross":12500,"fair_price":11130,"discount_pct":-12.3,"verdict":"nad trhom","year":2012,"km":200378,"km_per_year":14000,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Zlaté Moravce","flags":[],"pick":null,"source":"bazos","origin":"dovoz","also_listed":[],"body":"pickup","trim":"Intense","tier":3},{"id":"ab-Am_OPjpGcku","url":"https://www.autobazar.eu/detail/mitsubishi-l-200/Am_OPjpGcku/","title":"Mitsubishi L 200","price":13590,"price_gross":13590,"fair_price":12020,"discount_pct":-13,"verdict":"nad trhom","year":2010,"km":126000,"km_per_year":7700,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"dealer","location":"Brestovany","flags":[],"pick":null,"source":"autobazar","origin":"dovoz","also_listed":[{"source":"bazarsk","id":"bs-39292868","url":"https://auto.bazar.sk/39292868-mitsubishi-l-200/","price":13590}],"body":"pickup","trim":null,"tier":null},{"id":"196963854","url":"https://auto.bazos.sk/inzerat/196963854/mitsubishi-l-200-l200-24-di-d-double-cab-invite-4wd.php","title":"Mitsubishi L 200 L200 2.2 DI-D Double Cab Invite 4WD","price":25500,"price_gross":25500,"fair_price":22490,"discount_pct":-13.4,"verdict":"nad trhom","year":2019,"km":35000,"km_per_year":4800,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"manual","seller_type":"dealer","location":"Ružomberok","flags":[],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":"Invite","tier":2},{"id":"196667095","url":"https://auto.bazos.sk/inzerat/196667095/l-200-top-stave.php","title":"L 200 TOP stave","price":17000,"price_gross":17000,"fair_price":14450,"discount_pct":-17.6,"verdict":"výrazne nad trhom","year":2014,"km":115000,"km_per_year":9300,"eg":"2.5 DI-D 100–131 kW","cg":1,"transmission":"manual","seller_type":"uncertain","location":"Nitra","flags":[],"pick":null,"source":"bazos","origin":"dovoz","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"ab-AejQbnq-Qfj","url":"https://www.autobazar.eu/detail/mitsubishi-l-200-mitsubishu-l200/AejQbnq-Qfj/","title":"Mitsubishi L 200 Mitsubishu L200","price":31000,"price_gross":31000,"fair_price":23760,"discount_pct":-30.5,"verdict":"výrazne nad trhom","year":2019,"km":125000,"km_per_year":17000,"eg":"2.2 DI-D 110 kW","cg":0,"transmission":"automatic","seller_type":"private","location":"Hriňová","flags":[],"pick":null,"source":"autobazar","origin":"dovoz","also_listed":[],"body":"pickup","trim":null,"tier":null},{"id":"196720420","url":"https://auto.bazos.sk/inzerat/196720420/mitsubishi-l200.php","title":"Mitsubishi L200","price":21990,"price_gross":21990,"fair_price":16580,"discount_pct":-32.7,"verdict":"výrazne nad trhom","year":2017,"km":130000,"km_per_year":13900,"eg":"2.4 DI-D / MIVEC 113–133 kW","cg":1,"transmission":null,"seller_type":"uncertain","location":"Prievidza","flags":["prevodovka nezistená"],"pick":null,"source":"bazos","origin":null,"also_listed":[],"body":"pickup","trim":null,"tier":null}];
+const DATA = [{"id": "197844796", "url": "https://auto.bazos.sk/inzerat/197844796/predam-mitsubishi-l200.php", "title": "Predám Mitsubishi L200", "price": 12000, "price_gross": 12000, "fair_price": 15640.0, "discount_pct": 23.3, "verdict": "výrazne pod trhom – over prečo", "year": 2019, "km": 72000, "km_per_year": 9800.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": null, "seller_type": "uncertain", "location": "Veľký Krtíš", "flags": ["prevodovka nezistená"], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "bs-35025319", "url": "https://auto.bazar.sk/35025319-mitsubishi-l-200/", "title": "Mitsubishi L 200", "price": 9900, "price_gross": 9900, "fair_price": 11960.0, "discount_pct": 17.2, "verdict": "výrazne pod trhom – over prečo", "year": 2010, "km": 98000, "km_per_year": 6000.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Nitra", "flags": [], "pick": "budget", "source": "bazarsk", "origin": "dovoz", "also_listed": [], "body": "pickup"}, {"id": "197342258", "url": "https://auto.bazos.sk/inzerat/197342258/mitsubishi-l-200-25-di-d-dc-intense-4wd-100kw-m5-4d.php", "title": "Mitsubishi L 200 2.5 DI-D DC Intense 4WD, 100kW, M5, 4d.", "price": 8450, "price_gross": 8450, "fair_price": 9980.0, "discount_pct": 15.3, "verdict": "výrazne pod trhom – over prečo", "year": 2010, "km": 281910, "km_per_year": 17300.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Lučenec", "flags": [], "pick": "budget", "source": "bazos", "origin": "dovoz", "also_listed": [], "body": "pickup"}, {"id": "ab-AeRrYNxG-ka", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-110kw-double-cab-4x4/AeRrYNxG-ka/", "title": "Mitsubishi L 200 110kW Double Cab 4x4", "price": 20900, "price_gross": 20900, "fair_price": 24410.0, "discount_pct": 14.4, "verdict": "pod trhom", "year": 2020, "km": 176052, "km_per_year": 27800.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "automatic", "seller_type": "uncertain", "location": "Strážske", "flags": [], "pick": "top", "source": "autobazar", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "bs-39506232", "url": "https://auto.bazar.sk/39506232-mitsubishi-l-200-2-5d-131kw-aut/", "title": "Mitsubishi L 200 2,5D 131KW AUT", "price": 13800, "price_gross": 13800, "fair_price": 16120.0, "discount_pct": 14.4, "verdict": "pod trhom", "year": 2015, "km": 168000, "km_per_year": 14800.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "automatic", "seller_type": "dealer", "location": "Modra", "flags": [], "pick": null, "source": "bazarsk", "origin": null, "also_listed": [{"source": "autobazar", "id": "ab-AmxOklonMD3", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-25d-131kw-aut/AmxOklonMD3/", "price": 13800}], "body": "pickup"}, {"id": "ab-Aex5VWlQNU6", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-predam-l200-rv-2020/Aex5VWlQNU6/", "title": "Mitsubishi L 200 Predám L200 rv 2020", "price": 20500, "price_gross": 20500, "fair_price": 23860.0, "discount_pct": 14.1, "verdict": "pod trhom", "year": 2020, "km": 154200, "km_per_year": 24300.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "automatic", "seller_type": "private", "location": "Rovinka", "flags": [], "pick": "top", "source": "autobazar", "origin": "SR", "also_listed": [], "body": "pickup"}, {"id": "197666384", "url": "https://auto.bazos.sk/inzerat/197666384/mitsubishi-l200-22-di-d-110-kw-double-cab-2020.php", "title": "Mitsubishi L200 2.2 DI-D 110 kW, Double Cab, 2020", "price": 19450, "price_gross": 19450, "fair_price": 22330.0, "discount_pct": 12.9, "verdict": "pod trhom", "year": 2020, "km": 107000, "km_per_year": 16900.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "manual", "seller_type": "uncertain", "location": "Liptovský Mikuláš", "flags": [], "pick": "top", "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "196405664", "url": "https://auto.bazos.sk/inzerat/196405664/mitsubishi-l200-2014-208-tkm.php", "title": "Mitsubishi L200 2014 208 tkm", "price": 10500, "price_gross": 10500, "fair_price": 11870.0, "discount_pct": 11.6, "verdict": "pod trhom", "year": 2014, "km": 209000, "km_per_year": 16900.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": null, "seller_type": "uncertain", "location": "Žilina", "flags": ["prevodovka nezistená"], "pick": "budget", "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "197315838", "url": "https://auto.bazos.sk/inzerat/197315838/mitsubishi-l200-24-di-d-double-cab.php", "title": "Mitsubishi L200 2.4 DI-D Double Cab (133 kW / 181 koní)", "price": 19500, "price_gross": 19500, "fair_price": 21890.0, "discount_pct": 10.9, "verdict": "pod trhom", "year": 2018, "km": 199500, "km_per_year": 23900.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "manual", "seller_type": "uncertain", "location": "Spišská Nová Ves", "flags": [], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "198030821", "url": "https://auto.bazos.sk/inzerat/198030821/mitsubishi-l-200-l200-24-di-d-mivec-double-cab-intense.php", "title": "Mitsubishi L 200 L200 2.4 DI-D MIVEC Double Cab Intense", "price": 15490, "price_gross": 15490, "fair_price": 17200.0, "discount_pct": 9.9, "verdict": "pod trhom", "year": 2016, "km": 210000, "km_per_year": 20300.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "automatic", "seller_type": "uncertain", "location": "Lučenec", "flags": [], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "ab-AeTHV3jzqvn", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-2017/AeTHV3jzqvn/", "title": "Mitsubishi L 200 Automat", "price": 18499, "price_gross": 18499, "fair_price": 20190.0, "discount_pct": 8.4, "verdict": "pod trhom", "year": 2017, "km": 136000, "km_per_year": 14600.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "automatic", "seller_type": "private", "location": "Chlmec", "flags": [], "pick": null, "source": "autobazar", "origin": "SR", "also_listed": [], "body": "pickup"}, {"id": "197940687", "url": "https://auto.bazos.sk/inzerat/197940687/mitsubishi-l200-25-di-d.php", "title": "Mitsubishi L200 2.5 DI-D", "price": 12450, "price_gross": 12450, "fair_price": 13560.0, "discount_pct": 8.2, "verdict": "pod trhom", "year": 2014, "km": 137889, "km_per_year": 11200.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": null, "seller_type": "dealer", "location": "Dunajská Streda", "flags": ["prevodovka nezistená"], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "197514897", "url": "https://auto.bazos.sk/inzerat/197514897/mitsubishi-l200-25-di-d-rallitronic-double-cab-invite-123kw.php", "title": "MITSUBISHI L200 2.5 DI-D Rallitronic Double Cab Invite 123kw", "price": 8499, "price_gross": 8499, "fair_price": 9230.0, "discount_pct": 8.0, "verdict": "pod trhom", "year": 2011, "km": 348000, "km_per_year": 22700.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "uncertain", "location": "Humenné", "flags": [], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "ab-Amr0l8-6WbI", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-24-di-d-double-cab/Amr0l8-6WbI/", "title": "Mitsubishi L 200 2.4 DI-D Double Cab", "price": 19200, "price_gross": 19200, "fair_price": 20420.0, "discount_pct": 6.0, "verdict": "férová cena", "year": 2017, "km": 100000, "km_per_year": 10700.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Dunajská Streda", "flags": [], "pick": null, "source": "autobazar", "origin": null, "also_listed": [{"source": "bazarsk", "id": "bs-39677191", "url": "https://auto.bazar.sk/39677191-mitsubishi-l-200-2-4-di-d-double-cab/", "price": 19200}], "body": "pickup"}, {"id": "196071713", "url": "https://auto.bazos.sk/inzerat/196071713/l200-iba-80xxx-km.php", "title": "L200  iba  iba 80000 km", "price": 14000, "price_gross": 14000, "fair_price": 14880.0, "discount_pct": 5.9, "verdict": "férová cena", "year": 2016, "km": 80000, "km_per_year": 7700.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": null, "seller_type": "uncertain", "location": "Liptovský Mikuláš", "flags": ["prevodovka nezistená"], "pick": "budget", "source": "bazos", "origin": "dovoz", "also_listed": [], "body": "pickup"}, {"id": "bs-39774091", "url": "https://auto.bazar.sk/39774091-mitsubishi-l-200-2-2-di-d-work-edition-doppelkabine/", "title": "Mitsubishi L 200 2.2 DI-D WORK EDITION DOPPELKABINE", "price": 19900, "price_gross": 19900, "fair_price": 20930.0, "discount_pct": 4.9, "verdict": "férová cena", "year": 2021, "km": 209425, "km_per_year": 39300.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "manual", "seller_type": "dealer", "location": "Kremnica", "flags": ["vysoký nájazd 39000 km/rok – flotila / taxi?"], "pick": null, "source": "bazarsk", "origin": "SR", "also_listed": [{"source": "autobazar", "id": "ab-AeIaVufO9HG", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-22-di-d-work-edition-doppelkabine/AeIaVufO9HG/", "price": 19900}], "body": "pickup"}, {"id": "bs-39025854", "url": "https://auto.bazar.sk/39025854-mitsubishi-l-200-2019-2-4-di-d-110kw-double-cab-4x4/", "title": "Mitsubishi L 200 2019 2.4 DI-D 110kW Double Cab 4x4", "price": 20490, "price_gross": 20490, "fair_price": 21170.0, "discount_pct": 3.2, "verdict": "férová cena", "year": 2019, "km": 106592, "km_per_year": 14500.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "manual", "seller_type": "dealer", "location": "Spišská Nová Ves", "flags": [], "pick": null, "source": "bazarsk", "origin": "dovoz", "also_listed": [{"source": "autobazar", "id": "ab-AmPQkaw4QXR", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-2019-24-di-d-110kw-double-cab-4x4/AmPQkaw4QXR/", "price": 20490}], "body": "pickup"}, {"id": "bs-39737405", "url": "https://auto.bazar.sk/39737405-mitsubishi-l200-2-2-di-d/", "title": "Mitsubishi L200 2.2 DI-D", "price": 20600, "price_gross": 20600, "fair_price": 20820.0, "discount_pct": 1.0, "verdict": "férová cena", "year": 2020, "km": 125325, "km_per_year": 19800.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "manual", "seller_type": "dealer", "location": "Bratislava V - Petržalka", "flags": [], "pick": null, "source": "bazarsk", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "197536895", "url": "https://auto.bazos.sk/inzerat/197536895/mitsubishi-l200-25-13ikw-manual.php", "title": "mitsubishi l200 2,5 131kw manual", "price": 11650, "price_gross": 11650, "fair_price": 11760.0, "discount_pct": 0.9, "verdict": "férová cena", "year": 2011, "km": 207000, "km_per_year": 13500.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Čadca", "flags": [], "pick": null, "source": "bazos", "origin": "dovoz", "also_listed": [], "body": "pickup"}, {"id": "bs-39754928", "url": "https://auto.bazar.sk/39754928-mitsubishi-l-200-2-5-di-d-double-cabin-100kw-na-splatky-na-protiucet/", "title": "Mitsubishi L 200 2.5 DI-D Double Cabin 100kW / NA SPLÁTKY / NA PROTIÚČET", "price": 11990, "price_gross": 11990, "fair_price": 12050.0, "discount_pct": 0.5, "verdict": "férová cena", "year": 2011, "km": 213603, "km_per_year": 13900.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Bratislava", "flags": [], "pick": null, "source": "bazarsk", "origin": null, "also_listed": [{"source": "bazos", "id": "197962537", "url": "https://auto.bazos.sk/inzerat/197962537/mitsubishi-l-200-25-di-d-double-cabin-100kw.php", "price": 11990}, {"source": "autobazar", "id": "ab-AmNoNPl94K2", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-25-di-d-double-cabin-100kw-na-splatky-na-protiucet/AmNoNPl94K2/", "price": 11990}], "body": "pickup"}, {"id": "197934766", "url": "https://auto.bazos.sk/inzerat/197934766/mitsubishi-l-200-22-di-d-4wd-dc-invite-work-edition.php", "title": "Mitsubishi L 200 2.2 DI-D 4WD DC INVITE WORK EDITION", "price": 19250, "price_gross": 19250, "fair_price": 19330.0, "discount_pct": 0.4, "verdict": "férová cena", "year": 2020, "km": 150848, "km_per_year": 23800.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "manual", "seller_type": "dealer", "location": "Lučenec", "flags": [], "pick": null, "source": "bazos", "origin": "dovoz", "also_listed": [{"source": "autobazar", "id": "ab-AezFIWZBIgf", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-22-di-d-4wd-dc-invite-work-edition/AezFIWZBIgf/", "price": 19750}], "body": "pickup"}, {"id": "ab-Amyvn2bx3ew", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-25-di-d-double-cab-intense-at/Amyvn2bx3ew/", "title": "Mitsubishi L 200 2.5 DI-D Double Cab Intense A/T", "price": 10499, "price_gross": 10499, "fair_price": 10420.0, "discount_pct": -0.7, "verdict": "férová cena", "year": 2010, "km": 168000, "km_per_year": 10300.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "automatic", "seller_type": "dealer", "location": "Dunajská Streda", "flags": [], "pick": null, "source": "autobazar", "origin": null, "also_listed": [{"source": "bazarsk", "id": "bs-39677340", "url": "https://auto.bazar.sk/39677340-mitsubishi-l-200-2-5-di-d-double-cab-intense-a-t/", "price": 10499}], "body": "pickup"}, {"id": "196707415", "url": "https://auto.bazos.sk/inzerat/196707415/mitsubishi-l-200.php", "title": "Mitsubishi L 200", "price": 8640, "price_gross": 8640, "fair_price": 8440.0, "discount_pct": -2.3, "verdict": "férová cena", "year": 2011, "km": 260000, "km_per_year": 17000.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": null, "seller_type": "uncertain", "location": "Bratislava", "flags": ["prevodovka nezistená"], "pick": null, "source": "bazos", "origin": "SR", "also_listed": [], "body": "pickup"}, {"id": "bs-39533206", "url": "https://auto.bazar.sk/39533206-mitsubishi-l-200-l200-2-4-di-d-mivec-double-cab-intense/", "title": "Mitsubishi L 200 L200 2.4 DI-D MIVEC Double Cab Intense", "price": 19900, "price_gross": 19900, "fair_price": 19430.0, "discount_pct": -2.4, "verdict": "férová cena", "year": 2017, "km": 158350, "km_per_year": 17000.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Rovinka", "flags": [], "pick": null, "source": "bazarsk", "origin": "SR", "also_listed": [{"source": "autobazar", "id": "ab-Am95nJAnOr8", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-l200-24-di-d-mivec-double-cab-intense/Am95nJAnOr8/", "price": 19900}, {"source": "bazos", "id": "196079087", "url": "https://auto.bazos.sk/inzerat/196079087/mitsubishi-l-200-l200-24-di-d-mivec-double-cab-intense.php", "price": 19900}], "body": "pickup"}, {"id": "196880741", "url": "https://auto.bazos.sk/inzerat/196880741/mitsubishi-l200-25-di-d-double-cab-intense.php", "title": "Mitsubishi  L200 2.5 DI-D Double Cab Intense", "price": 12500, "price_gross": 12500, "fair_price": 12170.0, "discount_pct": -2.7, "verdict": "férová cena", "year": 2012, "km": 200378, "km_per_year": 14000.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Zlaté Moravce", "flags": [], "pick": null, "source": "bazos", "origin": "dovoz", "also_listed": [], "body": "pickup"}, {"id": "ab-Ae_veX_C8_U", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-2022/Ae_veX_C8_U/", "title": "Mitsubishi L 200 2022", "price": 35000, "price_gross": 35000, "fair_price": 33650.0, "discount_pct": -4.0, "verdict": "férová cena", "year": 2022, "km": 108000, "km_per_year": 24900.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "automatic", "seller_type": "dealer", "location": "Tvrdošín", "flags": [], "pick": null, "source": "autobazar", "origin": null, "also_listed": [{"source": "bazos", "id": "197123508", "url": "https://auto.bazos.sk/inzerat/197123508/mitsubishi-l200-4x4-2022.php", "price": 28500}], "body": "pickup"}, {"id": "bs-39734289", "url": "https://auto.bazar.sk/39734289-mitsubishi-l200-2-4-di-d/", "title": "Mitsubishi L200 2.4 DI-D", "price": 23000, "price_gross": 23000, "fair_price": 21820.0, "discount_pct": -5.4, "verdict": "férová cena", "year": 2017, "km": 94814, "km_per_year": 10200.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Bratislava V - Petržalka", "flags": [], "pick": null, "source": "bazarsk", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "197453156", "url": "https://auto.bazos.sk/inzerat/197453156/l200-25-tdi-2011.php", "title": "L200 2.5 TDi 2011", "price": 10800, "price_gross": 10800, "fair_price": 10060.0, "discount_pct": -7.4, "verdict": "nad trhom", "year": 2011, "km": 221340, "km_per_year": 14400.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": null, "seller_type": "uncertain", "location": "Brezno", "flags": ["prevodovka nezistená"], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "197896372", "url": "https://auto.bazos.sk/inzerat/197896372/mitsubishi-l-200-24-awd-mt6-113kw-2015.php", "title": "Mitsubishi L 200 2.4 AWD MT/6 113kW 2015 / 1. Majiteľ", "price": 16250, "price_gross": 16250, "fair_price": 14980.0, "discount_pct": -8.5, "verdict": "nad trhom", "year": 2015, "km": 213674, "km_per_year": 18900.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Banská Bystrica", "flags": [], "pick": null, "source": "bazos", "origin": "SR", "also_listed": [{"source": "bazarsk", "id": "bs-39781941", "url": "https://auto.bazar.sk/39781941-mitsubishi-l-200-2-4-awd-mt-6-113kw-2015-aj-na-splatky-protiucet/", "price": 16250}, {"source": "autobazar", "id": "ab-Ae4PL-RUpFM", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-24-di-d-double-cab/Ae4PL-RUpFM/", "price": 16500}, {"source": "bazos", "id": "197837832", "url": "https://auto.bazos.sk/inzerat/197837832/mitsubishi-l200.php", "price": 16500}, {"source": "autobazar", "id": "ab-Am5oW_v3Htl", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-24-awd-mt6-113kw-2015-aj-na-splatky-protiucet/Am5oW_v3Htl/", "price": 16250}], "body": "pickup"}, {"id": "bs-39775670", "url": "https://auto.bazar.sk/39775670-mitsubushi-l200-2013-2-5l-131kw/", "title": "Mitsubushi L200, 2013, 2,5l, 131kw", "price": 15400, "price_gross": 15400, "fair_price": 14030.0, "discount_pct": -9.8, "verdict": "nad trhom", "year": 2013, "km": 180000, "km_per_year": 13500.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "private", "location": "Zvolen", "flags": [], "pick": null, "source": "bazarsk", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "bs-39516102", "url": "https://auto.bazar.sk/39516102-mitsubishi-l-200-l200-2-4-di-d-double-cab-intense-4wd-a-t/", "title": "Mitsubishi L 200 L200 2.4 DI-D Double Cab Intense 4WD A/T", "price": 25999, "price_gross": 25999, "fair_price": 23580.0, "discount_pct": -10.3, "verdict": "nad trhom", "year": 2020, "km": 124250, "km_per_year": 19600.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "automatic", "seller_type": "dealer", "location": "Prievidza", "flags": [], "pick": null, "source": "bazarsk", "origin": null, "also_listed": [{"source": "bazos", "id": "197636637", "url": "https://auto.bazos.sk/inzerat/197636637/mitsubishi-l-200-top-stav.php", "price": 25999}, {"source": "autobazar", "id": "ab-AmPeqwiSsAV", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-l200-24-di-d-double-cab-intense-4wd-at/AmPeqwiSsAV/", "price": 25999}], "body": "pickup"}, {"id": "197441172", "url": "https://auto.bazos.sk/inzerat/197441172/mitsubishi-l200-25-did.php", "title": "MITSUBISHI L200 2,5 DID", "price": 17000, "price_gross": 17000, "fair_price": 15270.0, "discount_pct": -11.3, "verdict": "nad trhom", "year": 2014, "km": 154000, "km_per_year": 12500.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Prievidza", "flags": [], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "196500474", "url": "https://auto.bazos.sk/inzerat/196500474/mitsubishi-l200-triton.php", "title": "Mitsubishi L200 triton", "price": 21500, "price_gross": 21500, "fair_price": 18910.0, "discount_pct": -13.7, "verdict": "nad trhom", "year": 2020, "km": 310000, "km_per_year": 48900.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": null, "seller_type": "uncertain", "location": "Dunajská Streda", "flags": ["vysoký nájazd 49000 km/rok – flotila / taxi?", "prevodovka nezistená"], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "ab-Am_OPjpGcku", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200/Am_OPjpGcku/", "title": "Mitsubishi L 200", "price": 13590, "price_gross": 13590, "fair_price": 11890.0, "discount_pct": -14.3, "verdict": "nad trhom", "year": 2010, "km": 126000, "km_per_year": 7700.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "dealer", "location": "Brestovany", "flags": [], "pick": null, "source": "autobazar", "origin": "dovoz", "also_listed": [{"source": "bazarsk", "id": "bs-39292868", "url": "https://auto.bazar.sk/39292868-mitsubishi-l-200/", "price": 13590}], "body": "pickup"}, {"id": "196667095", "url": "https://auto.bazos.sk/inzerat/196667095/l-200-top-stave.php", "title": "L 200 TOP stave", "price": 17000, "price_gross": 17000, "fair_price": 14620.0, "discount_pct": -16.3, "verdict": "výrazne nad trhom", "year": 2014, "km": 115000, "km_per_year": 9300.0, "eg": "2.5 DI-D 100–131 kW", "cg": 1, "transmission": "manual", "seller_type": "uncertain", "location": "Nitra", "flags": [], "pick": null, "source": "bazos", "origin": "dovoz", "also_listed": [], "body": "pickup"}, {"id": "197868465", "url": "https://auto.bazos.sk/inzerat/197868465/mitsubishi-l200-23-di-d-4x4-intense-double-cab-2021-113.php", "title": "Mitsubishi L200 2.3 DI-D 4x4 Intense Double Cab | 2021 | 113", "price": 30750, "price_gross": 30750, "fair_price": 24790.0, "discount_pct": -24.1, "verdict": "výrazne nad trhom", "year": 2021, "km": 113000, "km_per_year": 21200.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "manual", "seller_type": "dealer", "location": "Bardejov", "flags": [], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "196720420", "url": "https://auto.bazos.sk/inzerat/196720420/mitsubishi-l200.php", "title": "Mitsubishi L200", "price": 21990, "price_gross": 21990, "fair_price": 16360.0, "discount_pct": -34.4, "verdict": "výrazne nad trhom", "year": 2017, "km": 130000, "km_per_year": 13900.0, "eg": "2.4 DI-D / MIVEC 113–133 kW", "cg": 1, "transmission": null, "seller_type": "uncertain", "location": "Prievidza", "flags": ["prevodovka nezistená"], "pick": null, "source": "bazos", "origin": null, "also_listed": [], "body": "pickup"}, {"id": "ab-AejQbnq-Qfj", "url": "https://www.autobazar.eu/detail/mitsubishi-l-200-mitsubishu-l200/AejQbnq-Qfj/", "title": "Mitsubishi L 200 Mitsubishu L200", "price": 31000, "price_gross": 31000, "fair_price": 22350.0, "discount_pct": -38.7, "verdict": "výrazne nad trhom", "year": 2019, "km": 125000, "km_per_year": 17000.0, "eg": "2.2 DI-D 110 kW", "cg": 0, "transmission": "automatic", "seller_type": "private", "location": "Hriňová", "flags": [], "pick": null, "source": "autobazar", "origin": "dovoz", "also_listed": [], "body": "pickup"}];
 const GROUPS = ["2.2 DI-D", "2.4 / 2.5 DI-D", "Nezistený"];
 const BODY = {"pickup": "pick-up"};
 const fmt = n => Math.round(n).toLocaleString("sk-SK");
@@ -506,7 +525,7 @@ function renderTable() {
   document.getElementById("count").textContent = `${rows.length} z ${DATA.length} inzerátov`;
   document.querySelector("#tbl tbody").innerHTML = rows.map(d => `<tr>
     <td><a href="${d.url}" target="_blank" rel="noopener">${esc(d.title)}</a> ${d.pick ? '<span class="badge pick">odporúčané</span>' : ""}
-      <div class="sub">${BODY[d.body] || "karoséria ?"} · ${d.trim ? esc(d.trim) + " · " : ""}${esc(d.eg)} · ${TRANS[d.transmission] || "prevodovka ?"} · ${esc(d.location)} · ${d.seller_type === "dealer" ? "predajca/firma" : d.seller_type === "private" ? "súkromník" : "neisté"} · ${SRC[d.source]}${d.origin === "SR" ? " · kúpené v SR" : d.origin === "dovoz" ? " · dovoz" : ""}${d.also_listed.map(a => ` · <a href="${a.url}" target="_blank" rel="noopener">aj na ${SRC[a.source]}</a>`).join("")}</div>
+      <div class="sub">${BODY[d.body] || "karoséria ?"} · ${esc(d.eg)} · ${TRANS[d.transmission] || "prevodovka ?"} · ${esc(d.location)} · ${d.seller_type === "dealer" ? "predajca/firma" : d.seller_type === "private" ? "súkromník" : "neisté"} · ${SRC[d.source]}${d.origin === "SR" ? " · kúpené v SR" : d.origin === "dovoz" ? " · dovoz" : ""}${d.also_listed.map(a => ` · <a href="${a.url}" target="_blank" rel="noopener">aj na ${SRC[a.source]}</a>`).join("")}</div>
       ${d.flags.filter(f => !f.startsWith("prevodovka")).map(f => `<div class="flag">⚠ ${esc(f)}</div>`).join("")}</td>
     <td class="num">${d.year}</td><td class="num">${fmt(d.km)}</td>
     <td class="num">${eur(d.price_gross)}</td><td class="num">${eur(d.fair_price)}</td>
@@ -613,6 +632,41 @@ renderTable();
   scan();
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 })();
+</script><script id="ferovka-table">/* OverAuto – the ranking shows 100 ads at a time, injected into every report by sync-reports.mjs.
+ *
+ * Big markets have thousands of ads (Octavia 5 500 rows ≈ 300 000 px): drawing them all froze the page, and inside
+ * the analysis page the frame grew to that height. The head of the report hides rows after the 100th from the very
+ * first render (class fv-limit0, before any script here runs); this script takes over with "show more" buttons.
+ * Every new render of the table (filter, sort) starts again at 100. "</script" can't occur inside this file.
+ */
+(() => {
+  const root = document.documentElement;
+  const tbody = document.querySelector("#tbl tbody");
+  if (!tbody) { root.classList.remove("fv-limit0"); return; }
+  const STEP = 100;
+  let limit = STEP;
+  const style = document.createElement("style");
+  document.head.appendChild(style);
+  const table = document.getElementById("tbl");
+  const box = document.createElement("div");
+  box.className = "fv-more";
+  box.innerHTML = '<button type="button" class="fv-more-btn"></button><button type="button" class="fv-all-btn"></button>';
+  (table.closest(".table-scroll") || table).after(box);
+  const [more, all] = box.querySelectorAll("button");
+  const update = () => {
+    const n = tbody.children.length;
+    const left = n - limit;
+    style.textContent = left > 0 ? `#tbl tbody tr:nth-child(n+${limit + 1}){display:none}` : "";
+    box.hidden = left <= 0;
+    more.textContent = `Zobraziť ďalších ${Math.min(STEP, left)}`;
+    all.textContent = `Zobraziť všetky (${n.toLocaleString("sk-SK")})`;
+  };
+  more.addEventListener("click", () => { limit += STEP; update(); });
+  all.addEventListener("click", () => { limit = Infinity; update(); });
+  new MutationObserver(() => { limit = STEP; update(); }).observe(tbody, { childList: true });
+  update();
+  root.classList.remove("fv-limit0");
+})();
 </script><script id="ferovka-filters">/* Férovka – filters for the whole report, injected into every model report by sync-reports.mjs.
  *
  * The reports render the chart (drawChart) and the full ranking (renderTable) from the global DATA array; their own
@@ -657,32 +711,6 @@ renderTable();
   const fuels = [...new Set(ALL.map(fuelOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sk"));
   const showGroups = Array.isArray(groups) && groups.length > 1 && ALL.some((d) => Number.isInteger(d.cg));
 
-  // equipment level (d.trim / d.tier from sync-reports.mjs + trims.mjs): one level scale for every brand
-  const TIERS = { 4: "Najvyššia", 3: "Stredná", 2: "Nižšia", 1: "Najnižšia" };
-  const withTrim = ALL.filter((d) => d.trim);
-  const showTrim = withTrim.length >= 10;
-  const tally = (xs, key) => xs.reduce((m, d) => m.set(key(d), (m.get(key(d)) || 0) + 1), new Map());
-  const trimOpts = () => {
-    const byName = tally(withTrim, (d) => d.trim);
-    const tierOf = new Map(withTrim.map((d) => [d.trim, d.tier]));
-    const tiers = [4, 3, 2, 1].map((t) => {
-      const names = [...byName].filter(([n]) => tierOf.get(n) === t).sort((a, b) => b[1] - a[1]);
-      const n = names.reduce((a, [, c]) => a + c, 0);
-      return n ? `<option value="t${t}">${TIERS[t]} (${esc(names.slice(0, 3).map(([k]) => k).join(", "))}) · ${n}</option>` : "";
-    }).join("");
-    const names = [...byName].sort((a, b) => tierOf.get(b[0]) - tierOf.get(a[0]) || b[1] - a[1])
-      .map(([k, c]) => `<option value="n:${esc(k)}">${esc(k)} · ${c}</option>`).join("");
-    const pct = Math.round((withTrim.length / ALL.length) * 100);
-    return `<option value="">Výbava – všetky (zistená pri ${pct} %)</option><optgroup label="Úroveň výbavy (porovnateľná medzi značkami)">${tiers}</optgroup>` +
-      `<optgroup label="Názov výbavy">${names}</optgroup><option value="none">neuvedená v inzeráte · ${ALL.length - withTrim.length}</option>`;
-  };
-  // body: the reports that split by body have their own select (#fBody); the rest get one when the data has 2+ bodies
-  const BODIES = { hatchback: "Hatchback / liftback", wagon: "Kombi", sedan: "Sedan" };
-  const bodyCount = tally(ALL.filter((d) => BODIES[d.body]), (d) => d.body);
-  const ownBody = $("fBody") && !$("fBody").hidden;
-  const bodies = [...bodyCount].filter(([, c]) => c >= 5).sort((a, b) => b[1] - a[1]);
-  const showBody = !ownBody && bodies.length >= 2;
-
   const maxInput = $("fMax");
   if (maxInput) { maxInput.placeholder = "Cena do €"; maxInput.title = "Najvyššia cena (s DPH)"; }
   const html =
@@ -694,8 +722,6 @@ renderTable();
   const more =
     `<select id="fvKm" title="Najviac najazdených km"><option value="">Nájazd – všetky</option>${kms.map((k) => `<option value="${k}">do ${fmt(k)} km</option>`).join("")}</select>` +
     (fuels.length > 1 ? `<select id="fvFuel" title="Palivo"><option value="">Všetky palivá</option>${fuels.map((f) => `<option>${esc(f)}</option>`).join("")}</select>` : "") +
-    (showTrim ? `<select id="fvTrim" title="Výbava – úroveň (najnižšia až najvyššia) je porovnateľná medzi značkami">${trimOpts()}</select>` : "") +
-    (showBody ? `<select id="fvBody" title="Karoséria"><option value="">Každá karoséria</option>${bodies.map(([k, c]) => `<option value="${k}">${BODIES[k]} · ${c}</option>`).join("")}<option value="none">neuvedená · ${ALL.length - bodies.reduce((a, [, c]) => a + c, 0)}</option></select>` : "") +
     (showGroups ? `<select id="fvGroup" title="Skupina motorov (farba v grafe)"><option value="">Všetky skupiny</option>${groups.map((g, i) => `<option value="${i}">${esc(g)}</option>`).join("")}</select>` : "") +
     `<select id="fvDisc" title="O koľko je auto lacnejšie ako férová cena"><option value="">Cena – všetky</option><option value="0">pod férovou cenou</option><option value="10">aspoň 10 % pod trhom</option><option value="20">aspoň 20 % pod trhom</option></select>` +
     `<input id="fvText" type="search" placeholder="Hľadať (výbava, mesto…)" title="Hľadá v názve inzerátu, motore a lokalite" style="width:170px">` +
@@ -745,12 +771,9 @@ renderTable();
     if (km != null && !(d.km <= km)) return false;
     if (disc != null && !(d.discount_pct > disc || (disc > 0 && d.discount_pct >= disc))) return false;
     if (fuel && fuelOf(d) !== fuel) return false;
-    const tv = val("fvTrim"), bv = val("fvBody");
-    if (tv === "none" ? d.trim : tv.startsWith("t") ? d.tier !== Number(tv.slice(1)) : tv.startsWith("n:") && d.trim !== tv.slice(2)) return false;
-    if (bv === "none" ? bodyCount.has(d.body) : bv && d.body !== bv) return false;
     if (grp !== "" && String(d.cg) !== grp) return false;
     if ($("fvPick")?.checked && !d.pick) return false;
-    if (q && !q.split(/\s+/).every((w) => norm(`${d.title} ${d.trim ?? ""} ${d.eg ?? ""} ${d.engine ?? ""} ${d.location ?? ""}`).includes(w))) return false;
+    if (q && !q.split(/\s+/).every((w) => norm(`${d.title} ${d.eg ?? ""} ${d.engine ?? ""} ${d.location ?? ""}`).includes(w))) return false;
     // the report's own filters (engine, gearbox, seller, portal, body, origin) – same rules as its renderTable
     const en = val("fEngine"), tr = val("fTrans"), se = val("fSeller"), so = val("fSource"), og = val("fOrigin"), bo = val("fBody");
     if (en && d.eg !== en) return false;

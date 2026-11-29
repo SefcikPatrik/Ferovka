@@ -55,3 +55,13 @@ h1, .lead, .kpis, .cards .card { animation: fv-up .6s cubic-bezier(.2,.7,.2,1) b
 
 /* touch: hint under the chart tooltip (report-chart.js) */
 .fv-hint { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border, rgba(127,127,127,.3)); font-weight: 700; color: var(--accent, #1E4ED8); }
+
+/* inside the analysis page the photo is shown above the frame – hide the report's own from the first paint */
+.fv-embedded .fv-hero, .fv-embedded #themeBtn { display: none; }
+/* ranking: 100 rows until report-table.js takes over with "show more" (keeps the first render light) */
+.fv-limit0 #tbl tbody tr:nth-child(n+101) { display: none; }
+.fv-more { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
+.fv-more[hidden] { display: none; }
+.fv-more button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border, rgba(127,127,127,.35)); background: var(--card, #fff); color: inherit; }
+.fv-more .fv-more-btn { background: var(--accent, #1E4ED8); border-color: transparent; color: #fff; }

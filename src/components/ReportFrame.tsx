@@ -52,10 +52,22 @@ export default function ReportFrame({ src, title }: { src: string; title: string
     };
 
     frame.addEventListener("load", onLoad);
+    // don't wait for "load" (fonts, analytics, consent scripts – seconds on a phone): fit the frame as soon as the
+    // report's HTML is parsed, otherwise it stays at its default height and the page looks stuck until it loads
+    let done = "";
+    const early = window.setInterval(() => {
+      const doc = frame.contentDocument;
+      if (!doc || doc.URL === "about:blank" || doc.readyState === "loading" || done === doc.URL) return;
+      done = doc.URL;
+      onLoad();
+    }, 100);
+    const stopEarly = window.setTimeout(() => window.clearInterval(early), 30000);
     if (frame.contentDocument?.readyState === "complete") onLoad();
     window.addEventListener("themechange", applyTheme);
     return () => {
       frame.removeEventListener("load", onLoad);
+      window.clearInterval(early);
+      window.clearTimeout(stopEarly);
       window.removeEventListener("themechange", applyTheme);
       observer?.disconnect();
     };
