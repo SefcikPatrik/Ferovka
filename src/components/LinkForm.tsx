@@ -72,9 +72,9 @@ function HitCard({ h }: { h: Hit }) {
               <span className="v">{eur(a.fair ?? 0)}</span>
             </div>
             <div className={d >= 0 ? "good" : "bad"}>
-              <span className="k">Oproti trhu</span>
+              <span className="k">{d >= 0 ? "Lacnejšie ako trh" : "Drahšie ako trh"}</span>
               <span className="v">
-                {Math.abs(d).toLocaleString("sk-SK")} % {d >= 0 ? "pod" : "nad"}
+                {Math.abs(d).toLocaleString("sk-SK")} % {d >= 0 ? "pod trhom" : "nad trhom"}
               </span>
             </div>
           </div>
