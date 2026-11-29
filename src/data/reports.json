@@ -1248,6 +1248,38 @@
     }
   },
   {
+    "slug": "seat-alhambra",
+    "file": "seat-alhambra-analyza.html",
+    "name": "Seat Alhambra",
+    "brand": "Seat",
+    "model": "Alhambra",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Seat Alhambra (Alhambra II 710, 2010–2020, 5 aj 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 442 inzerátov (224 na bazoši, 122 na autobazar.eu, 96 na bazar.sk) – prezreli sme 94 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 261 rôznych áut zo Slovenska.",
+    "ads": 261,
+    "median": "10 500 €",
+    "r2": "89 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 198,
+      "total_count": 218,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 218,
+      "new_count": 20,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 10595,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:00:52"
+    }
+  },
+  {
     "slug": "seat-arona",
     "file": "seat-arona-analyza.html",
     "name": "Seat Arona",
@@ -1341,6 +1373,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:47:20"
+    }
+  },
+  {
+    "slug": "skoda-citigo",
+    "file": "skoda-citigo-analyza.html",
+    "name": "Škoda Citigo",
+    "brand": "Škoda",
+    "model": "Citigo",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Škoda Citigo (2011–2020, 3 aj 5 dverí, benzín, CNG aj elektro) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 118 inzerátov (38 na bazoši, 62 na autobazar.eu, 18 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 50 rôznych áut zo Slovenska.",
+    "ads": 50,
+    "median": "5 900 €",
+    "r2": "91 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 42,
+      "total_count": 47,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 47,
+      "new_count": 5,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 5500,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:00:12"
     }
   },
   {
@@ -1757,6 +1821,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T17:29:11"
+    }
+  },
+  {
+    "slug": "vw-sharan",
+    "file": "vw-sharan-analyza.html",
+    "name": "Volkswagen Sharan",
+    "brand": "Volkswagen",
+    "model": "Sharan",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Volkswagen Sharan (Sharan II 7N, 2010–2022, 5 aj 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 546 inzerátov (254 na bazoši, 165 na autobazar.eu, 127 na bazar.sk) – prezreli sme 94 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 323 rôznych áut zo Slovenska.",
+    "ads": 323,
+    "median": "9 850 €",
+    "r2": "89 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 241,
+      "total_count": 266,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 266,
+      "new_count": 25,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9745,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-27T10:48:52"
     }
   },
   {
@@ -7808,38 +7904,6 @@
     }
   },
   {
-    "slug": "seat-alhambra",
-    "file": "seat-alhambra-analyza.html",
-    "name": "Seat Alhambra",
-    "brand": "Seat",
-    "model": "Alhambra",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Seat Alhambra (Alhambra II 710, 2010–2020, 5 aj 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 448 inzerátov (222 na bazoši, 130 na autobazar.eu, 96 na bazar.sk) – prezreli sme 94 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 261 rôznych áut zo Slovenska.",
-    "ads": 261,
-    "median": "10 500 €",
-    "r2": "89 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 198,
-      "total_count": 218,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 218,
-      "new_count": 20,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 10595,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:00:52"
-    }
-  },
-  {
     "slug": "seat-tarraco",
     "file": "seat-tarraco-analyza.html",
     "name": "Seat Tarraco",
@@ -8093,38 +8157,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:24:36"
-    }
-  },
-  {
-    "slug": "skoda-citigo",
-    "file": "skoda-citigo-analyza.html",
-    "name": "Škoda Citigo",
-    "brand": "Škoda",
-    "model": "Citigo",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Škoda Citigo (2011–2020, 3 aj 5 dverí, benzín, CNG aj elektro) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 121 inzerátov (31 na bazoši, 73 na autobazar.eu, 17 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 47 rôznych áut zo Slovenska.",
-    "ads": 47,
-    "median": "5 900 €",
-    "r2": "96 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 42,
-      "total_count": 47,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 47,
-      "new_count": 5,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 5500,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:00:12"
     }
   },
   {
@@ -8573,38 +8605,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T11:19:00"
-    }
-  },
-  {
-    "slug": "vw-sharan",
-    "file": "vw-sharan-analyza.html",
-    "name": "Volkswagen Sharan",
-    "brand": "Volkswagen",
-    "model": "Sharan",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Volkswagen Sharan (Sharan II 7N, 2010–2022, 5 aj 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 549 inzerátov (254 na bazoši, 168 na autobazar.eu, 127 na bazar.sk) – prezreli sme 93 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 324 rôznych áut zo Slovenska.",
-    "ads": 324,
-    "median": "9 990 €",
-    "r2": "90 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 241,
-      "total_count": 266,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 266,
-      "new_count": 25,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9745,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-27T10:48:52"
     }
   },
   {
