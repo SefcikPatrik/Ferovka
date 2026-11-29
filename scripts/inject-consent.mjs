@@ -17,9 +17,9 @@ export const GCM_DEFAULTS = gcmDefaults;
 export function injectConsent(html, id = cookiebotId) {
   let out = html.replace(/<!-- cookie-consent -->[\s\S]*?<!-- \/cookie-consent -->/g, "");
   if (!id) return out;
-  const loader =
-    `if(window.parent===window)(function(){var s=document.createElement("script");s.id="Cookiebot";s.src="https://consent.cookiebot.com/uc.js";` +
-    `s.setAttribute("data-cbid",${JSON.stringify(id)});s.setAttribute("data-blockingmode","manual");document.head.appendChild(s);})();`;
+  // parser-inserted (document.write while <head> is parsed): a script appended later loads but never shows the banner
+  const tag = `<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="${id}" data-blockingmode="manual" type="text/javascript"><\\/script>`;
+  const loader = `if(window.parent===window)document.write(${JSON.stringify(tag)});`;
   const block = `<!-- cookie-consent --><script data-cookieconsent="ignore">${GCM_DEFAULTS}${loader}</script><!-- /cookie-consent -->`;
   out = out.replace(/<head>/i, (m) => m + block);
   // our analytics follows the Cookiebot choice itself, Cookiebot must not hold it back
