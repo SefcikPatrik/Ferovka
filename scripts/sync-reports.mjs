@@ -92,6 +92,9 @@ const THEME = fs.readFileSync(path.join(root, "scripts", "report-theme.css"), "u
 const CHART_JS = fs.readFileSync(path.join(root, "scripts", "report-chart.js"), "utf8");
 // one filter bar (year, price from/to, km, fuel…) for the chart and the ranking of every model report (see the file)
 const FILTERS_JS = fs.readFileSync(path.join(root, "scripts", "report-filters.js"), "utf8");
+const TABLE_JS = fs.readFileSync(path.join(root, "scripts", "report-table.js"), "utf8");
+// runs in <head> before the report renders: framed → hide its photo; limit the ranking until report-table.js runs
+const HEAD_JS = `document.documentElement.classList.add("fv-limit0");if(window.parent!==window)document.documentElement.classList.add("fv-embedded")`;
 for (const r of reports) {
   const photos = photosFor(r);
   const hero = photos.length
@@ -101,10 +104,10 @@ for (const r of reports) {
     : "";
   const html = sources[r.file]
     .replace(/<!-- ferovka-theme -->[\s\S]*?<!-- \/ferovka-theme -->/g, "")
-    .replace("</head>", `<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/${r.slug}/">${FONTS}<style id="ferovka-theme">${THEME}</style><!-- /ferovka-theme -->\n</head>`)
+    .replace("</head>", `<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/${r.slug}/"><script data-cookieconsent="ignore">${HEAD_JS}</script>${FONTS}<style id="ferovka-theme">${THEME}</style><!-- /ferovka-theme -->\n</head>`)
     .replace(/<main>/, `<main><!-- ferovka-theme -->${hero}<!-- /ferovka-theme -->`)
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () =>
-      `<!-- ferovka-theme --><script defer src="/analytics-config.js"></script><script defer src="/analytics.js"></script><script id="ferovka-chart">${CHART_JS}</script>` +
+      `<!-- ferovka-theme --><script defer src="/analytics-config.js"></script><script defer src="/analytics.js"></script><script id="ferovka-chart">${CHART_JS}</script><script id="ferovka-table">${TABLE_JS}</script>` +
       (r.kind === "model" ? `<script id="ferovka-filters">${FILTERS_JS}</script>` : "") +
       (sources[r.file].includes('data-history="') ? '<script defer src="/report-history.js"></script>' : "") +
       `<!-- /ferovka-theme -->\n</body>`);

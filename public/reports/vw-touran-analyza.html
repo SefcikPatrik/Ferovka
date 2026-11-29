@@ -106,7 +106,7 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 48px; border-top: 1
 .theme-btn { float: right; background: var(--surface); color: var(--text-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; font-size: 13px; }
 @media (max-width: 640px) { h1 { font-size: 24px; } .prices { grid-template-columns: 1fr 1fr 1fr; } .big { font-size: 18px; } th, td { padding: 7px 6px; } }
 </style>
-<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/vw-touran/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"><style id="ferovka-theme">/* OverAuto look for the generated analyses – injected by sync-reports.mjs after each report's own <style>.
+<!-- ferovka-theme --><link rel="canonical" href="https://overauto.eu/analyza/vw-touran/"><script data-cookieconsent="ignore">document.documentElement.classList.add("fv-limit0");if(window.parent!==window)document.documentElement.classList.add("fv-embedded")</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"><style id="ferovka-theme">/* OverAuto look for the generated analyses – injected by sync-reports.mjs after each report's own <style>.
    Same palette and type as the site (design/znacka.html). The site is light only, so the dark blocks repeat the light tokens.
    Chart colours (--s1..--s3) stay the report's validated set. */
 :root, :root[data-theme="dark"] {
@@ -163,6 +163,16 @@ h1, .lead, .kpis, .cards .card { animation: fv-up .6s cubic-bezier(.2,.7,.2,1) b
 
 /* touch: hint under the chart tooltip (report-chart.js) */
 .fv-hint { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border, rgba(127,127,127,.3)); font-weight: 700; color: var(--accent, #1E4ED8); }
+
+/* inside the analysis page the photo is shown above the frame – hide the report's own from the first paint */
+.fv-embedded .fv-hero, .fv-embedded #themeBtn { display: none; }
+/* ranking: 100 rows until report-table.js takes over with "show more" (keeps the first render light) */
+.fv-limit0 #tbl tbody tr:nth-child(n+101) { display: none; }
+.fv-more { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
+.fv-more[hidden] { display: none; }
+.fv-more button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border, rgba(127,127,127,.35)); background: var(--card, #fff); color: inherit; }
+.fv-more .fv-more-btn { background: var(--accent, #1E4ED8); border-color: transparent; color: #fff; }
 </style><!-- /ferovka-theme -->
 </head>
 <body>
@@ -722,6 +732,41 @@ renderTable();
   const scan = () => document.querySelectorAll("svg").forEach((s) => s.querySelector("circle.pt[data-id]") && bind(s));
   scan();
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+})();
+</script><script id="ferovka-table">/* OverAuto – the ranking shows 100 ads at a time, injected into every report by sync-reports.mjs.
+ *
+ * Big markets have thousands of ads (Octavia 5 500 rows ≈ 300 000 px): drawing them all froze the page, and inside
+ * the analysis page the frame grew to that height. The head of the report hides rows after the 100th from the very
+ * first render (class fv-limit0, before any script here runs); this script takes over with "show more" buttons.
+ * Every new render of the table (filter, sort) starts again at 100. "</script" can't occur inside this file.
+ */
+(() => {
+  const root = document.documentElement;
+  const tbody = document.querySelector("#tbl tbody");
+  if (!tbody) { root.classList.remove("fv-limit0"); return; }
+  const STEP = 100;
+  let limit = STEP;
+  const style = document.createElement("style");
+  document.head.appendChild(style);
+  const table = document.getElementById("tbl");
+  const box = document.createElement("div");
+  box.className = "fv-more";
+  box.innerHTML = '<button type="button" class="fv-more-btn"></button><button type="button" class="fv-all-btn"></button>';
+  (table.closest(".table-scroll") || table).after(box);
+  const [more, all] = box.querySelectorAll("button");
+  const update = () => {
+    const n = tbody.children.length;
+    const left = n - limit;
+    style.textContent = left > 0 ? `#tbl tbody tr:nth-child(n+${limit + 1}){display:none}` : "";
+    box.hidden = left <= 0;
+    more.textContent = `Zobraziť ďalších ${Math.min(STEP, left)}`;
+    all.textContent = `Zobraziť všetky (${n.toLocaleString("sk-SK")})`;
+  };
+  more.addEventListener("click", () => { limit += STEP; update(); });
+  all.addEventListener("click", () => { limit = Infinity; update(); });
+  new MutationObserver(() => { limit = STEP; update(); }).observe(tbody, { childList: true });
+  update();
+  root.classList.remove("fv-limit0");
 })();
 </script><script id="ferovka-filters">/* Férovka – filters for the whole report, injected into every model report by sync-reports.mjs.
  *
