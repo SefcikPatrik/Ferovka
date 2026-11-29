@@ -149,17 +149,19 @@
   const active = () => [...box.querySelectorAll("select, input")].filter((el) => (el.type === "checkbox" ? el.checked : el.value !== "")).length;
 
   let drawing = false;
-  function apply() {
+  function apply(first) {
     if (drawing) return;
     drawing = true;
     const rows = ALL.filter(matches);
+    // on load the report has already drawn everything – redrawing a big one (Octavia: 4 000+ ads) costs seconds
+    const skipDraw = first === true && rows.length === ALL.length;
     data.length = 0;
     data.push(...rows);
     const wrap = $("chartWrap");
     wrap?.querySelector(".fv-empty")?.remove();
     const plotted = rows.filter((d) => d.km && d.price_gross).length;
     try {
-      if (typeof drawChart === "function") { // eslint-disable-line no-undef
+      if (skipDraw) { /* already drawn */ } else if (typeof drawChart === "function") { // eslint-disable-line no-undef
         if (plotted) drawChart(); // eslint-disable-line no-undef
         else { const svg = $("chart"); if (svg) svg.innerHTML = ""; }
       }
@@ -168,7 +170,7 @@
       if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
       wrap.insertAdjacentHTML("beforeend", `<div class="fv-empty">Filtrom nezodpovedá žiadny inzerát</div>`);
     }
-    try { renderTable(); } catch (e) { console.warn("table", e); } // eslint-disable-line no-undef
+    if (!skipDraw) try { renderTable(); } catch (e) { console.warn("table", e); } // eslint-disable-line no-undef
     const n = active();
     if (count) count.textContent = `Zobrazených ${fmt(rows.length)} z ${fmt(ALL.length)} inzerátov` + (n ? ` · aktívne filtre: ${n}` : "");
     note.innerHTML = n
@@ -176,11 +178,11 @@
       : `Filtre (rok, cena, nájazd, palivo…) nájdeš <a href="#filtre">pri kompletnom rebríčku</a> – platia aj pre tento graf.`;
     drawing = false;
   }
-  box.querySelectorAll("select, input").forEach((el) => el.addEventListener("input", apply));
-  $("fvPick")?.addEventListener("change", apply);
+  box.querySelectorAll("select, input").forEach((el) => el.addEventListener("input", () => apply()));
+  $("fvPick")?.addEventListener("change", () => apply());
   $("fvReset").addEventListener("click", () => {
     box.querySelectorAll("select, input").forEach((el) => { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
     apply();
   });
-  apply();
+  apply(true);
 })();
