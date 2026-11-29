@@ -800,6 +800,38 @@
     }
   },
   {
+    "slug": "fiat-500x",
+    "file": "fiat-500x-analyza.html",
+    "name": "Fiat 500X",
+    "brand": "Fiat",
+    "model": "500X",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Fiat 500X (2014–2024 vrátane faceliftu 2018) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 40 inzerátov (14 na bazoši, 13 na autobazar.eu, 13 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 29 rôznych áut zo Slovenska.",
+    "ads": 29,
+    "median": "10 490 €",
+    "r2": "98 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 27,
+      "total_count": 27,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 27,
+      "new_count": 0,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 10490,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T08:58:36"
+    }
+  },
+  {
     "slug": "fiat-tipo",
     "file": "fiat-tipo-analyza.html",
     "name": "Fiat Tipo",
@@ -1565,6 +1597,38 @@
       "seen_median": 17800,
       "seen_price_count": 837,
       "last_observed_at": "2026-11-29T14:28:11"
+    }
+  },
+  {
+    "slug": "jeep-grand-cherokee",
+    "file": "jeep-grand-cherokee-analyza.html",
+    "name": "Jeep Grand Cherokee",
+    "brand": "Jeep",
+    "model": "Grand Cherokee",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Jeep Grand Cherokee (WK2 2011–2021 a WL 2022+) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 272 inzerátov (111 na bazoši, 66 na autobazar.eu, 95 na bazar.sk) – prezreli sme 89 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 154 rôznych áut zo Slovenska.",
+    "ads": 154,
+    "median": "15 700 €",
+    "r2": "91 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 92,
+      "total_count": 99,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 99,
+      "new_count": 7,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 14999,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T10:23:37"
     }
   },
   {
@@ -2973,6 +3037,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T19:56:00"
+    }
+  },
+  {
+    "slug": "peugeot-traveller",
+    "file": "peugeot-traveller-analyza.html",
+    "name": "Peugeot Traveller / Expert",
+    "brand": "Peugeot",
+    "model": "Traveller / Expert",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Peugeot Traveller / Expert (Traveller a Expert Combi 2016+, osobné verzie 6–9 miest, bez dodávok N1) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 328 inzerátov (68 na bazoši, 85 na autobazar.eu, 175 na bazar.sk) – prezreli sme 76 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 180 rôznych áut zo Slovenska.",
+    "ads": 180,
+    "median": "22 350 €",
+    "r2": "92 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 39,
+      "total_count": 39,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 39,
+      "new_count": 0,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 21990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T08:46:04"
     }
   },
   {
@@ -7520,38 +7616,6 @@
     }
   },
   {
-    "slug": "fiat-500x",
-    "file": "fiat-500x-analyza.html",
-    "name": "Fiat 500X",
-    "brand": "Fiat",
-    "model": "500X",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Fiat 500X (2014–2024 vrátane faceliftu 2018) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 46 inzerátov (14 na bazoši, 17 na autobazar.eu, 15 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 32 rôznych áut zo Slovenska.",
-    "ads": 32,
-    "median": "10 490 €",
-    "r2": "96 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 27,
-      "total_count": 27,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 27,
-      "new_count": 0,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 10490,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T08:58:36"
-    }
-  },
-  {
     "slug": "fiat-bravo",
     "file": "fiat-bravo-analyza.html",
     "name": "Fiat Bravo",
@@ -7773,38 +7837,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T11:04:46"
-    }
-  },
-  {
-    "slug": "jeep-grand-cherokee",
-    "file": "jeep-grand-cherokee-analyza.html",
-    "name": "Jeep Grand Cherokee",
-    "brand": "Jeep",
-    "model": "Grand Cherokee",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Jeep Grand Cherokee (WK2 2011–2021 a WL 2022+) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 270 inzerátov (110 na bazoši, 65 na autobazar.eu, 95 na bazar.sk) – prezreli sme 87 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 154 rôznych áut zo Slovenska.",
-    "ads": 154,
-    "median": "15 500 €",
-    "r2": "93 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 92,
-      "total_count": 99,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 99,
-      "new_count": 7,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 14999,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T10:23:37"
     }
   },
   {
@@ -8253,38 +8285,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T12:03:59"
-    }
-  },
-  {
-    "slug": "peugeot-traveller",
-    "file": "peugeot-traveller-analyza.html",
-    "name": "Peugeot Traveller / Expert",
-    "brand": "Peugeot",
-    "model": "Traveller / Expert",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Peugeot Traveller / Expert (Traveller a Expert Combi 2016+, osobné verzie 6–9 miest, bez dodávok N1) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 332 inzerátov (66 na bazoši, 89 na autobazar.eu, 177 na bazar.sk) – prezreli sme 75 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 183 rôznych áut zo Slovenska.",
-    "ads": 183,
-    "median": "21 990 €",
-    "r2": "93 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 39,
-      "total_count": 39,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 39,
-      "new_count": 0,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 21990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T08:46:04"
     }
   },
   {
