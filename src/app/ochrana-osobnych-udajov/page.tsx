@@ -34,7 +34,7 @@ export default function Privacy() {
         <p>[Lehoty uchovávania.]</p>
 
         <h2>5. Príjemcovia</h2>
-        <p>Hosting Vercel (EÚ), Google Analytics (so súhlasom), [platobná brána].</p>
+        <p>Hosting Vercel (EÚ), Google Analytics (so súhlasom), mapové podklady OpenStreetMap a knižnice z cdnjs (pri zobrazení mapy v analýze načíta tvoj prehliadač dlaždice mapy z ich serverov), [platobná brána].</p>
 
         <h2>6. Tvoje práva</h2>
         <p>
