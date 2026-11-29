@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { hasAccess, useUser } from "@/lib/account";
+import { hasAccess, useAllFree, useUser } from "@/lib/account";
 
 type Option = { slug: string; name: string; free: boolean };
 
@@ -11,6 +11,7 @@ export default function ModelPicker({ options }: { options: Option[] }) {
   const router = useRouter();
   const [slug, setSlug] = useState("");
   const unlocked = hasAccess(useUser());
+  const promo = useAllFree();
   const free = options.filter((o) => o.free);
   // without paid access only the free models are offered
   const rest = unlocked ? options.filter((o) => !o.free) : [];
@@ -36,7 +37,7 @@ export default function ModelPicker({ options }: { options: Option[] }) {
             ))}
           </optgroup>
           {unlocked ? (
-            <optgroup label="Prémiové (máš odomknuté)">
+            <optgroup label={promo ? "Ďalšie modely (teraz tiež zadarmo)" : "Prémiové (máš odomknuté)"}>
               {rest.map((o) => (
                 <option key={o.slug} value={o.slug}>
                   {o.name}

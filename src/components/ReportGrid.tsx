@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { formatDate, formatNum, photosFor, type Report } from "@/lib/reports";
 import { isFree } from "@/lib/access";
-import { hasAccess, useUser } from "@/lib/account";
+import { hasAccess, useAllFree, useUser } from "@/lib/account";
 import { LockIcon } from "@/components/LockedReport";
 
 const DAY = 86_400_000;
@@ -44,6 +44,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
   const [now, setNow] = useState<number | null>(null);
   const user = useUser();
   const unlocked = hasAccess(user);
+  const promo = useAllFree(); // all analyses free for now (access.json allFreeUntil)
   useEffect(() => setNow(Date.now()), []);
   const reports = useMemo(() => (unlocked ? all : all.filter((r) => isFree(r.slug))), [all, unlocked]);
   const lockedCount = all.length - all.filter((r) => isFree(r.slug)).length;
@@ -217,7 +218,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                     <img key={p.src} src={p.src} alt="" loading="lazy" />
                   ))}
                   <span className="rimg-brand">{r.kind === "comparison" ? "Porovnanie modelov" : r.brand}</span>
-                  {isFree(r.slug) ? (
+                  {isFree(r.slug) || promo ? (
                     <span className="access-tag free">Zadarmo</span>
                   ) : (
                     user !== undefined &&
@@ -258,8 +259,10 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                     </>
                   ) : (
                     <p className="premium-note">
-                      {unlocked
-                        ? "Prémiová analýza – máš ju odomknutú."
+                      {promo
+                        ? "Teraz zadarmo: odporúčané ponuky, porovnanie motorov a kompletný rebríček inzerátov."
+                        : unlocked
+                        ? "Odporúčané ponuky, porovnanie motorov a kompletný rebríček inzerátov – máš odomknuté."
                         : "Prémiová analýza: odporúčané ponuky, porovnanie motorov a kompletný rebríček inzerátov. Odomkneš ju spolu so všetkými ostatnými na 30 dní za 5 €."}
                     </p>
                   )}

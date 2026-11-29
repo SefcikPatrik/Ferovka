@@ -13,6 +13,12 @@ export const allFree = () => {
   const until = (access as { allFreeUntil?: string }).allFreeUntil;
   return Boolean(until && Date.parse(until) > Date.now());
 };
+/** allFree() for rendering: false on the server and the first paint (no hydration mismatch), then the real value. */
+export function useAllFree(): boolean {
+  const [promo, setPromo] = useState(false);
+  useEffect(() => setPromo(allFree()), []);
+  return promo;
+}
 export const hasAccess = (u: User) => allFree() || Boolean(u?.paidUntil && Date.parse(u.paidUntil) > Date.now());
 
 let current: User;
