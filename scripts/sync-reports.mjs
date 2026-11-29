@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fetchImages } from "./fetch-images.mjs";
 import { detectTrim } from "./trims.mjs";
+import { geocode } from "./geo.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const src = path.resolve(process.env.REPORTS_DIR ?? path.join(root, "..", "data", "reports"));
@@ -47,6 +48,7 @@ function withTrims(html, slug) {
     const hit = detectTrim(slug, d.title) ?? detectTrim(slug, d.title, adText(d.id));
     d.trim = hit?.trim ?? null;
     d.tier = hit?.tier ?? null;
+    d.geo = geocode(d.location); // [lat, lon] for the map (report-map.js) or null
   }
   const json = JSON.stringify(data).replace(/<\//g, "<\\/");
   return html.slice(0, m.index) + `const DATA = ${json};` + html.slice(m.index + m[0].length);
@@ -136,6 +138,8 @@ const THEME = fs.readFileSync(path.join(root, "scripts", "report-theme.css"), "u
 const CHART_JS = fs.readFileSync(path.join(root, "scripts", "report-chart.js"), "utf8");
 // one filter bar (year, price from/to, km, fuel…) for the chart and the ranking of every model report (see the file)
 const FILTERS_JS = fs.readFileSync(path.join(root, "scripts", "report-filters.js"), "utf8");
+// map of the ads at the top of every model report (see the file)
+const MAP_JS = fs.readFileSync(path.join(root, "scripts", "report-map.js"), "utf8");
 for (const r of reports) {
   const photos = photosFor(r);
   const hero = photos.length
@@ -149,7 +153,7 @@ for (const r of reports) {
     .replace(/<main>/, `<main><!-- ferovka-theme -->${hero}<!-- /ferovka-theme -->`)
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () =>
       `<!-- ferovka-theme --><script defer src="/analytics-config.js"></script><script defer src="/analytics.js"></script><script id="ferovka-chart">${CHART_JS}</script>` +
-      (r.kind === "model" ? `<script id="ferovka-filters">${FILTERS_JS}</script>` : "") +
+      (r.kind === "model" ? `<script id="ferovka-map">${MAP_JS}</script><script id="ferovka-filters">${FILTERS_JS}</script>` : "") +
       (sources[r.file].includes('data-history="') ? '<script defer src="/report-history.js"></script>' : "") +
       `<!-- /ferovka-theme -->\n</body>`);
   fs.writeFileSync(path.join(dst, r.file), html);

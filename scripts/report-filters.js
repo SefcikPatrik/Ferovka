@@ -171,6 +171,7 @@
       wrap.insertAdjacentHTML("beforeend", `<div class="fv-empty">Filtrom nezodpovedá žiadny inzerát</div>`);
     }
     if (!skipDraw) try { renderTable(); } catch (e) { console.warn("table", e); } // eslint-disable-line no-undef
+    try { window.fvOnFilter?.(rows); } catch (e) { console.warn("map", e); } // report-map.js
     const n = active();
     if (count) count.textContent = `Zobrazených ${fmt(rows.length)} z ${fmt(ALL.length)} inzerátov` + (n ? ` · aktívne filtre: ${n}` : "");
     note.innerHTML = n
