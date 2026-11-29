@@ -576,6 +576,38 @@
     }
   },
   {
+    "slug": "ford-galaxy",
+    "file": "ford-galaxy-analyza.html",
+    "name": "Ford Galaxy",
+    "brand": "Ford",
+    "model": "Galaxy",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Ford Galaxy (tretia generácia po facelifte a štvrtá generácia, 2010–2023, 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 235 inzerátov (103 na bazoši, 68 na autobazar.eu, 64 na bazar.sk) – prezreli sme 92 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 136 rôznych áut zo Slovenska.",
+    "ads": 136,
+    "median": "12 695 €",
+    "r2": "89 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 96,
+      "total_count": 100,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 100,
+      "new_count": 4,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 12990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:15:21"
+    }
+  },
+  {
     "slug": "ford-kuga",
     "file": "ford-kuga-analyza.html",
     "name": "Ford Kuga",
@@ -733,6 +765,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:08:21"
+    }
+  },
+  {
+    "slug": "hyundai-i10",
+    "file": "hyundai-i10-analyza.html",
+    "name": "Hyundai i10",
+    "brand": "Hyundai",
+    "model": "i10",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Hyundai i10 (druhá a tretia generácia, 2014–2025) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 83 inzerátov (20 na bazoši, 39 na autobazar.eu, 24 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 42 rôznych áut zo Slovenska.",
+    "ads": 42,
+    "median": "6 650 €",
+    "r2": "98 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 23,
+      "total_count": 23,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 23,
+      "new_count": 0,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 6299,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:16:33"
     }
   },
   {
@@ -1437,6 +1501,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:58:27"
+    }
+  },
+  {
+    "slug": "opel-crossland",
+    "file": "opel-crossland-analyza.html",
+    "name": "Opel Crossland",
+    "brand": "Opel",
+    "model": "Crossland",
+    "kind": "model",
+    "date": "2026-11-29",
+    "summary": "Analýza aktuálnych inzerátov Opel Crossland (Crossland X a Crossland, 2017–2024) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 257 inzerátov (53 na bazoši, 140 na autobazar.eu, 64 na bazar.sk) – prezreli sme 95 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 131 rôznych áut zo Slovenska.",
+    "ads": 131,
+    "median": "9 050 €",
+    "r2": "83 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 115,
+      "total_count": 116,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 116,
+      "new_count": 1,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9495,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T18:15:41"
     }
   },
   {
@@ -6240,38 +6336,6 @@
     }
   },
   {
-    "slug": "ford-galaxy",
-    "file": "ford-galaxy-analyza.html",
-    "name": "Ford Galaxy",
-    "brand": "Ford",
-    "model": "Galaxy",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Ford Galaxy (tretia generácia po facelifte a štvrtá generácia, 2010–2023, 7 miest) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 243 inzerátov (105 na bazoši, 74 na autobazar.eu, 64 na bazar.sk) – prezreli sme 93 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 139 rôznych áut zo Slovenska.",
-    "ads": 139,
-    "median": "12 990 €",
-    "r2": "88 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 96,
-      "total_count": 100,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 100,
-      "new_count": 4,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 12990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:15:21"
-    }
-  },
-  {
     "slug": "ford-puma",
     "file": "ford-puma-analyza.html",
     "name": "Ford Puma",
@@ -6493,38 +6557,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:26:31"
-    }
-  },
-  {
-    "slug": "hyundai-i10",
-    "file": "hyundai-i10-analyza.html",
-    "name": "Hyundai i10",
-    "brand": "Hyundai",
-    "model": "i10",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Hyundai i10 (druhá a tretia generácia, 2014–2025) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 89 inzerátov (18 na bazoši, 47 na autobazar.eu, 24 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 42 rôznych áut zo Slovenska.",
-    "ads": 42,
-    "median": "6 299 €",
-    "r2": "98 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 23,
-      "total_count": 23,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 23,
-      "new_count": 0,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 6299,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:16:33"
     }
   },
   {
@@ -7613,38 +7645,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-23T18:27:06"
-    }
-  },
-  {
-    "slug": "opel-crossland",
-    "file": "opel-crossland-analyza.html",
-    "name": "Opel Crossland",
-    "brand": "Opel",
-    "model": "Crossland",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Opel Crossland (Crossland X a Crossland, 2017–2024) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 262 inzerátov (54 na bazoši, 144 na autobazar.eu, 64 na bazar.sk) – prezreli sme 94 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 129 rôznych áut zo Slovenska.",
-    "ads": 129,
-    "median": "9 500 €",
-    "r2": "81 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 115,
-      "total_count": 116,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 116,
-      "new_count": 1,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9495,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T18:15:41"
     }
   },
   {
