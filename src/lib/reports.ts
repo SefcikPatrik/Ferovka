@@ -12,6 +12,8 @@ export type Report = {
   kind: "model" | "comparison";
   date: string;
   summary: string;
+  /** one sentence for the catalogue card (scripts/build-catalog.mjs) */
+  blurb?: string;
   ads: number | null;
   median: string | null;
   r2: string | null;

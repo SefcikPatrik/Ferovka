@@ -212,7 +212,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                   <h3>{r.name}</h3>
                   {isFree(r.slug) ? (
                     <>
-                      <p>{r.summary}</p>
+                      <p>{r.blurb || r.summary}</p>
                       <div className="meta">
                         <div>
                           <div className="v">{r.ads ? formatNum(r.ads) : "–"}</div>
@@ -230,7 +230,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                     </>
                   ) : (
                     <>
-                      <p>{r.summary}</p>
+                      <p>{r.blurb || r.summary}</p>
                       {!unlocked && <p className="premium-note">Odomkneš ju spolu so všetkými ostatnými na 30 dní za 5 €.</p>}
                     </>
                   )}
