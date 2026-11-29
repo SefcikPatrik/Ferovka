@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fetchImages } from "./fetch-images.mjs";
+import { detectTrim } from "./trims.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const src = path.resolve(process.env.REPORTS_DIR ?? path.join(root, "..", "data", "reports"));
@@ -14,6 +15,49 @@ fs.mkdirSync(path.join(root, "src", "data"), { recursive: true });
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const num = (s) => Number(String(s).replace(/[^\d]/g, "")) || null;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+// ad texts for the equipment (výbava) detection – read-only; without the database (or while another process writes
+// into it) only the ad titles are used
+const adText = (() => {
+  const dbFile = path.resolve(src, "../bazos.db");
+  if (!fs.existsSync(dbFile) || fs.existsSync(path.resolve(src, "../refresh/refresh.lock"))) return () => "";
+  try {
+    const { DatabaseSync } = process.getBuiltinModule("node:sqlite");
+    const q = new DatabaseSync(dbFile, { readOnly: true }).prepare("select text from listings where id = ?");
+    return (id) => {
+      try {
+        return q.get(id)?.text ?? "";
+      } catch {
+        return "";
+      }
+    };
+  } catch (e) {
+    console.warn(`! ad texts not available (${e.message}) – výbava only from the titles`);
+    return () => "";
+  }
+})();
+
+// the report's DATA array with the equipment level of every ad (d.trim, d.tier – the "Výbava" filter)
+const DATA_LINE = /^const DATA = (.*);\s*$/m;
+function withTrims(html, slug) {
+  const m = DATA_LINE.exec(html);
+  if (!m) return html;
+  const data = JSON.parse(m[1]);
+  for (const d of data) {
+    const hit = detectTrim(slug, d.title) ?? detectTrim(slug, d.title, adText(d.id));
+    d.trim = hit?.trim ?? null;
+    d.tier = hit?.tier ?? null;
+  }
+  const json = JSON.stringify(data).replace(/<\//g, "<\\/");
+  return html.slice(0, m.index) + `const DATA = ${json};` + html.slice(m.index + m[0].length);
+}
+
+// "Na čo si dať pozor" is left out of the web version (owner's decision 29. 11. 2026); the trim shows in the ranking
+const trimmed = (html) =>
+  html
+    .replace(/<h2>Na čo si dať pozor<\/h2>[\s\S]*?(?=<h2)/, "")
+    .replace(/ \(pozri Na čo si dať pozor\)/g, "")
+    .replace("${esc(d.eg)} · ${TRANS", '${d.trim ? esc(d.trim) + " · " : ""}${esc(d.eg)} · ${TRANS');
 
 // 1) catalogue
 const reports = [];
@@ -51,7 +95,7 @@ for (const file of fs.readdirSync(src).filter((f) => f.endsWith(".html"))) {
     r2: kpi(/vysvetlí model/),
     ...(histories[slug] ? { history: histories[slug] } : {}),
   });
-  sources[file] = html;
+  sources[file] = comparison ? html : trimmed(withTrims(html, slug));
 }
 reports.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "comparison" ? -1 : 1) || b.date.localeCompare(a.date) || a.name.localeCompare(b.name, "sk"));
 fs.writeFileSync(path.join(root, "src", "data", "reports.json"), JSON.stringify(reports, null, 2));

@@ -42,6 +42,32 @@
   const fuels = [...new Set(ALL.map(fuelOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sk"));
   const showGroups = Array.isArray(groups) && groups.length > 1 && ALL.some((d) => Number.isInteger(d.cg));
 
+  // equipment level (d.trim / d.tier from sync-reports.mjs + trims.mjs): one level scale for every brand
+  const TIERS = { 4: "Najvyššia", 3: "Stredná", 2: "Nižšia", 1: "Najnižšia" };
+  const withTrim = ALL.filter((d) => d.trim);
+  const showTrim = withTrim.length >= 10;
+  const tally = (xs, key) => xs.reduce((m, d) => m.set(key(d), (m.get(key(d)) || 0) + 1), new Map());
+  const trimOpts = () => {
+    const byName = tally(withTrim, (d) => d.trim);
+    const tierOf = new Map(withTrim.map((d) => [d.trim, d.tier]));
+    const tiers = [4, 3, 2, 1].map((t) => {
+      const names = [...byName].filter(([n]) => tierOf.get(n) === t).sort((a, b) => b[1] - a[1]);
+      const n = names.reduce((a, [, c]) => a + c, 0);
+      return n ? `<option value="t${t}">${TIERS[t]} (${esc(names.slice(0, 3).map(([k]) => k).join(", "))}) · ${n}</option>` : "";
+    }).join("");
+    const names = [...byName].sort((a, b) => tierOf.get(b[0]) - tierOf.get(a[0]) || b[1] - a[1])
+      .map(([k, c]) => `<option value="n:${esc(k)}">${esc(k)} · ${c}</option>`).join("");
+    const pct = Math.round((withTrim.length / ALL.length) * 100);
+    return `<option value="">Výbava – všetky (zistená pri ${pct} %)</option><optgroup label="Úroveň výbavy (porovnateľná medzi značkami)">${tiers}</optgroup>` +
+      `<optgroup label="Názov výbavy">${names}</optgroup><option value="none">neuvedená v inzeráte · ${ALL.length - withTrim.length}</option>`;
+  };
+  // body: the reports that split by body have their own select (#fBody); the rest get one when the data has 2+ bodies
+  const BODIES = { hatchback: "Hatchback / liftback", wagon: "Kombi", sedan: "Sedan" };
+  const bodyCount = tally(ALL.filter((d) => BODIES[d.body]), (d) => d.body);
+  const ownBody = $("fBody") && !$("fBody").hidden;
+  const bodies = [...bodyCount].filter(([, c]) => c >= 5).sort((a, b) => b[1] - a[1]);
+  const showBody = !ownBody && bodies.length >= 2;
+
   const maxInput = $("fMax");
   if (maxInput) { maxInput.placeholder = "Cena do €"; maxInput.title = "Najvyššia cena (s DPH)"; }
   const html =
@@ -53,6 +79,8 @@
   const more =
     `<select id="fvKm" title="Najviac najazdených km"><option value="">Nájazd – všetky</option>${kms.map((k) => `<option value="${k}">do ${fmt(k)} km</option>`).join("")}</select>` +
     (fuels.length > 1 ? `<select id="fvFuel" title="Palivo"><option value="">Všetky palivá</option>${fuels.map((f) => `<option>${esc(f)}</option>`).join("")}</select>` : "") +
+    (showTrim ? `<select id="fvTrim" title="Výbava – úroveň (najnižšia až najvyššia) je porovnateľná medzi značkami">${trimOpts()}</select>` : "") +
+    (showBody ? `<select id="fvBody" title="Karoséria"><option value="">Každá karoséria</option>${bodies.map(([k, c]) => `<option value="${k}">${BODIES[k]} · ${c}</option>`).join("")}<option value="none">neuvedená · ${ALL.length - bodies.reduce((a, [, c]) => a + c, 0)}</option></select>` : "") +
     (showGroups ? `<select id="fvGroup" title="Skupina motorov (farba v grafe)"><option value="">Všetky skupiny</option>${groups.map((g, i) => `<option value="${i}">${esc(g)}</option>`).join("")}</select>` : "") +
     `<select id="fvDisc" title="O koľko je auto lacnejšie ako férová cena"><option value="">Cena – všetky</option><option value="0">pod férovou cenou</option><option value="10">aspoň 10 % pod trhom</option><option value="20">aspoň 20 % pod trhom</option></select>` +
     `<input id="fvText" type="search" placeholder="Hľadať (výbava, mesto…)" title="Hľadá v názve inzerátu, motore a lokalite" style="width:170px">` +
@@ -102,9 +130,12 @@
     if (km != null && !(d.km <= km)) return false;
     if (disc != null && !(d.discount_pct > disc || (disc > 0 && d.discount_pct >= disc))) return false;
     if (fuel && fuelOf(d) !== fuel) return false;
+    const tv = val("fvTrim"), bv = val("fvBody");
+    if (tv === "none" ? d.trim : tv.startsWith("t") ? d.tier !== Number(tv.slice(1)) : tv.startsWith("n:") && d.trim !== tv.slice(2)) return false;
+    if (bv === "none" ? bodyCount.has(d.body) : bv && d.body !== bv) return false;
     if (grp !== "" && String(d.cg) !== grp) return false;
     if ($("fvPick")?.checked && !d.pick) return false;
-    if (q && !q.split(/\s+/).every((w) => norm(`${d.title} ${d.eg ?? ""} ${d.engine ?? ""} ${d.location ?? ""}`).includes(w))) return false;
+    if (q && !q.split(/\s+/).every((w) => norm(`${d.title} ${d.trim ?? ""} ${d.eg ?? ""} ${d.engine ?? ""} ${d.location ?? ""}`).includes(w))) return false;
     // the report's own filters (engine, gearbox, seller, portal, body, origin) – same rules as its renderTable
     const en = val("fEngine"), tr = val("fTrans"), se = val("fSeller"), so = val("fSource"), og = val("fOrigin"), bo = val("fBody");
     if (en && d.eg !== en) return false;

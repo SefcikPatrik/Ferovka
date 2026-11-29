@@ -40,6 +40,9 @@
   "functions": {
     "api/report.js": {
       "includeFiles": "{private/reports/**,public/reports/**,src/data/access.json}"
+    },
+    "api/inzerat.js": {
+      "includeFiles": "{private/listings/**,src/data/access.json}"
     }
   }
 }

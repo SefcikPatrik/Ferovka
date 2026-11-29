@@ -543,3 +543,28 @@ section#analyzy { padding: 72px 24px 40px; }
 .verdict .pick-row strong { font-family: var(--font-display), var(--font-sans), sans-serif; font-size: 18px; }
 .verdict .pick-fair { font-size: 13px; color: var(--text-2); }
 .verdict .pick-disc { margin-left: auto; font-size: 13px; font-weight: 700; color: #1E4ED8; background: #EEF2FD; padding: 2px 8px; border-radius: 999px; }
+
+/* hero: "is my ad in your analyses?" (LinkForm → api/inzerat.js) */
+.oa-lookup { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+.oa-start button.secondary { background: var(--text); color: var(--bg); }
+.oa-start button.secondary:hover { background: #2A2D33; }
+.oa-start button:disabled { opacity: .7; cursor: progress; }
+.lookup-hit { background: #FFFFFF; border: 1.5px solid var(--text); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.lookup-hit + .lookup-hit { margin-top: 10px; }
+.lookup-hit p { margin: 0; }
+.lookup-head { font-size: 14px; color: var(--brand); font-weight: 600; }
+.lookup-title { font-weight: 600; font-size: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lookup-title a { color: var(--text); }
+.pill.signal { background: var(--signal); color: #14161A; }
+.lookup-facts { font-size: 14px; color: var(--text-2); }
+.lookup-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lookup-nums div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lookup-nums .k { font-size: 12px; color: var(--text-2); }
+.lookup-nums .v { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+.lookup-nums .good { background: var(--brand-soft); } .lookup-nums .good .v { color: var(--brand); }
+.lookup-nums .bad { background: #FDEFE7; } .lookup-nums .bad .v { color: var(--warn); }
+.lookup-verdict, .lookup-locked { font-size: 14px; }
+.lookup-locked a, .lookup-go { color: var(--brand); font-weight: 600; }
+.lookup-go { font-size: 15px; }
+.lookup-flags { margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--warn); }
+@media (max-width: 480px) { .lookup-nums { grid-template-columns: 1fr 1fr; } .lookup-nums .v { font-size: 18px; } }

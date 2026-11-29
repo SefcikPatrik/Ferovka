@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import ModelPicker from "@/components/ModelPicker";
+import LinkForm from "@/components/LinkForm";
 import ReportGrid from "@/components/ReportGrid";
 import AccountLink from "@/components/AccountLink";
 import FeedbackForm from "@/components/FeedbackForm";
@@ -26,6 +27,7 @@ export default function Home() {
     .filter((r) => r.kind !== "comparison")
     .map((r) => ({ slug: r.slug, name: r.name, free: isFree(r.slug) }))
     .sort((a, b) => a.name.localeCompare(b.name, "sk"));
+  const items = reports.filter((r) => r.kind !== "comparison").map(({ slug, name, brand, model }) => ({ slug, name, brand, model }));
   // the hero card shows a real free analysis (numbers of premium models are not in the public catalogue)
   const sample = getReport(homeSample.slug);
   return (
@@ -54,6 +56,7 @@ export default function Home() {
               Vyber model a uvidíš férovú cenu, najvýhodnejšie ponuky aj tie podozrivo lacné – z celého slovenského trhu.
             </p>
             <ModelPicker options={options} />
+            <LinkForm items={items} />
           </div>
 
           <div className="oa-hero-card">
