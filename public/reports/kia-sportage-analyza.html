@@ -946,6 +946,34 @@ renderTable();
       ? `Zobrazených ${fmt(rows.length)} z ${fmt(ALL.length)} inzerátov podľa <a href="#filtre">filtrov pri rebríčku</a>.`
       : `Filtre (rok, cena, nájazd, palivo…) nájdeš <a href="#filtre">pri kompletnom rebríčku</a> – platia aj pre tento graf.`;
     drawing = false;
+    save();
+  }
+
+  // the filters of each analysis are remembered in this browser (also after closing it) and restored on the next visit
+  const KEY = "oa-report-filters:" + ((location.pathname.match(/\/reports\/([a-z0-9-]+?)(?:-analyza)?\.html$/) || [])[1] || location.pathname);
+  const fields = () => [...box.querySelectorAll("select[id], input[id]")];
+  function save() {
+    const state = {};
+    for (const el of fields()) {
+      const v = el.type === "checkbox" ? el.checked : el.value;
+      if (v !== "" && v !== false) state[el.id] = v;
+    }
+    try {
+      if (Object.keys(state).length) localStorage.setItem(KEY, JSON.stringify(state));
+      else localStorage.removeItem(KEY);
+    } catch { /* not remembered */ }
+  }
+  function restore() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return; }
+    if (!saved || typeof saved !== "object") return;
+    for (const el of fields()) {
+      if (!(el.id in saved)) continue;
+      const v = saved[el.id];
+      if (el.type === "checkbox") el.checked = v === true;
+      // a value that no longer exists (e.g. a year or engine group gone after a refresh) is skipped
+      else if (el.tagName !== "SELECT" || [...el.options].some((o) => o.value === String(v))) el.value = String(v);
+    }
   }
   box.querySelectorAll("select, input").forEach((el) => el.addEventListener("input", apply));
   $("fvPick")?.addEventListener("change", apply);
@@ -953,6 +981,7 @@ renderTable();
     box.querySelectorAll("select, input").forEach((el) => { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
     apply();
   });
+  restore();
   apply();
 })();
 </script><!-- /ferovka-theme -->
