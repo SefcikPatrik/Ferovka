@@ -420,528 +420,1536 @@
     "source": "https://commons.wikimedia.org/wiki/File:2001_Ford_Mondeo_ST200_1.jpg"
   },
   "seat-ibiza": {
-    "file": "2018 SEAT Ibiza SE Technology MPi 1.0 Front.jpg"
+    "src": "/img/seat-ibiza.jpg",
+    "file": "File:2018 SEAT Ibiza SE Technology MPi 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_SEAT_Ibiza_SE_Technology_MPi_1.0_Front.jpg"
   },
   "skoda-yeti": {
-    "file": "2014 Skoda Yeti 4x4 front.jpg"
+    "src": "/img/skoda-yeti.jpg",
+    "file": "File:2014 Skoda Yeti 4x4 front.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Skoda_Yeti_4x4_front.jpg"
   },
   "suzuki-vitara": {
-    "file": "2019 Suzuki Vitara facelift Front.jpg"
+    "src": "/img/suzuki-vitara.jpg",
+    "file": "File:2019 Suzuki Vitara facelift Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Suzuki_Vitara_facelift_Front.jpg"
   },
   "vw-caddy": {
-    "file": "Volkswagen Caddy V 2.0 TDI (2021) (52101825746).jpg"
+    "src": "/img/vw-caddy.jpg",
+    "file": "File:Volkswagen Caddy V 2.0 TDI (2021) (52101825746).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Caddy_V_2.0_TDI_(2021)_(52101825746).jpg"
   },
   "ford-fiesta": {
-    "file": "2017 Ford Fiesta Zetec Turbo 1.0 Front.jpg"
+    "src": "/img/ford-fiesta.jpg",
+    "file": "File:2017 Ford Fiesta Zetec Turbo 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Ford_Fiesta_Zetec_Turbo_1.0_Front.jpg"
   },
   "toyota-c-hr": {
-    "file": "2020 Toyota C-HR Design HEV CVT 2.0 Front.jpg"
+    "src": "/img/toyota-c-hr.jpg",
+    "file": "File:2020 Toyota C-HR Design HEV CVT 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_C-HR_Design_HEV_CVT_2.0_Front.jpg"
   },
   "peugeot-208": {
-    "file": "2020 Peugeot 208 GT Line PureTech 1.2 Front.jpg"
+    "src": "/img/peugeot-208.jpg",
+    "file": "File:2020 Peugeot 208 GT Line PureTech 1.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg"
   },
   "mazda-3": {
-    "file": "2019 Mazda3 SE-L 2.0 Front.jpg"
+    "src": "/img/mazda-3.jpg",
+    "file": "File:2019 Mazda3 SE-L 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda3_SE-L_2.0_Front.jpg"
   },
   "toyota-auris": {
-    "file": "2015 Toyota Auris Excel VVT-I CVT 1.8 Front.jpg"
+    "src": "/img/toyota-auris.jpg",
+    "file": "File:2015 Toyota Auris Excel VVT-I CVT 1.8 Front.jpg",
+    "author": "Makizox",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2015_Toyota_Auris_Excel_VVT-I_CVT_1.8_Front.jpg"
   },
   "seat-arona": {
-    "file": "2018 SEAT Arona SE Technology TSi 1.0 Front.jpg"
+    "src": "/img/seat-arona.jpg",
+    "file": "File:2018 SEAT Arona SE Technology TSi 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_SEAT_Arona_SE_Technology_TSi_1.0_Front.jpg"
   },
   "kia-rio": {
-    "file": "2017 Kia Rio 2 1.3 Front.jpg"
+    "src": "/img/kia-rio.jpg",
+    "file": "File:2017 Kia Rio 2 1.3 Front.jpg",
+    "author": "Makizox",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Kia_Rio_2_1.3_Front.jpg"
   },
   "mazda-6": {
-    "file": "2018 Mazda6 Estate facelift Front.jpg"
+    "src": "/img/mazda-6.jpg",
+    "file": "File:2018 Mazda6 Estate facelift Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Mazda6_Estate_facelift_Front.jpg"
   },
   "honda-civic": {
-    "file": "2017 Honda Civic SR VTEC 1.0 Front.jpg"
+    "src": "/img/honda-civic.jpg",
+    "file": "File:2017 Honda Civic SR VTEC 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Honda_Civic_SR_VTEC_1.0_Front.jpg"
   },
   "vw-sharan": {
-    "file": "VW Sharan II 2.0 TDI Reflexsilber.JPG"
+    "src": "/img/vw-sharan.jpg",
+    "file": "File:VW Sharan II 2.0 TDI Reflexsilber.JPG",
+    "author": "Thomas doerfer",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VW_Sharan_II_2.0_TDI_Reflexsilber.JPG"
   },
   "skoda-citigo": {
-    "file": "Skoda Citigo 1.0 Ambition – Frontansicht, 17. März 2012, Düsseldorf.jpg"
+    "src": "/img/skoda-citigo.jpg",
+    "file": "File:Skoda Citigo 1.0 Ambition – Frontansicht, 17. März 2012, Düsseldorf.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Skoda_Citigo_1.0_Ambition_%E2%80%93_Frontansicht,_17._M%C3%A4rz_2012,_D%C3%BCsseldorf.jpg"
   },
   "seat-alhambra": {
-    "file": "2012 SEAT Alhambra SE Ecomotive CR 2.0 Front.jpg"
+    "src": "/img/seat-alhambra.jpg",
+    "file": "File:2012 SEAT Alhambra SE Ecomotive CR 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2012_SEAT_Alhambra_SE_Ecomotive_CR_2.0_Front.jpg"
   },
   "hyundai-ix35": {
-    "file": "'15 Hyundai ix35 -- Front.jpg"
+    "src": "/img/hyundai-ix35.jpg",
+    "file": "File:'15 Hyundai ix35 -- Front.jpg",
+    "author": "Bull-Doser",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%2715_Hyundai_ix35_--_Front.jpg"
   },
   "mitsubishi-outlander": {
-    "file": "2018 Mitsubishi Outlander PHEV 4h CVT 2.4 Front (2).jpg"
+    "src": "/img/mitsubishi-outlander.jpg",
+    "file": "File:2018 Mitsubishi Outlander PHEV 4h CVT 2.4 Front (2).jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Mitsubishi_Outlander_PHEV_4h_CVT_2.4_Front_(2).jpg"
   },
   "skoda-roomster": {
-    "file": "Skoda Roomster front 20091212.jpg"
+    "src": "/img/skoda-roomster.jpg",
+    "file": "File:Skoda Roomster front 20091212.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Skoda_Roomster_front_20091212.jpg"
   },
   "nissan-juke": {
-    "file": "2020 Nissan Juke N-Connecta DiG-T S-A 1.0 Front.jpg"
+    "src": "/img/nissan-juke.jpg",
+    "file": "File:2020 Nissan Juke N-Connecta DiG-T S-A 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Nissan_Juke_N-Connecta_DiG-T_S-A_1.0_Front.jpg"
   },
   "kia-niro": {
-    "file": "2017 Kia Niro First Edition S-A 1.6 Front.jpg"
+    "src": "/img/kia-niro.jpg",
+    "file": "File:2017 Kia Niro First Edition S-A 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Kia_Niro_First_Edition_S-A_1.6_Front.jpg"
   },
   "peugeot-5008": {
-    "file": "2017 Peugeot 5008 GT Line 1.2 Front.jpg"
+    "src": "/img/peugeot-5008.jpg",
+    "file": "File:2017 Peugeot 5008 GT Line 1.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Peugeot_5008_GT_Line_1.2_Front.jpg"
   },
   "renault-kadjar": {
-    "file": "2019 Renault Kadjar facelift Front.jpg"
+    "src": "/img/renault-kadjar.jpg",
+    "file": "File:2019 Renault Kadjar facelift Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Renault_Kadjar_facelift_Front.jpg"
   },
   "nissan-x-trail": {
-    "file": "2017 Nissan X-Trail Tekna DCi 4X4 CVT 2.0 facelift Front.jpg"
+    "src": "/img/nissan-x-trail.jpg",
+    "file": "File:2017 Nissan X-Trail Tekna DCi 4X4 CVT 2.0 facelift Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Nissan_X-Trail_Tekna_DCi_4X4_CVT_2.0_facelift_Front.jpg"
   },
   "skoda-enyaq": {
-    "file": "2021 Skoda Enyaq IV 80 Loft Front.jpg"
+    "src": "/img/skoda-enyaq.jpg",
+    "file": "File:2021 Skoda Enyaq IV 80 Loft Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Skoda_Enyaq_IV_80_Loft_Front.jpg"
   },
   "ford-s-max": {
-    "file": "Ford S-Max 2.0 TDCi Titanium S Facelift front 20101002.jpg"
+    "src": "/img/ford-s-max.jpg",
+    "file": "File:Ford S-Max 2.0 TDCi Titanium S Facelift front 20101002.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_S-Max_2.0_TDCi_Titanium_S_Facelift_front_20101002.jpg"
   },
   "mitsubishi-asx": {
-    "file": "2016 Mitsubishi ASX ZC-M 1.6 facelift Front.jpg"
+    "src": "/img/mitsubishi-asx.jpg",
+    "file": "File:2016 Mitsubishi ASX ZC-M 1.6 facelift Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Mitsubishi_ASX_ZC-M_1.6_facelift_Front.jpg"
   },
   "honda-cr-v": {
-    "file": "2019 Honda CRV Touring, Front Left, 09-20-2020.jpg"
+    "src": "/img/honda-cr-v.jpg",
+    "file": "File:2019 Honda CRV Touring, Front Left, 09-20-2020.jpg",
+    "author": "SsmIntrigue",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Honda_CRV_Touring,_Front_Left,_09-20-2020.jpg"
   },
   "volvo-v60": {
-    "file": "2018 Volvo V60 Momentum PRO D4 Automatic 2.0 Front.jpg"
+    "src": "/img/volvo-v60.jpg",
+    "file": "File:2018 Volvo V60 Momentum PRO D4 Automatic 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Volvo_V60_Momentum_PRO_D4_Automatic_2.0_Front.jpg"
   },
   "citroen-berlingo": {
-    "file": "2019 Citroen Berlingo Feel Puretech 1.2 Front.jpg"
+    "src": "/img/citroen-berlingo.jpg",
+    "file": "File:2019 Citroen Berlingo Feel Puretech 1.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Citroen_Berlingo_Feel_Puretech_1.2_Front.jpg"
   },
   "dacia-logan": {
-    "file": "2017 Dacia Logan MCV Laureate DCi 1.5 Front.jpg"
+    "src": "/img/dacia-logan.jpg",
+    "file": "File:2017 Dacia Logan MCV Laureate DCi 1.5 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Dacia_Logan_MCV_Laureate_DCi_1.5_Front.jpg"
   },
   "seat-tarraco": {
-    "file": "2019 SEAT Tarraco SE Tech TDi 4Drive SA 2.0 Front.jpg"
+    "src": "/img/seat-tarraco.jpg",
+    "file": "File:2019 SEAT Tarraco SE Tech TDi 4Drive SA 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_SEAT_Tarraco_SE_Tech_TDi_4Drive_SA_2.0_Front.jpg"
   },
   "hyundai-santa-fe": {
-    "file": "2019 Hyundai Santa Fe HTRAC Front.jpg"
+    "src": "/img/hyundai-santa-fe.jpg",
+    "file": "File:2019 Hyundai Santa Fe HTRAC Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_Santa_Fe_HTRAC_Front.jpg"
   },
   "suzuki-s-cross": {
-    "file": "2018 Suzuki SX4 S-Cross SZ5 DDIS Allgrip 1.6 Front.jpg"
+    "src": "/img/suzuki-s-cross.jpg",
+    "file": "File:2018 Suzuki SX4 S-Cross SZ5 DDIS Allgrip 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Suzuki_SX4_S-Cross_SZ5_DDIS_Allgrip_1.6_Front.jpg"
   },
   "kia-sorento": {
-    "file": "2018 Kia Sorento KX-2 CRDi ISG 4X4 2.2 Front.jpg"
+    "src": "/img/kia-sorento.jpg",
+    "file": "File:2018 Kia Sorento KX-2 CRDi ISG 4X4 2.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Kia_Sorento_KX-2_CRDi_ISG_4X4_2.2_Front.jpg"
   },
   "toyota-avensis": {
-    "file": "Toyota Avensis Wagon facelift (front quarter).jpg"
+    "src": "/img/toyota-avensis.jpg",
+    "file": "File:Toyota Avensis Wagon facelift (front quarter).jpg",
+    "author": "Overlaet",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Avensis_Wagon_facelift_(front_quarter).jpg"
   },
   "kia-stonic": {
-    "file": "2021 Kia Stonic 2 facelift 1.0 Front.jpg"
+    "src": "/img/kia-stonic.jpg",
+    "file": "File:2021 Kia Stonic 2 facelift 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Kia_Stonic_2_facelift_1.0_Front.jpg"
   },
   "ford-galaxy": {
-    "file": "2016 Ford Galaxy Titanium TDCi 2.0 Front.jpg"
+    "src": "/img/ford-galaxy.jpg",
+    "file": "File:2016 Ford Galaxy Titanium TDCi 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Ford_Galaxy_Titanium_TDCi_2.0_Front.jpg"
   },
   "opel-crossland": {
-    "file": "2019 Opel Crossland X Front.jpg"
+    "src": "/img/opel-crossland.jpg",
+    "file": "File:2019 Opel Crossland X Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Opel_Crossland_X_Front.jpg"
   },
   "hyundai-i10": {
-    "file": "2022 Hyundai i10 SE Connect MPi 1.0 Front.jpg"
+    "src": "/img/hyundai-i10.jpg",
+    "file": "File:2022 Hyundai i10 SE Connect MPi 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_i10_SE_Connect_MPi_1.0_Front.jpg"
   },
   "citroen-c3": {
-    "file": "File:Citroën C3 BlueHDi 100 Shine (III) – Frontansicht, 24. Juni 2017, Düsseldorf.jpg"
+    "src": "/img/citroen-c3.jpg",
+    "file": "File:Citroën C3 BlueHDi 100 Shine (III) – Frontansicht, 24. Juni 2017, Düsseldorf.jpg",
+    "author": "© M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_BlueHDi_100_Shine_(III)_%E2%80%93_Frontansicht,_24._Juni_2017,_D%C3%BCsseldorf.jpg"
   },
   "toyota-aygo": {
-    "file": "File:Toyota Aygo (II) – f 30012025.jpg"
+    "src": "/img/toyota-aygo.jpg",
+    "file": "File:Toyota Aygo (II) – f 30012025.jpg",
+    "author": "© M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Aygo_(II)_%E2%80%93_f_30012025.jpg"
   },
   "audi-q3": {
-    "file": "File:2019 Audi Q3 TFSi 35 Front.jpg"
+    "src": "/img/audi-q3.jpg",
+    "file": "File:2019 Audi Q3 TFSi 35 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Audi_Q3_TFSi_35_Front.jpg"
   },
   "volvo-xc40": {
-    "file": "File:Volvo XC40 front left 29082022.jpg"
+    "src": "/img/volvo-xc40.jpg",
+    "file": "File:Volvo XC40 front left 29082022.jpg",
+    "author": "Poramin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volvo_XC40_front_left_29082022.jpg"
   },
   "ford-puma": {
-    "file": "File:2020 Ford Puma Titanium EcoBoost Hybrid 1.0 Front.jpg"
+    "src": "/img/ford-puma.jpg",
+    "file": "File:2020 Ford Puma Titanium EcoBoost Hybrid 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Ford_Puma_Titanium_EcoBoost_Hybrid_1.0_Front.jpg"
   },
   "volvo-xc90": {
-    "file": "File:Volvo XC90 D5 AWD Momentum SPA Onyx Black (2).jpg"
+    "src": "/img/volvo-xc90.jpg",
+    "file": "File:Volvo XC90 D5 AWD Momentum SPA Onyx Black (2).jpg",
+    "author": "Damian B Oh",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volvo_XC90_D5_AWD_Momentum_SPA_Onyx_Black_(2).jpg"
   },
   "mazda-cx-30": {
-    "file": "File:2019 Mazda CX-30 Front.jpg"
+    "src": "/img/mazda-cx-30.jpg",
+    "file": "File:2019 Mazda CX-30 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_CX-30_Front.jpg"
   },
   "fiat-tipo": {
-    "file": "File:2016 Fiat Tipo Easy+ T-Jet 1.4 Front.jpg"
+    "src": "/img/fiat-tipo.jpg",
+    "file": "File:2016 Fiat Tipo Easy+ T-Jet 1.4 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Fiat_Tipo_Easy%2B_T-Jet_1.4_Front.jpg"
   },
   "kia-xceed": {
-    "file": "File:2020 Kia XCeed 3 1.4 Front.jpg"
+    "src": "/img/kia-xceed.jpg",
+    "file": "File:2020 Kia XCeed 3 1.4 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Kia_XCeed_3_1.4_Front.jpg"
   },
   "suzuki-swift": {
-    "file": "File:2018 Suzuki Swift SZ5 Boosterjet SHVS 1.0 Front.jpg"
+    "src": "/img/suzuki-swift.jpg",
+    "file": "File:2018 Suzuki Swift SZ5 Boosterjet SHVS 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Suzuki_Swift_SZ5_Boosterjet_SHVS_1.0_Front.jpg"
   },
   "ford-c-max": {
-    "file": "File:2015 Ford Grand C-Max Titanium X TDCi - 1997cc 2.0 (150PS) Diesel - Red Rush Metallic - 08-2024, Front.jpg"
+    "src": "/img/ford-c-max.jpg",
+    "file": "File:2015 Ford Grand C-Max Titanium X TDCi - 1997cc 2.0 (150PS) Diesel - Red Rush Metallic - 08-2024, Front.jpg",
+    "author": "Harvey Bold",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2015_Ford_Grand_C-Max_Titanium_X_TDCi_-_1997cc_2.0_(150PS)_Diesel_-_Red_Rush_Metallic_-_08-2024,_Front.jpg"
   },
   "renault-scenic": {
-    "file": "File:2017 Renault Scenic Dynamique NAV DCi 1.5 Front.jpg"
+    "src": "/img/renault-scenic.jpg",
+    "file": "File:2017 Renault Scenic Dynamique NAV DCi 1.5 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Renault_Scenic_Dynamique_NAV_DCi_1.5_Front.jpg"
   },
   "vw-arteon": {
-    "file": "File:2017 Volkswagen Arteon 4MOTION R-Line 2.0 Front.jpg"
+    "src": "/img/vw-arteon.jpg",
+    "file": "File:2017 Volkswagen Arteon 4MOTION R-Line 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Arteon_4MOTION_R-Line_2.0_Front.jpg"
   },
   "hyundai-bayon": {
-    "file": "File:2021 Hyundai Bayon 1.0 T-GDi 48V front.jpg"
+    "src": "/img/hyundai-bayon.jpg",
+    "file": "File:2021 Hyundai Bayon 1.0 T-GDi 48V front.jpg",
+    "author": "Rutger van der Maar",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Bayon_1.0_T-GDi_48V_front.jpg"
   },
   "dacia-jogger": {
-    "file": "File:2023 Dacia Jogger Expression - 999cc 110PS TCe Petrol - Glacier White - 01-05-2023 - Front Right.jpg"
+    "src": "/img/dacia-jogger.jpg",
+    "file": "File:2023 Dacia Jogger Expression - 999cc 110PS TCe Petrol - Glacier White - 01-05-2023 - Front Right.jpg",
+    "author": "DieselFordMondeo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Dacia_Jogger_Expression_-_999cc_110PS_TCe_Petrol_-_Glacier_White_-_01-05-2023_-_Front_Right.jpg"
   },
   "peugeot-2008": {
-    "file": "File:2020 Peugeot 2008 Allure Front.jpg"
+    "src": "/img/peugeot-2008.jpg",
+    "file": "File:2020 Peugeot 2008 Allure Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Peugeot_2008_Allure_Front.jpg"
   },
   "fiat-500": {
-    "file": "File:2016 Fiat 500 Lounge 1.2 Front.jpg"
+    "src": "/img/fiat-500.jpg",
+    "file": "File:2016 Fiat 500 Lounge 1.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Fiat_500_Lounge_1.2_Front.jpg"
   },
   "vw-t-cross": {
-    "file": "File:2019 Volkswagen T-Cross R-Line 1.0 Front.jpg"
+    "src": "/img/vw-t-cross.jpg",
+    "file": "File:2019 Volkswagen T-Cross R-Line 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Volkswagen_T-Cross_R-Line_1.0_Front.jpg"
   },
   "opel-combo": {
-    "file": "File:2018 Opel Combo life front quarter right Ruesselsheim LWEOS1809 (cropped).jpg"
+    "src": "/img/opel-combo.jpg",
+    "file": "File:2018 Opel Combo life front quarter right Ruesselsheim LWEOS1809 (cropped).jpg",
+    "author": "Lüko Willms",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Opel_Combo_life_front_quarter_right_Ruesselsheim_LWEOS1809_(cropped).jpg"
   },
   "vw-up": {
-    "file": "File:2017 Volkswagen Move Up facelift 1.0 Front.jpg"
+    "src": "/img/vw-up.jpg",
+    "file": "File:2017 Volkswagen Move Up facelift 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Move_Up_facelift_1.0_Front.jpg"
   },
   "tesla-model-3": {
-    "file": "File:2019 Tesla Model 3 Long Range AWD Front.jpg"
+    "src": "/img/tesla-model-3.jpg",
+    "file": "File:2019 Tesla Model 3 Long Range AWD Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Long_Range_AWD_Front.jpg"
   },
   "nissan-micra": {
-    "file": "File:2017 Nissan Micra IG-T Tekna Front.jpg"
+    "src": "/img/nissan-micra.jpg",
+    "file": "File:2017 Nissan Micra IG-T Tekna Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Nissan_Micra_IG-T_Tekna_Front.jpg"
   },
   "honda-jazz": {
-    "file": "File:2016 Honda Jazz SE i-VTEC - 1318cc 1.3 (102PS) Petrol - Silver - 02-2024, Front.jpg"
+    "src": "/img/honda-jazz.jpg",
+    "file": "File:2016 Honda Jazz SE i-VTEC - 1318cc 1.3 (102PS) Petrol - Silver - 02-2024, Front.jpg",
+    "author": "Harvey Bold",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Honda_Jazz_SE_i-VTEC_-_1318cc_1.3_(102PS)_Petrol_-_Silver_-_02-2024,_Front.jpg"
   },
   "peugeot-508": {
-    "file": "File:2019 Peugeot 508 First Edition SW BlueHDi S 2.0 Front.jpg"
+    "src": "/img/peugeot-508.jpg",
+    "file": "File:2019 Peugeot 508 First Edition SW BlueHDi S 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Peugeot_508_First_Edition_SW_BlueHDi_S_2.0_Front.jpg"
   },
   "citroen-c4-picasso": {
-    "file": "File:2018 Citroen C4 Spacetourer Flair BlueHDi 1.6 Front.jpg"
+    "src": "/img/citroen-c4-picasso.jpg",
+    "file": "File:2018 Citroen C4 Spacetourer Flair BlueHDi 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Citroen_C4_Spacetourer_Flair_BlueHDi_1.6_Front.jpg"
   },
   "opel-meriva": {
-    "file": "File:Opel Meriva 1.4 Design Edition (B) – Frontansicht, 11. März 2012, Heiligenhaus.jpg"
+    "src": "/img/opel-meriva.jpg",
+    "file": "File:Opel Meriva 1.4 Design Edition (B) – Frontansicht, 11. März 2012, Heiligenhaus.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Opel_Meriva_1.4_Design_Edition_(B)_%E2%80%93_Frontansicht,_11._M%C3%A4rz_2012,_Heiligenhaus.jpg"
   },
   "hyundai-ix20": {
-    "file": "File:2014 Hyundai iX20 Active 1.4 Front.jpg"
+    "src": "/img/hyundai-ix20.jpg",
+    "file": "File:2014 Hyundai iX20 Active 1.4 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Hyundai_iX20_Active_1.4_Front.jpg"
   },
   "mazda-2": {
-    "file": "File:Red Mazda2 (DJ) Facelifted Front Left.jpg"
+    "src": "/img/mazda-2.jpg",
+    "file": "File:Red Mazda2 (DJ) Facelifted Front Left.jpg",
+    "author": "Poramin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Mazda2_(DJ)_Facelifted_Front_Left.jpg"
   },
   "hyundai-i40": {
-    "file": "File:2017 Hyundai i40 SE CRDi Estate facelift 1.7 Front.jpg"
+    "src": "/img/hyundai-i40.jpg",
+    "file": "File:2017 Hyundai i40 SE CRDi Estate facelift 1.7 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Hyundai_i40_SE_CRDi_Estate_facelift_1.7_Front.jpg"
   },
   "mini-cooper": {
-    "file": "File:BMW MINI 3door COOPER (F56) front.jpg"
+    "src": "/img/mini-cooper.jpg",
+    "file": "File:BMW MINI 3door COOPER (F56) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_MINI_3door_COOPER_(F56)_front.jpg"
   },
   "citroen-c5-aircross": {
-    "file": "File:Citroen C5 Aircross 2022 Facelift 1.2 130 front view.jpg"
+    "src": "/img/citroen-c5-aircross.jpg",
+    "file": "File:Citroen C5 Aircross 2022 Facelift 1.2 130 front view.jpg",
+    "author": "Monettt",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citroen_C5_Aircross_2022_Facelift_1.2_130_front_view.jpg"
   },
   "hyundai-i30": {
-    "file": "File:2019 Hyundai i30 in Engine Red, front right, 06-08-2025.jpg"
+    "src": "/img/hyundai-i30.jpg",
+    "file": "File:2019 Hyundai i30 in Engine Red, front right, 06-08-2025.jpg",
+    "author": "Cutlass",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_i30_in_Engine_Red,_front_right,_06-08-2025.jpg"
   },
   "kia-ceed": {
-    "file": "File:2022 KIA Ceed 2 T-GDi - 998cc 1.0 (118PS) Petrol - Machined Bronze - 10-2023, Front.jpg"
+    "src": "/img/kia-ceed.jpg",
+    "file": "File:2022 KIA Ceed 2 T-GDi - 998cc 1.0 (118PS) Petrol - Machined Bronze - 10-2023, Front.jpg",
+    "author": "Harvey Bold",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_KIA_Ceed_2_T-GDi_-_998cc_1.0_(118PS)_Petrol_-_Machined_Bronze_-_10-2023,_Front.jpg"
   },
   "mercedes-c": {
-    "file": "File:Mercedes-Benz C 200 Avantgarde (W 205) – Frontansicht, 26. April 2014, Düsseldorf.jpg"
+    "src": "/img/mercedes-c.jpg",
+    "file": "File:Mercedes-Benz C 200 Avantgarde (W 205) – Frontansicht, 26. April 2014, Düsseldorf.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C_200_Avantgarde_(W_205)_%E2%80%93_Frontansicht,_26._April_2014,_D%C3%BCsseldorf.jpg"
   },
   "bmw-1": {
-    "file": "File:BMW 118i (F40) front.jpg"
+    "src": "/img/bmw-1.jpg",
+    "file": "File:BMW 118i (F40) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_118i_(F40)_front.jpg"
   },
   "mercedes-e": {
-    "file": "File:2018 Mercedes-Benz E 200 front.jpg"
+    "src": "/img/mercedes-e.jpg",
+    "file": "File:2018 Mercedes-Benz E 200 front.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_E_200_front.jpg"
   },
   "vw-touareg": {
-    "file": "File:2018 Volkswagen Touareg V6 R-Line TDi Automatic 3.0 Front.jpg"
+    "src": "/img/vw-touareg.jpg",
+    "file": "File:2018 Volkswagen Touareg V6 R-Line TDi Automatic 3.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Touareg_V6_R-Line_TDi_Automatic_3.0_Front.jpg"
   },
   "mercedes-a": {
-    "file": "File:Mercedes-Benz A 180 d (W177, 2018) (53337001644).jpg"
+    "src": "/img/mercedes-a.jpg",
+    "file": "File:Mercedes-Benz A 180 d (W177, 2018) (53337001644).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_180_d_(W177,_2018)_(53337001644).jpg"
   },
   "citroen-c4": {
-    "file": "File:2021 Citroen C4 Shine Front.jpg"
+    "src": "/img/citroen-c4.jpg",
+    "file": "File:2021 Citroen C4 Shine Front.jpg",
+    "author": "Liam Walker",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Citroen_C4_Shine_Front.jpg"
   },
   "renault-arkana": {
-    "file": "File:Renault Arkana TCe 160 (2022) (52598077309).jpg"
+    "src": "/img/renault-arkana.jpg",
+    "file": "File:Renault Arkana TCe 160 (2022) (52598077309).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Arkana_TCe_160_(2022)_(52598077309).jpg"
   },
   "audi-q2": {
-    "file": "File:2018 Audi Q2 S Line TFSi S-A 1.4 Front.jpg"
+    "src": "/img/audi-q2.jpg",
+    "file": "File:2018 Audi Q2 S Line TFSi S-A 1.4 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_Q2_S_Line_TFSi_S-A_1.4_Front.jpg"
   },
   "mercedes-b": {
-    "file": "File:Mercedes-Benz B-Klasse (W247) B 180 d (2023).jpg"
+    "src": "/img/mercedes-b.jpg",
+    "file": "File:Mercedes-Benz B-Klasse (W247) B 180 d (2023).jpg",
+    "author": "Charles",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_B-Klasse_(W247)_B_180_d_(2023).jpg"
   },
   "volvo-v40": {
-    "file": "File:V40-2016-1.JPG"
+    "src": "/img/volvo-v40.jpg",
+    "file": "File:V40-2016-1.JPG",
+    "author": "Matthias v.d. Elbe",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:V40-2016-1.JPG"
   },
   "mercedes-gla": {
-    "file": "File:2024 Mercedes-Benz GLA 200 front.jpg"
+    "src": "/img/mercedes-gla.jpg",
+    "file": "File:2024 Mercedes-Benz GLA 200 front.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_GLA_200_front.jpg"
   },
   "land-rover-evoque": {
-    "file": "File:2019 Land Rover Range Rover Evoque R-Dynamic S 2.0 Front.jpg"
+    "src": "/img/land-rover-evoque.jpg",
+    "file": "File:2019 Land Rover Range Rover Evoque R-Dynamic S 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Land_Rover_Range_Rover_Evoque_R-Dynamic_S_2.0_Front.jpg"
   },
   "peugeot-rifter": {
-    "file": "File:2018 Peugeot Rifter Allure BlueHDi 1.6 Front.jpg"
+    "src": "/img/peugeot-rifter.jpg",
+    "file": "File:2018 Peugeot Rifter Allure BlueHDi 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Peugeot_Rifter_Allure_BlueHDi_1.6_Front.jpg"
   },
   "ford-ranger": {
-    "file": "File:Ford Ranger 3.2 TDCi Wildtrack (2019) (cropped).jpg"
+    "src": "/img/ford-ranger.jpg",
+    "file": "File:Ford Ranger 3.2 TDCi Wildtrack (2019) (cropped).jpg",
+    "author": "Charles",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_Ranger_3.2_TDCi_Wildtrack_(2019)_(cropped).jpg"
   },
   "mercedes-cla": {
-    "file": "File:Mercedes-Benz CLA 180 Night Edition (C118) front.jpg"
+    "src": "/img/mercedes-cla.jpg",
+    "file": "File:Mercedes-Benz CLA 180 Night Edition (C118) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_180_Night_Edition_(C118)_front.jpg"
   },
   "toyota-hilux": {
-    "file": "File:Toyota Hilux Rogue 2nd facelift 2020 front.jpg"
+    "src": "/img/toyota-hilux.jpg",
+    "file": "File:Toyota Hilux Rogue 2nd facelift 2020 front.jpg",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Rogue_2nd_facelift_2020_front.jpg"
   },
   "vw-amarok": {
-    "file": "File:2019 Volkswagen Amarok Highline V6 TDi 4MOTION 3.0 Front.jpg"
+    "src": "/img/vw-amarok.jpg",
+    "file": "File:2019 Volkswagen Amarok Highline V6 TDi 4MOTION 3.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Amarok_Highline_V6_TDi_4MOTION_3.0_Front.jpg"
   },
   "nissan-navara": {
-    "file": "File:2017 Nissan Navara Tekna DCi 2.3 Front.jpg"
+    "src": "/img/nissan-navara.jpg",
+    "file": "File:2017 Nissan Navara Tekna DCi 2.3 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Nissan_Navara_Tekna_DCi_2.3_Front.jpg"
   },
   "mitsubishi-l200": {
-    "file": "File:2019 Mitsubishi L200 Warrior DI-D 2.3 Front.jpg"
+    "src": "/img/mitsubishi-l200.jpg",
+    "file": "File:2019 Mitsubishi L200 Warrior DI-D 2.3 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Mitsubishi_L200_Warrior_DI-D_2.3_Front.jpg"
   },
   "jeep-compass": {
-    "file": "File:2021 Jeep Compass Limited 4WD in Billet Silver Metallic, front left.jpg"
+    "src": "/img/jeep-compass.jpg",
+    "file": "File:2021 Jeep Compass Limited 4WD in Billet Silver Metallic, front left.jpg",
+    "author": "Mr.choppers",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Jeep_Compass_Limited_4WD_in_Billet_Silver_Metallic,_front_left.jpg"
   },
   "mazda-cx-3": {
-    "file": "File:2018 Mazda CX-3 Sport Nav+ 4X4 2.0 Front.jpg"
+    "src": "/img/mazda-cx-3.jpg",
+    "file": "File:2018 Mazda CX-3 Sport Nav+ 4X4 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Mazda_CX-3_Sport_Nav%2B_4X4_2.0_Front.jpg"
   },
   "jeep-renegade": {
-    "file": "File:2016 Jeep Renegade Limited Multijet 4X4 2.0 Front.jpg"
+    "src": "/img/jeep-renegade.jpg",
+    "file": "File:2016 Jeep Renegade Limited Multijet 4X4 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Jeep_Renegade_Limited_Multijet_4X4_2.0_Front.jpg"
   },
   "bmw-4": {
-    "file": "File:BMW 420i GranCoupé (G26) front.jpg"
+    "src": "/img/bmw-4.jpg",
+    "file": "File:BMW 420i GranCoupé (G26) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_420i_GranCoup%C3%A9_(G26)_front.jpg"
   },
   "subaru-forester": {
-    "file": "File:Subaru FORESTER SPORT (4BA-SK5) front.jpg"
+    "src": "/img/subaru-forester.jpg",
+    "file": "File:Subaru FORESTER SPORT (4BA-SK5) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Subaru_FORESTER_SPORT_(4BA-SK5)_front.jpg"
   },
   "bmw-x6": {
-    "file": "File:BMW X6 xDrive30d (G06, 2023) (53334255930).jpg"
+    "src": "/img/bmw-x6.jpg",
+    "file": "File:BMW X6 xDrive30d (G06, 2023) (53334255930).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_X6_xDrive30d_(G06,_2023)_(53334255930).jpg"
   },
   "subaru-outback": {
-    "file": "File:Subaru LEGACY OUTBACK Limited (BS9) front.JPG"
+    "src": "/img/subaru-outback.jpg",
+    "file": "File:Subaru LEGACY OUTBACK Limited (BS9) front.JPG",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Subaru_LEGACY_OUTBACK_Limited_(BS9)_front.JPG"
   },
   "porsche-cayenne": {
-    "file": "File:Porsche Cayenne Macau front view (July 14, 2025).jpg"
+    "src": "/img/porsche-cayenne.jpg",
+    "file": "File:Porsche Cayenne Macau front view (July 14, 2025).jpg",
+    "author": "茅野ふたば",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_Macau_front_view_(July_14,_2025).jpg"
   },
   "bmw-x4": {
-    "file": "File:2018 BMW X4 xDrive20d M Sport Automatic 2.0 Front.jpg"
+    "src": "/img/bmw-x4.jpg",
+    "file": "File:2018 BMW X4 xDrive20d M Sport Automatic 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_BMW_X4_xDrive20d_M_Sport_Automatic_2.0_Front.jpg"
   },
   "volvo-v90": {
-    "file": "File:2017 Volvo V90 D4 Automatic 2.0 Front.jpg"
+    "src": "/img/volvo-v90.jpg",
+    "file": "File:2017 Volvo V90 D4 Automatic 2.0 Front.jpg",
+    "author": "Makizox",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Volvo_V90_D4_Automatic_2.0_Front.jpg"
   },
   "porsche-macan": {
-    "file": "File:2019 Porsche Macan S-A facelift 2.0 Front.jpg"
+    "src": "/img/porsche-macan.jpg",
+    "file": "File:2019 Porsche Macan S-A facelift 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Porsche_Macan_S-A_facelift_2.0_Front.jpg"
   },
   "mercedes-glb": {
-    "file": "File:Mercedes-Benz GLB 200d (X247) front.jpg"
+    "src": "/img/mercedes-glb.jpg",
+    "file": "File:Mercedes-Benz GLB 200d (X247) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLB_200d_(X247)_front.jpg"
   },
   "land-rover-discovery-sport": {
-    "file": "File:2019 Land Rover Discovery Sport R-Dynamic SE 2.0 Front.jpg"
+    "src": "/img/land-rover-discovery-sport.jpg",
+    "file": "File:2019 Land Rover Discovery Sport R-Dynamic SE 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Land_Rover_Discovery_Sport_R-Dynamic_SE_2.0_Front.jpg"
   },
   "vw-id4": {
-    "file": "File:Volkswagen ID.4 GTX 1X7A0301.jpg"
+    "src": "/img/vw-id4.jpg",
+    "file": "File:Volkswagen ID.4 GTX 1X7A0301.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.4_GTX_1X7A0301.jpg"
   },
   "audi-q4": {
-    "file": "File:Audi Q4 40 e-tron S-Line (ZAA-FZEBJ) front.jpg"
+    "src": "/img/audi-q4.jpg",
+    "file": "File:Audi Q4 40 e-tron S-Line (ZAA-FZEBJ) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q4_40_e-tron_S-Line_(ZAA-FZEBJ)_front.jpg"
   },
   "toyota-yaris-cross": {
-    "file": "File:Toyota Yaris Cross Hybrid (XP210) 1X7A1846.jpg"
+    "src": "/img/toyota-yaris-cross.jpg",
+    "file": "File:Toyota Yaris Cross Hybrid (XP210) 1X7A1846.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Cross_Hybrid_(XP210)_1X7A1846.jpg"
   },
   "mazda-cx-60": {
-    "file": "File:Mazda CX-60 PHEV Exclusive Sports (5LA-KH5S3P) front.jpg"
+    "src": "/img/mazda-cx-60.jpg",
+    "file": "File:Mazda CX-60 PHEV Exclusive Sports (5LA-KH5S3P) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mazda_CX-60_PHEV_Exclusive_Sports_(5LA-KH5S3P)_front.jpg"
   },
   "fiat-punto": {
-    "file": "File:Fiat Grande Punto Dynamic 2dr Skydome 1.4 8V 2007 front.jpg"
+    "src": "/img/fiat-punto.jpg",
+    "file": "File:Fiat Grande Punto Dynamic 2dr Skydome 1.4 8V 2007 front.jpg",
+    "author": "TeEmKah",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fiat_Grande_Punto_Dynamic_2dr_Skydome_1.4_8V_2007_front.jpg"
   },
   "vw-transporter": {
-    "file": "File:Volkswagen T6 Multivan (2020) (52164549940).jpg"
+    "src": "/img/vw-transporter.jpg",
+    "file": "File:Volkswagen T6 Multivan (2020) (52164549940).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_T6_Multivan_(2020)_(52164549940).jpg"
   },
   "peugeot-207": {
-    "file": "File:Peugeot 207 RC Facelift front 20100416.jpg"
+    "src": "/img/peugeot-207.jpg",
+    "file": "File:Peugeot 207 RC Facelift front 20100416.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_207_RC_Facelift_front_20100416.jpg"
   },
   "chevrolet-cruze": {
-    "file": "File:Chevrolet Cruze (front quarter).JPG"
+    "src": "/img/chevrolet-cruze.jpg",
+    "file": "File:Chevrolet Cruze (front quarter).JPG",
+    "author": "Overlaet",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Cruze_(front_quarter).JPG"
   },
   "seat-altea": {
-    "file": "File:Seat Altea XL Facelift front 20100904.jpg"
+    "src": "/img/seat-altea.jpg",
+    "file": "File:Seat Altea XL Facelift front 20100904.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Seat_Altea_XL_Facelift_front_20100904.jpg"
   },
   "peugeot-307": {
-    "file": "File:2006 Peugeot 307 SW SE HDi 110 1.6 Front.jpg"
+    "src": "/img/peugeot-307.jpg",
+    "file": "File:2006 Peugeot 307 SW SE HDi 110 1.6 Front.jpg",
+    "author": "VauxhallMania1999",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006_Peugeot_307_SW_SE_HDi_110_1.6_Front.jpg"
   },
   "renault-laguna": {
-    "file": "File:Renault Laguna III Grandtour (seit 2007) front MJ.JPG"
+    "src": "/img/renault-laguna.jpg",
+    "file": "File:Renault Laguna III Grandtour (seit 2007) front MJ.JPG",
+    "author": "No machine-readable author provided. M 93 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Laguna_III_Grandtour_(seit_2007)_front_MJ.JPG"
   },
   "toyota-land-cruiser": {
-    "file": "File:TLC Prado 150.jpg"
+    "src": "/img/toyota-land-cruiser.jpg",
+    "file": "File:TLC Prado 150.jpg",
+    "author": "Yuri AMbox",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TLC_Prado_150.jpg"
   },
   "vw-jetta": {
-    "file": "File:VW Jetta VI 1.2 TSI Comfortline Platinumgrey Front.JPG"
+    "src": "/img/vw-jetta.jpg",
+    "file": "File:VW Jetta VI 1.2 TSI Comfortline Platinumgrey Front.JPG",
+    "author": "Thomas doerfer",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VW_Jetta_VI_1.2_TSI_Comfortline_Platinumgrey_Front.JPG"
   },
   "peugeot-407": {
-    "file": "File:Peugeot 407 SW II. Facelift JBL 20090808 front.JPG"
+    "src": "/img/peugeot-407.jpg",
+    "file": "File:Peugeot 407 SW II. Facelift JBL 20090808 front.JPG",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_407_SW_II._Facelift_JBL_20090808_front.JPG"
   },
   "chevrolet-captiva": {
-    "file": "File:Chevrolet Captiva facelift black front.JPG"
+    "src": "/img/chevrolet-captiva.jpg",
+    "file": "File:Chevrolet Captiva facelift black front.JPG",
+    "author": "Corvettec6r",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Captiva_facelift_black_front.JPG"
   },
   "volvo-v70": {
-    "file": "File:Volvo V70 III 20090905 front.JPG"
+    "src": "/img/volvo-v70.jpg",
+    "file": "File:Volvo V70 III 20090905 front.JPG",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Volvo_V70_III_20090905_front.JPG"
   },
   "suzuki-jimny": {
-    "file": "File:Blue Suzuki Jimny XC (3BA-JB64W-JXCR-J) front.jpg"
+    "src": "/img/suzuki-jimny.jpg",
+    "file": "File:Blue Suzuki Jimny XC (3BA-JB64W-JXCR-J) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Suzuki_Jimny_XC_(3BA-JB64W-JXCR-J)_front.jpg"
   },
   "opel-antara": {
-    "file": "File:Opel Antara 2.0 CDTI front 20100516.jpg"
+    "src": "/img/opel-antara.jpg",
+    "file": "File:Opel Antara 2.0 CDTI front 20100516.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Opel_Antara_2.0_CDTI_front_20100516.jpg"
   },
   "citroen-c5": {
-    "file": "File:Citroen C5 Tourer Tendance Thoriumgrau.JPG"
+    "src": "/img/citroen-c5.jpg",
+    "file": "File:Citroen C5 Tourer Tendance Thoriumgrau.JPG",
+    "author": "Thomas doerfer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citroen_C5_Tourer_Tendance_Thoriumgrau.JPG"
   },
   "fiat-doblo": {
-    "file": "File:Fiat Doblo Facelift 20090808 front.JPG"
+    "src": "/img/fiat-doblo.jpg",
+    "file": "File:Fiat Doblo Facelift 20090808 front.JPG",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Fiat_Doblo_Facelift_20090808_front.JPG"
   },
   "mitsubishi-pajero": {
-    "file": "File:2007 Mitsubishi Pajero 3.8 SWB silver front.jpg"
+    "src": "/img/mitsubishi-pajero.jpg",
+    "file": "File:2007 Mitsubishi Pajero 3.8 SWB silver front.jpg",
+    "author": "Throwawayacc222",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2007_Mitsubishi_Pajero_3.8_SWB_silver_front.jpg"
   },
   "kia-carens": {
-    "file": "File:2018 Kia Carens 1.7 CRDI.jpg"
+    "src": "/img/kia-carens.jpg",
+    "file": "File:2018 Kia Carens 1.7 CRDI.jpg",
+    "author": "Corvettec6r",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Kia_Carens_1.7_CRDI.jpg"
   },
   "kia-venga": {
-    "file": "File:2018 Kia Venga 3 ISG 1.6 Front.jpg"
+    "src": "/img/kia-venga.jpg",
+    "file": "File:2018 Kia Venga 3 ISG 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Kia_Venga_3_ISG_1.6_Front.jpg"
   },
   "ford-ecosport": {
-    "file": "File:2018 Ford Ecosport ST-Line facelift 1.0 Front.jpg"
+    "src": "/img/ford-ecosport.jpg",
+    "file": "File:2018 Ford Ecosport ST-Line facelift 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Ford_Ecosport_ST-Line_facelift_1.0_Front.jpg"
   },
   "mercedes-glk": {
-    "file": "File:Facelift Mercedes-Benz GLK 250 (X204) 4Matic, front view.jpg"
+    "src": "/img/mercedes-glk.jpg",
+    "file": "File:Facelift Mercedes-Benz GLK 250 (X204) 4Matic, front view.jpg",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Facelift_Mercedes-Benz_GLK_250_(X204)_4Matic,_front_view.jpg"
   },
   "citroen-c3-picasso": {
-    "file": "File:2017 Citroen C3 Picasso Platinum 1.6 Front.jpg"
+    "src": "/img/citroen-c3-picasso.jpg",
+    "file": "File:2017 Citroen C3 Picasso Platinum 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Citroen_C3_Picasso_Platinum_1.6_Front.jpg"
   },
   "nissan-pathfinder": {
-    "file": "File:Nissan Pathfinder II front 20100425.jpg"
+    "src": "/img/nissan-pathfinder.jpg",
+    "file": "File:Nissan Pathfinder II front 20100425.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Nissan_Pathfinder_II_front_20100425.jpg"
   },
   "toyota-verso": {
-    "file": "File:2014 Toyota Verso Excel D-4d 1.6 facelift Front.jpg"
+    "src": "/img/toyota-verso.jpg",
+    "file": "File:2014 Toyota Verso Excel D-4d 1.6 facelift Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Toyota_Verso_Excel_D-4d_1.6_facelift_Front.jpg"
   },
   "kia-optima": {
-    "file": "File:2016 Kia Optima SI front.jpg"
+    "src": "/img/kia-optima.jpg",
+    "file": "File:2016 Kia Optima SI front.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Kia_Optima_SI_front.jpg"
   },
   "dacia-lodgy": {
-    "file": "File:Dacia Lodgy dCi 110 eco² Prestige – Frontansicht, 19. Juni 2012, Heiligenhaus.jpg"
+    "src": "/img/dacia-lodgy.jpg",
+    "file": "File:Dacia Lodgy dCi 110 eco² Prestige – Frontansicht, 19. Juni 2012, Heiligenhaus.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Dacia_Lodgy_dCi_110_eco%C2%B2_Prestige_%E2%80%93_Frontansicht,_19._Juni_2012,_Heiligenhaus.jpg"
   },
   "mazda-5": {
-    "file": "File:2014 Mazda5 2.0 Sport Venture Edition (Front).jpg"
+    "src": "/img/mazda-5.jpg",
+    "file": "File:2014 Mazda5 2.0 Sport Venture Edition (Front).jpg",
+    "author": "MoCars",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Mazda5_2.0_Sport_Venture_Edition_(Front).jpg"
   },
   "alfa-romeo-giulietta": {
-    "file": "File:Alfa Romeo Giulietta front 20100704.jpg"
+    "src": "/img/alfa-romeo-giulietta.jpg",
+    "file": "File:Alfa Romeo Giulietta front 20100704.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Giulietta_front_20100704.jpg"
   },
   "renault-kangoo": {
-    "file": "File:RENAULT Kangoo II front.JPG"
+    "src": "/img/renault-kangoo.jpg",
+    "file": "File:RENAULT Kangoo II front.JPG",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:RENAULT_Kangoo_II_front.JPG"
   },
   "peugeot-301": {
-    "file": "File:2017 Peugeot 301 (facelift, front).jpg"
+    "src": "/img/peugeot-301.jpg",
+    "file": "File:2017 Peugeot 301 (facelift, front).jpg",
+    "author": "User3204",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Peugeot_301_(facelift,_front).jpg"
   },
   "volvo-s60": {
-    "file": "File:2019 Volvo S60 R-Design Edition T5 Automatic 2.0 Front.jpg"
+    "src": "/img/volvo-s60.jpg",
+    "file": "File:2019 Volvo S60 R-Design Edition T5 Automatic 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Volvo_S60_R-Design_Edition_T5_Automatic_2.0_Front.jpg"
   },
   "peugeot-206": {
-    "file": "File:2004 Peugeot 206 in Onyx Black, front left, 06-08-2025.jpg"
+    "src": "/img/peugeot-206.jpg",
+    "file": "File:2004 Peugeot 206 in Onyx Black, front left, 06-08-2025.jpg",
+    "author": "Cutlass",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2004_Peugeot_206_in_Onyx_Black,_front_left,_06-08-2025.jpg"
   },
   "honda-accord": {
-    "file": "File:Honda Accord VIII Tourer (seit 2008) front MJ.JPG"
+    "src": "/img/honda-accord.jpg",
+    "file": "File:Honda Accord VIII Tourer (seit 2008) front MJ.JPG",
+    "author": "Matthias",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_Accord_VIII_Tourer_(seit_2008)_front_MJ.JPG"
   },
   "chevrolet-aveo": {
-    "file": "File:2013 Chevrolet Aveo LT 1.2 Front.jpg"
+    "src": "/img/chevrolet-aveo.jpg",
+    "file": "File:2013 Chevrolet Aveo LT 1.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2013_Chevrolet_Aveo_LT_1.2_Front.jpg"
   },
   "mercedes-s": {
-    "file": "File:Mercedes-Benz S 350 BlueTEC AMG Line (W 222) – Frontansicht, 25. September 2013, Velbert.jpg"
+    "src": "/img/mercedes-s.jpg",
+    "file": "File:Mercedes-Benz S 350 BlueTEC AMG Line (W 222) – Frontansicht, 25. September 2013, Velbert.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_S_350_BlueTEC_AMG_Line_(W_222)_%E2%80%93_Frontansicht,_25._September_2013,_Velbert.jpg"
   },
   "audi-a7": {
-    "file": "File:2017 Audi A7 Sportback Front.jpg"
+    "src": "/img/audi-a7.jpg",
+    "file": "File:2017 Audi A7 Sportback Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_A7_Sportback_Front.jpg"
   },
   "land-rover-range-rover-sport": {
-    "file": "File:2019 Land Rover Range Rover Sport HSE SDV6 3.0 Front.jpg"
+    "src": "/img/land-rover-range-rover-sport.jpg",
+    "file": "File:2019 Land Rover Range Rover Sport HSE SDV6 3.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Land_Rover_Range_Rover_Sport_HSE_SDV6_3.0_Front.jpg"
   },
   "mini-countryman": {
-    "file": "File:2022 MINI Countryman Cooper ALL4, front right, 10-28-2023.jpg"
+    "src": "/img/mini-countryman.jpg",
+    "file": "File:2022 MINI Countryman Cooper ALL4, front right, 10-28-2023.jpg",
+    "author": "MercurySable99",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_MINI_Countryman_Cooper_ALL4,_front_right,_10-28-2023.jpg"
   },
   "bmw-7": {
-    "file": "File:2016 BMW 7-Series (G11) sedan, front view.jpg"
+    "src": "/img/bmw-7.jpg",
+    "file": "File:2016 BMW 7-Series (G11) sedan, front view.jpg",
+    "author": "Kārlis Dambrāns ;cropped, advertising undrawn and levels adjusted by uploader EurovisionNim",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_BMW_7-Series_(G11)_sedan,_front_view.jpg"
   },
   "audi-q8": {
-    "file": "File:2018 Audi Q8 Front End.jpg"
+    "src": "/img/audi-q8.jpg",
+    "file": "File:2018 Audi Q8 Front End.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_Q8_Front_End.jpg"
   },
   "mercedes-cls": {
-    "file": "File:Mercedes-Benz CLS-Klasse Coupé (C257) CLS 300 d (2021) (52870916341).jpg"
+    "src": "/img/mercedes-cls.jpg",
+    "file": "File:Mercedes-Benz CLS-Klasse Coupé (C257) CLS 300 d (2021) (52870916341).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLS-Klasse_Coup%C3%A9_(C257)_CLS_300_d_(2021)_(52870916341).jpg"
   },
   "porsche-panamera": {
-    "file": "File:Porsche Panamera GTS (Type 971) front.jpg"
+    "src": "/img/porsche-panamera.jpg",
+    "file": "File:Porsche Panamera GTS (Type 971) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porsche_Panamera_GTS_(Type_971)_front.jpg"
   },
   "land-rover-range-rover": {
-    "file": "File:2019 Land Rover Range Rover Autobiography SDV8 Automatic 4.4 Front.jpg"
+    "src": "/img/land-rover-range-rover.jpg",
+    "file": "File:2019 Land Rover Range Rover Autobiography SDV8 Automatic 4.4 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Land_Rover_Range_Rover_Autobiography_SDV8_Automatic_4.4_Front.jpg"
   },
   "audi-a8": {
-    "file": "File:2018 Audi A8 50 TDi Quattro Automatic 3.0 Front.jpg"
+    "src": "/img/audi-a8.jpg",
+    "file": "File:2018 Audi A8 50 TDi Quattro Automatic 3.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_A8_50_TDi_Quattro_Automatic_3.0_Front.jpg"
   },
   "bmw-x7": {
-    "file": "File:BMW X7 M Sport (G07, facelift) (front three-quarter view) in Osaka, Japan.jpg"
+    "src": "/img/bmw-x7.jpg",
+    "file": "File:BMW X7 M Sport (G07, facelift) (front three-quarter view) in Osaka, Japan.jpg",
+    "author": "Aos.1905",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_X7_M_Sport_(G07,_facelift)_(front_three-quarter_view)_in_Osaka,_Japan.jpg"
   },
   "citroen-c4-cactus": {
-    "file": "File:2018 Citroen C4 Cactus Flair BlueHDI S facelift 1.6 Front.jpg"
+    "src": "/img/citroen-c4-cactus.jpg",
+    "file": "File:2018 Citroen C4 Cactus Flair BlueHDI S facelift 1.6 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Citroen_C4_Cactus_Flair_BlueHDI_S_facelift_1.6_Front.jpg"
   },
   "renault-trafic": {
-    "file": "File:Renault Trafic III buses Facelift IMG 7691 (cropped).jpg"
+    "src": "/img/renault-trafic.jpg",
+    "file": "File:Renault Trafic III buses Facelift IMG 7691 (cropped).jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Trafic_III_buses_Facelift_IMG_7691_(cropped).jpg"
   },
   "mercedes-vito": {
-    "file": "File:Mercedes-Benz V-Klasse (W447) V 250 d (2021) (53473926180).jpg"
+    "src": "/img/mercedes-vito.jpg",
+    "file": "File:Mercedes-Benz V-Klasse (W447) V 250 d (2021) (53473926180).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_V-Klasse_(W447)_V_250_d_(2021)_(53473926180).jpg"
   },
   "fiat-500x": {
-    "file": "File:2021 FIAT 500X Hey Google - 999cc 1.0 (120PS) Petrol - Silver - 02-2025, Front.jpg"
+    "src": "/img/fiat-500x.jpg",
+    "file": "File:2021 FIAT 500X Hey Google - 999cc 1.0 (120PS) Petrol - Silver - 02-2025, Front.jpg",
+    "author": "Harvey Bold",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_FIAT_500X_Hey_Google_-_999cc_1.0_(120PS)_Petrol_-_Silver_-_02-2025,_Front.jpg"
   },
   "jeep-wrangler": {
-    "file": "File:2018 Jeep Wrangler Sahara Unlimited Multijet 2.1 Front.jpg"
+    "src": "/img/jeep-wrangler.jpg",
+    "file": "File:2018 Jeep Wrangler Sahara Unlimited Multijet 2.1 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Jeep_Wrangler_Sahara_Unlimited_Multijet_2.1_Front.jpg"
   },
   "tesla-model-y": {
-    "file": "File:2024 Tesla Model Y Long Range, front left, 08-21-2026.jpg"
+    "src": "/img/tesla-model-y.jpg",
+    "file": "File:2024 Tesla Model Y Long Range, front left, 08-21-2026.jpg",
+    "author": "BuickRiviera99",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_Y_Long_Range,_front_left,_08-21-2026.jpg"
   },
   "mg-zs": {
-    "file": "File:MG ZS Facelift 1X7A6412.jpg"
+    "src": "/img/mg-zs.jpg",
+    "file": "File:MG ZS Facelift 1X7A6412.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MG_ZS_Facelift_1X7A6412.jpg"
   },
   "vw-taigo": {
-    "file": "File:2022 Volkswagen Taigo Style TSI S-A 1.0 Front.jpg"
+    "src": "/img/vw-taigo.jpg",
+    "file": "File:2022 Volkswagen Taigo Style TSI S-A 1.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Taigo_Style_TSI_S-A_1.0_Front.jpg"
   },
   "citroen-c-elysee": {
-    "file": "File:2018 Dongfeng-Citroën C-Elysée (facelift), front 8.8.18.jpg"
+    "src": "/img/citroen-c-elysee.jpg",
+    "file": "File:2018 Dongfeng-Citroën C-Elysée (facelift), front 8.8.18.jpg",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Dongfeng-Citro%C3%ABn_C-Elys%C3%A9e_(facelift),_front_8.8.18.jpg"
   },
   "citroen-c3-aircross": {
-    "file": "File:Citroen C3 Aircross (2017) Facelift 1X7A7060.jpg"
+    "src": "/img/citroen-c3-aircross.jpg",
+    "file": "File:Citroen C3 Aircross (2017) Facelift 1X7A7060.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citroen_C3_Aircross_(2017)_Facelift_1X7A7060.jpg"
   },
   "land-rover-discovery": {
-    "file": "File:2017 Land Rover Discovery HSE Td6, front left, 05-23-2024.jpg"
+    "src": "/img/land-rover-discovery.jpg",
+    "file": "File:2017 Land Rover Discovery HSE Td6, front left, 05-23-2024.jpg",
+    "author": "MercurySable99",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Land_Rover_Discovery_HSE_Td6,_front_left,_05-23-2024.jpg"
   },
   "land-rover-defender": {
-    "file": "File:2020 Land Rover Defender P400SE AWD front.jpg"
+    "src": "/img/land-rover-defender.jpg",
+    "file": "File:2020 Land Rover Defender P400SE AWD front.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Land_Rover_Defender_P400SE_AWD_front.jpg"
   },
   "mercedes-g": {
-    "file": "File:Mercedes-Benz G-Klasse (W463) G 350 d (2016) (53331182402).jpg"
+    "src": "/img/mercedes-g.jpg",
+    "file": "File:Mercedes-Benz G-Klasse (W463) G 350 d (2016) (53331182402).jpg",
+    "author": "Charles from Port Chester, New York",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G-Klasse_(W463)_G_350_d_(2016)_(53331182402).jpg"
   },
   "jaguar-xf": {
-    "file": "File:2017 Jaguar XF S 3.0 Front.jpg"
+    "src": "/img/jaguar-xf.jpg",
+    "file": "File:2017 Jaguar XF S 3.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Jaguar_XF_S_3.0_Front.jpg"
   },
   "jaguar-e-pace": {
-    "file": "File:2018 Jaguar E-Pace R-Dynamic SE Diesel AWD 2.0 Front.jpg"
+    "src": "/img/jaguar-e-pace.jpg",
+    "file": "File:2018 Jaguar E-Pace R-Dynamic SE Diesel AWD 2.0 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Jaguar_E-Pace_R-Dynamic_SE_Diesel_AWD_2.0_Front.jpg"
   },
   "bmw-2": {
-    "file": "File:BMW 218d Active Tourer Luxury (F45) front.jpg"
+    "src": "/img/bmw-2.jpg",
+    "file": "File:BMW 218d Active Tourer Luxury (F45) front.jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_218d_Active_Tourer_Luxury_(F45)_front.jpg"
   },
   "vw-golf-plus-sportsvan": {
-    "file": "File:2018 Volkswagen Golf Sportsvan GT TSi BlueMotion 1.5 Front.jpg"
+    "src": "/img/vw-golf-plus-sportsvan.jpg",
+    "file": "File:2018 Volkswagen Golf Sportsvan GT TSi BlueMotion 1.5 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Golf_Sportsvan_GT_TSi_BlueMotion_1.5_Front.jpg"
   },
   "citroen-spacetourer": {
-    "file": "File:2024 Citroen SpaceTourer Business Lounge BlueHDi - 1997cc 2.0 (180PS) Diesel - Perla Nera Black - 02-2024, Front.jpg"
+    "src": "/img/citroen-spacetourer.jpg",
+    "file": "File:2024 Citroen SpaceTourer Business Lounge BlueHDi - 1997cc 2.0 (180PS) Diesel - Perla Nera Black - 02-2024, Front.jpg",
+    "author": "Harvey Bold",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Citroen_SpaceTourer_Business_Lounge_BlueHDi_-_1997cc_2.0_(180PS)_Diesel_-_Perla_Nera_Black_-_02-2024,_Front.jpg"
   },
   "alfa-romeo-159": {
-    "file": "File:Alfa Romeo 159 ti front.JPG"
+    "src": "/img/alfa-romeo-159.jpg",
+    "file": "File:Alfa Romeo 159 ti front.JPG",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_159_ti_front.JPG"
   },
   "mercedes-viano": {
-    "file": "File:Mercedes Viano 2.2 Trend (W639) front 20100630.jpg"
+    "src": "/img/mercedes-viano.jpg",
+    "file": "File:Mercedes Viano 2.2 Trend (W639) front 20100630.jpg",
+    "author": "M 93",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes_Viano_2.2_Trend_(W639)_front_20100630.jpg"
   },
   "renault-thalia": {
-    "file": "File:Renault Thalia in Krakow.jpg"
+    "src": "/img/renault-thalia.jpg",
+    "file": "File:Renault Thalia in Krakow.jpg",
+    "author": "Lukas 3z",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Thalia_in_Krakow.jpg"
+  },
+  "bmw-x2": {
+    "src": "/img/bmw-x2.jpg",
+    "file": "File:BMW F39 X2 M35i IMG 2079.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_F39_X2_M35i_IMG_2079.jpg"
+  },
+  "mercedes-gls": {
+    "src": "/img/mercedes-gls.jpg",
+    "file": "File:2024 Mercedes-Benz GLS 450d 4MATIC front.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_GLS_450d_4MATIC_front.jpg"
+  },
+  "nissan-leaf": {
+    "src": "/img/nissan-leaf.jpg",
+    "file": "File:2017 Nissan LEAF (ZE0 MY17) hatchback (2018-11-02) 01.jpg",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Nissan_LEAF_(ZE0_MY17)_hatchback_(2018-11-02)_01.jpg"
+  },
+  "opel-vivaro": {
+    "src": "/img/opel-vivaro.jpg",
+    "file": "File:Opel Vivaro C IMG 8239.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Opel_Vivaro_C_IMG_8239.jpg"
+  },
+  "land-rover-range-rover-velar": {
+    "src": "/img/land-rover-range-rover-velar.jpg",
+    "file": "File:Range Rover Velar P250 SE IMG 8831.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Range_Rover_Velar_P250_SE_IMG_8831.jpg"
+  },
+  "renault-talisman": {
+    "src": "/img/renault-talisman.jpg",
+    "file": "File:Renault Talisman (2015) 1X7A1604.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Talisman_(2015)_1X7A1604.jpg"
+  },
+  "alfa-romeo-stelvio": {
+    "src": "/img/alfa-romeo-stelvio.jpg",
+    "file": "File:Alfa Romeo Stelvio QV 1X7A7063.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Stelvio_QV_1X7A7063.jpg"
+  },
+  "audi-e-tron": {
+    "src": "/img/audi-e-tron.jpg",
+    "file": "File:Audi Q8 e-tron Sportback 1X7A7094.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_Q8_e-tron_Sportback_1X7A7094.jpg"
+  },
+  "bmw-i3": {
+    "src": "/img/bmw-i3.jpg",
+    "file": "File:BMW i3 front.jpg",
+    "author": "Frank Schulenburg",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_i3_front.jpg"
+  },
+  "bmw-z4": {
+    "src": "/img/bmw-z4.jpg",
+    "file": "File:BMW G29 Z4 M40i (Facelift) 1X7A6946.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_G29_Z4_M40i_(Facelift)_1X7A6946.jpg"
+  },
+  "cupra-born": {
+    "src": "/img/cupra-born.jpg",
+    "file": "File:Cupra Born IAA 2021 1X7A0212.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cupra_Born_IAA_2021_1X7A0212.jpg"
+  },
+  "dacia-dokker": {
+    "src": "/img/dacia-dokker.jpg",
+    "file": "File:2012 Dacia Dokker.JPG",
+    "author": "Corvettec6r",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2012_Dacia_Dokker.JPG"
+  },
+  "fiat-500l": {
+    "src": "/img/fiat-500l.jpg",
+    "file": "File:2014 Fiat 500L Lounge 1.4.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Fiat_500L_Lounge_1.4.jpg"
+  },
+  "fiat-bravo": {
+    "src": "/img/fiat-bravo.jpg",
+    "file": "File:FIAT BRAVO (TYPE 198) China.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FIAT_BRAVO_(TYPE_198)_China.jpg"
+  },
+  "ford-fusion": {
+    "src": "/img/ford-fusion.jpg",
+    "file": "File:Ford Fusion SEMI-AUTOMATIC.jpg",
+    "author": "Wheatley Hill",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_Fusion_SEMI-AUTOMATIC.jpg"
+  },
+  "ford-tourneo-connect": {
+    "src": "/img/ford-tourneo-connect.jpg",
+    "file": "File:Ford Tourneo Connect Active (3rd generation) Leonberg 2022 1X7A0445.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_Tourneo_Connect_Active_(3rd_generation)_Leonberg_2022_1X7A0445.jpg"
+  },
+  "ford-tourneo-custom": {
+    "src": "/img/ford-tourneo-custom.jpg",
+    "file": "File:Ford Tourneo Custom (2023) Autofrühling Ulm IMG 9354.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_Tourneo_Custom_(2023)_Autofr%C3%BChling_Ulm_IMG_9354.jpg"
+  },
+  "honda-hr-v": {
+    "src": "/img/honda-hr-v.jpg",
+    "file": "File:Honda HR-V Hybrid 1X7A1882.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_HR-V_Hybrid_1X7A1882.jpg"
+  },
+  "jaguar-f-pace": {
+    "src": "/img/jaguar-f-pace.jpg",
+    "file": "File:Jaguar F-Pace IMG 8000.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaguar_F-Pace_IMG_8000.jpg"
+  },
+  "jeep-grand-cherokee": {
+    "src": "/img/jeep-grand-cherokee.jpg",
+    "file": "File:Jeep Grand Cherokee (WL) 4xe IMG 8481 (cropped).jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeep_Grand_Cherokee_(WL)_4xe_IMG_8481_(cropped).jpg"
+  },
+  "land-rover-freelander": {
+    "src": "/img/land-rover-freelander.jpg",
+    "file": "File:2013 Land Rover Freelander Dynamic SD4 Automatic 2.2 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2013_Land_Rover_Freelander_Dynamic_SD4_Automatic_2.2_Front.jpg"
+  },
+  "lexus-nx": {
+    "src": "/img/lexus-nx.jpg",
+    "file": "File:Lexus NX 450h+ (AAZH26) 1X7A6042.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lexus_NX_450h%2B_(AAZH26)_1X7A6042.jpg"
+  },
+  "lexus-rx": {
+    "src": "/img/lexus-rx.jpg",
+    "file": "File:Lexus RX 450h+ (AALH16) 1X7A1930.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lexus_RX_450h%2B_(AALH16)_1X7A1930.jpg"
+  },
+  "mercedes-clk": {
+    "src": "/img/mercedes-clk.jpg",
+    "file": "File:Mercedes-Benz C209 CLK 63 AMG Black Series, Techno-Classica 2025, Essen (P1045559).jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C209_CLK_63_AMG_Black_Series,_Techno-Classica_2025,_Essen_(P1045559).jpg"
+  },
+  "mercedes-sl": {
+    "src": "/img/mercedes-sl.jpg",
+    "file": "File:Mercedes-Benz 500 SL, Techno-Classica 2025, Essen (P1045878).jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_500_SL,_Techno-Classica_2025,_Essen_(P1045878).jpg"
+  },
+  "mercedes-slk": {
+    "src": "/img/mercedes-slk.jpg",
+    "file": "File:Mercedes-Benz SLK200 Carbon LOOK Edition (R172) front.JPG",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_SLK200_Carbon_LOOK_Edition_(R172)_front.JPG"
+  },
+  "mg-hs": {
+    "src": "/img/mg-hs.jpg",
+    "file": "File:MG HS (second generation) DSC 7229.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MG_HS_(second_generation)_DSC_7229.jpg"
+  },
+  "peugeot-408": {
+    "src": "/img/peugeot-408.jpg",
+    "file": "File:Peugeot 408 (crossover) 1X7A7195.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_408_(crossover)_1X7A7195.jpg"
+  },
+  "peugeot-traveller": {
+    "src": "/img/peugeot-traveller.jpg",
+    "file": "File:Peugeot Expert Traveller from Turkey.jpg",
+    "author": "Rutger van der Maar",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_Expert_Traveller_from_Turkey.jpg"
+  },
+  "porsche-911": {
+    "src": "/img/porsche-911.jpg",
+    "file": "File:2013 Porsche 911 Carrera 4S (991) (9626546987).jpg",
+    "author": "David Villarreal Fernández",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2013_Porsche_911_Carrera_4S_(991)_(9626546987).jpg"
+  },
+  "renault-espace": {
+    "src": "/img/renault-espace.jpg",
+    "file": "File:Renault Espace VI IMG 9423.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Espace_VI_IMG_9423.jpg"
+  },
+  "renault-fluence": {
+    "src": "/img/renault-fluence.jpg",
+    "file": "File:RENAULT FLUENCE (RENAULT SAMSUNG SM3) China (2).jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RENAULT_FLUENCE_(RENAULT_SAMSUNG_SM3)_China_(2).jpg"
+  },
+  "renault-koleos": {
+    "src": "/img/renault-koleos.jpg",
+    "file": "File:Renault Koleos II Facelift 1X7A1659.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Koleos_II_Facelift_1X7A1659.jpg"
+  },
+  "smart-fortwo-forfour": {
+    "src": "/img/smart-fortwo-forfour.jpg",
+    "file": "File:Smart ForFour ForTwo 2014 (14686950244).jpg",
+    "author": "Robert Basic from Germany",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Smart_ForFour_ForTwo_2014_(14686950244).jpg"
+  },
+  "ssangyong-korando": {
+    "src": "/img/ssangyong-korando.jpg",
+    "file": "File:Ssangyong Korando e-Motion IMG 6214.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ssangyong_Korando_e-Motion_IMG_6214.jpg"
+  },
+  "ssangyong-rexton": {
+    "src": "/img/ssangyong-rexton.jpg",
+    "file": "File:SsangYong Rexton (2nd generation) Facelift Automesse Ludwigsburg 2022 1X7A5964.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SsangYong_Rexton_(2nd_generation)_Facelift_Automesse_Ludwigsburg_2022_1X7A5964.jpg"
+  },
+  "subaru-xv": {
+    "src": "/img/subaru-xv.jpg",
+    "file": "File:2018 Subaru XV (G5X) 2.0i-S wagon (2018-09-17) 01.jpg",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Subaru_XV_(G5X)_2.0i-S_wagon_(2018-09-17)_01.jpg"
+  },
+  "suzuki-grand-vitara": {
+    "src": "/img/suzuki-grand-vitara.jpg",
+    "file": "File:Suzuki Grand Vitara (USDM-Silver) – Front.png",
+    "author": "Raszbeary",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Grand_Vitara_(USDM-Silver)_%E2%80%93_Front.png"
+  },
+  "skoda-felicia": {
+    "src": "/img/skoda-felicia.jpg",
+    "file": "File:1999 Skoda Felicia GLi 1.3 Front.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1999_Skoda_Felicia_GLi_1.3_Front.jpg"
+  },
+  "toyota-proace-verso": {
+    "src": "/img/toyota-proace-verso.jpg",
+    "file": "File:2024 Toyota ProAce Verso DSC 7150.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Toyota_ProAce_Verso_DSC_7150.jpg"
+  },
+  "vw-id3": {
+    "src": "/img/vw-id3.jpg",
+    "file": "File:Volkswagen ID.3 Neo IMG 7255.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_Neo_IMG_7255.jpg"
+  },
+  "vw-id5": {
+    "src": "/img/vw-id5.jpg",
+    "file": "File:Volkswagen ID.5 Leonberg 2022 1X7A0459.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.5_Leonberg_2022_1X7A0459.jpg"
+  },
+  "vw-passat-cc": {
+    "src": "/img/vw-passat-cc.jpg",
+    "file": "File:2012 Volkswagen CC Lux PZEV in Candy White, front right, 11-21-2026.jpg",
+    "author": "Cutlass",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2012_Volkswagen_CC_Lux_PZEV_in_Candy_White,_front_right,_11-21-2026.jpg"
+  },
+  "volvo-s40-v50": {
+    "src": "/img/volvo-s40-v50.jpg",
+    "file": "File:VOLVO S40 P1 China.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VOLVO_S40_P1_China.jpg"
   }
 }

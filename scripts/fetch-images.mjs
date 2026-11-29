@@ -27,7 +27,7 @@ async function search(q) {
   const u = new URL(API);
   Object.entries({
     action: "query", format: "json", generator: "search", gsrnamespace: "6", gsrlimit: "40",
-    gsrsearch: `${q} filetype:bitmap`, prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1800",
+    gsrsearch: `${q} filetype:bitmap`, prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1280",
   }).forEach(([k, v]) => u.searchParams.set(k, v));
   const d = await (await fetch(u, { headers: UA })).json();
   return Object.values(d.query?.pages ?? {}).sort((a, b) => a.index - b.index);
@@ -35,10 +35,10 @@ async function search(q) {
 
 async function info(title) {
   const u = new URL(API);
-  Object.entries({ action: "query", format: "json", titles: title, prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1800" })
+  Object.entries({ action: "query", format: "json", titles: title, prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "1280" })
     .forEach(([k, v]) => u.searchParams.set(k, v));
   const d = await (await fetch(u, { headers: UA })).json();
-  return Object.values(d.query.pages)[0];
+  return Object.values(d.query?.pages ?? {})[0];
 }
 
 function usable(p, words) {
@@ -59,13 +59,18 @@ function usable(p, words) {
 export async function fetchImages(reports, redo = new Set()) {
   fs.mkdirSync(imgDir, { recursive: true });
   const images = fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, "utf8")) : {};
+  const save = () => fs.writeFileSync(dataFile, JSON.stringify(images, null, 2));
   for (const r of reports) {
     if (r.kind !== "model") continue;
+    try {
     if (images[r.slug]?.src && !redo.has(r.slug)) continue;
     const pinned = images[r.slug]?.file;
     let page;
-    if (pinned) page = await info(pinned);
-    else {
+    if (pinned) {
+      page = await info(pinned);
+      if (!page?.imageinfo?.[0]) console.warn(`! ${r.slug}: pinned file ${pinned} not found on Commons – searching`);
+    }
+    if (!page?.imageinfo?.[0]) {
       const q = query(r);
       const words = r.model.toLowerCase().split(" ").slice(0, 1); // the model name must be in the file name
       const wagon = /kombi|combi|\bsw\b/i.test(r.model);
@@ -87,9 +92,13 @@ export async function fetchImages(reports, redo = new Set()) {
       license: m.LicenseShortName?.value ?? "",
       source: ii.descriptionurl,
     };
+    save(); // after every photo – one failure must not lose the others
     console.log(`✓ ${r.slug}: ${page.title} (${images[r.slug].license}, ${images[r.slug].author})`);
+    } catch (e) {
+      console.warn(`! ${r.slug}: photo failed – ${e.message}`);
+    }
   }
-  fs.writeFileSync(dataFile, JSON.stringify(images, null, 2));
+  save();
   return images;
 }
 
