@@ -480,6 +480,38 @@
     }
   },
   {
+    "slug": "citroen-c5",
+    "file": "citroen-c5-analyza.html",
+    "name": "Citroën C5",
+    "brand": "Citroën",
+    "model": "C5",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Citroën C5 (C5 druhej a tretej generácie 2004–2017, sedan aj kombi Tourer) od 1 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 278 inzerátov (121 na bazoši, 137 na autobazar.eu, 20 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 199 rôznych áut zo Slovenska.",
+    "ads": 199,
+    "median": "3 345 €",
+    "r2": "98 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 52,
+      "total_count": 64,
+      "active_count": 1,
+      "inactive_count": 0,
+      "unverified_count": 63,
+      "new_count": 12,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 3500,
+      "seen_median": 5550,
+      "seen_price_count": 1,
+      "last_observed_at": "2026-11-30T02:03:01"
+    }
+  },
+  {
     "slug": "citroen-spacetourer",
     "file": "citroen-spacetourer-analyza.html",
     "name": "Citroën SpaceTourer / Jumpy",
@@ -701,6 +733,38 @@
       "seen_median": 17799,
       "seen_price_count": 838,
       "last_observed_at": "2026-11-30T02:27:14"
+    }
+  },
+  {
+    "slug": "chevrolet-captiva",
+    "file": "chevrolet-captiva-analyza.html",
+    "name": "Chevrolet Captiva",
+    "brand": "Chevrolet",
+    "model": "Captiva",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Chevrolet Captiva (2006–2015, 5 aj 7 miest) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 76 inzerátov (40 na bazoši, 22 na autobazar.eu, 14 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 58 rôznych áut zo Slovenska.",
+    "ads": 58,
+    "median": "4 145 €",
+    "r2": "65 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 44,
+      "total_count": 46,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 46,
+      "new_count": 2,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 4499,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:57:23"
     }
   },
   {
@@ -1213,6 +1277,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:54:11"
+    }
+  },
+  {
+    "slug": "peugeot-407",
+    "file": "peugeot-407-analyza.html",
+    "name": "Peugeot 407",
+    "brand": "Peugeot",
+    "model": "407",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Peugeot 407 (2004–2011, sedan, kombi SW aj kupé) od 1 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 112 inzerátov (86 na bazoši, 12 na autobazar.eu, 14 na bazar.sk) – prezreli sme 71 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 71 rôznych áut zo Slovenska.",
+    "ads": 71,
+    "median": "1 690 €",
+    "r2": "72 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 41,
+      "total_count": 44,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 44,
+      "new_count": 3,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 1820,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:57:04"
     }
   },
   {
@@ -7808,38 +7904,6 @@
     }
   },
   {
-    "slug": "citroen-c5",
-    "file": "citroen-c5-analyza.html",
-    "name": "Citroën C5",
-    "brand": "Citroën",
-    "model": "C5",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Citroën C5 (C5 druhej a tretej generácie 2004–2017, sedan aj kombi Tourer) od 1 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 282 inzerátov (121 na bazoši, 141 na autobazar.eu, 20 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 201 rôznych áut zo Slovenska.",
-    "ads": 201,
-    "median": "3 345 €",
-    "r2": "98 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 52,
-      "total_count": 64,
-      "active_count": 1,
-      "inactive_count": 0,
-      "unverified_count": 63,
-      "new_count": 12,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 3500,
-      "seen_median": 5550,
-      "seen_price_count": 1,
-      "last_observed_at": "2026-11-30T02:03:01"
-    }
-  },
-  {
     "slug": "dacia-lodgy",
     "file": "dacia-lodgy-analyza.html",
     "name": "Dacia Lodgy",
@@ -7997,38 +8061,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:10:49"
-    }
-  },
-  {
-    "slug": "chevrolet-captiva",
-    "file": "chevrolet-captiva-analyza.html",
-    "name": "Chevrolet Captiva",
-    "brand": "Chevrolet",
-    "model": "Captiva",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Chevrolet Captiva (2006–2015, 5 aj 7 miest) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 80 inzerátov (41 na bazoši, 23 na autobazar.eu, 16 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 61 rôznych áut zo Slovenska.",
-    "ads": 61,
-    "median": "4 499 €",
-    "r2": "65 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 44,
-      "total_count": 46,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 46,
-      "new_count": 2,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 4499,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:57:23"
     }
   },
   {
@@ -8541,38 +8573,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:09:35"
-    }
-  },
-  {
-    "slug": "peugeot-407",
-    "file": "peugeot-407-analyza.html",
-    "name": "Peugeot 407",
-    "brand": "Peugeot",
-    "model": "407",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Peugeot 407 (2004–2011, sedan, kombi SW aj kupé) od 1 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 110 inzerátov (85 na bazoši, 10 na autobazar.eu, 15 na bazar.sk) – prezreli sme 69 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 70 rôznych áut zo Slovenska.",
-    "ads": 70,
-    "median": "1 820 €",
-    "r2": "73 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 41,
-      "total_count": 44,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 44,
-      "new_count": 3,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 1820,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:57:04"
     }
   },
   {
