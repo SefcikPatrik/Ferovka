@@ -192,6 +192,38 @@
     }
   },
   {
+    "slug": "bmw-4",
+    "file": "bmw-4-analyza.html",
+    "name": "BMW 4",
+    "brand": "BMW",
+    "model": "4",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov BMW 4 (F32/F33/F36 a G22/G23/G26, 2013–2025, kupé, kabriolet aj Gran Coupé, bez M4 a nových áut z 2026) od 6 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 3 592 inzerátov (3 481 na bazoši, 109 na autobazar.eu, 2 na bazar.sk) – prezreli sme 7 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 185 rôznych áut zo Slovenska.",
+    "ads": 185,
+    "median": "28 990 €",
+    "r2": "89 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 112,
+      "total_count": 148,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 148,
+      "new_count": 36,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 27695,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-29T23:41:03"
+    }
+  },
+  {
     "slug": "bmw-5",
     "file": "bmw-5-analyza.html",
     "name": "BMW 5",
@@ -349,6 +381,38 @@
       "seen_median": 41999,
       "seen_price_count": 849,
       "last_observed_at": "2026-11-30T02:15:50"
+    }
+  },
+  {
+    "slug": "bmw-x6",
+    "file": "bmw-x6-analyza.html",
+    "name": "BMW X6",
+    "brand": "BMW",
+    "model": "X6",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov BMW X6 (E71, F16 a G06, 2010–2025, vrátane M50d / M50i / X6 M, bez nových áut z 2026) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 583 inzerátov (192 na bazoši, 195 na autobazar.eu, 196 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 361 rôznych áut zo Slovenska.",
+    "ads": 361,
+    "median": "29 990 €",
+    "r2": "96 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 218,
+      "total_count": 242,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 242,
+      "new_count": 24,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 29650,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:25:03"
     }
   },
   {
@@ -925,6 +989,38 @@
       "seen_median": 1650,
       "seen_price_count": 62,
       "last_observed_at": "2026-11-30T00:29:22"
+    }
+  },
+  {
+    "slug": "subaru-forester",
+    "file": "subaru-forester-analyza.html",
+    "name": "Subaru Forester",
+    "brand": "Subaru",
+    "model": "Forester",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Subaru Forester (SJ a SK, 2013–2025, bez nových áut z 2026) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 235 inzerátov (83 na bazoši, 88 na autobazar.eu, 64 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 143 rôznych áut zo Slovenska.",
+    "ads": 143,
+    "median": "15 780 €",
+    "r2": "96 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 76,
+      "total_count": 86,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 86,
+      "new_count": 10,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 15995,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:30:44"
     }
   },
   {
@@ -6912,38 +7008,6 @@
     }
   },
   {
-    "slug": "bmw-4",
-    "file": "bmw-4-analyza.html",
-    "name": "BMW 4",
-    "brand": "BMW",
-    "model": "4",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov BMW 4 (F32/F33/F36 a G22/G23/G26, 2013–2025, kupé, kabriolet aj Gran Coupé, bez M4 a nových áut z 2026) od 6 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 3 609 inzerátov (3 497 na bazoši, 110 na autobazar.eu, 2 na bazar.sk) – prezreli sme 7 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 187 rôznych áut zo Slovenska.",
-    "ads": 187,
-    "median": "29 490 €",
-    "r2": "90 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 112,
-      "total_count": 148,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 148,
-      "new_count": 36,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 27695,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-29T23:41:03"
-    }
-  },
-  {
     "slug": "bmw-7",
     "file": "bmw-7-analyza.html",
     "name": "BMW 7",
@@ -7037,38 +7101,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:33:31"
-    }
-  },
-  {
-    "slug": "bmw-x6",
-    "file": "bmw-x6-analyza.html",
-    "name": "BMW X6",
-    "brand": "BMW",
-    "model": "X6",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov BMW X6 (E71, F16 a G06, 2010–2025, vrátane M50d / M50i / X6 M, bez nových áut z 2026) od 8 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 588 inzerátov (198 na bazoši, 194 na autobazar.eu, 196 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 378 rôznych áut zo Slovenska.",
-    "ads": 378,
-    "median": "29 999 €",
-    "r2": "96 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 218,
-      "total_count": 242,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 242,
-      "new_count": 24,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 29650,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:25:03"
     }
   },
   {
@@ -8509,38 +8541,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:51:29"
-    }
-  },
-  {
-    "slug": "subaru-forester",
-    "file": "subaru-forester-analyza.html",
-    "name": "Subaru Forester",
-    "brand": "Subaru",
-    "model": "Forester",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Subaru Forester (SJ a SK, 2013–2025, bez nových áut z 2026) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 238 inzerátov (86 na bazoši, 88 na autobazar.eu, 64 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 149 rôznych áut zo Slovenska.",
-    "ads": 149,
-    "median": "15 660 €",
-    "r2": "96 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 76,
-      "total_count": 86,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 86,
-      "new_count": 10,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 15995,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:30:44"
     }
   },
   {
