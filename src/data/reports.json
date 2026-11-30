@@ -1184,6 +1184,38 @@
     }
   },
   {
+    "slug": "mitsubishi-pajero",
+    "file": "mitsubishi-pajero-analyza.html",
+    "name": "Mitsubishi Pajero",
+    "brand": "Mitsubishi",
+    "model": "Pajero",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Mitsubishi Pajero (Pajero III / IV a Pajero Sport, 2000–2021) od 2 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 253 inzerátov (148 na bazoši, 41 na autobazar.eu, 64 na bazar.sk) – prezreli sme 87 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 186 rôznych áut zo Slovenska.",
+    "ads": 186,
+    "median": "7 400 €",
+    "r2": "81 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 74,
+      "total_count": 79,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 79,
+      "new_count": 5,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 7690,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:59:30"
+    }
+  },
+  {
     "slug": "nissan-navara",
     "file": "nissan-navara-analyza.html",
     "name": "Nissan Navara",
@@ -1213,6 +1245,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:23:25"
+    }
+  },
+  {
+    "slug": "opel-antara",
+    "file": "opel-antara-analyza.html",
+    "name": "Opel Antara",
+    "brand": "Opel",
+    "model": "Antara",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Opel Antara (2006–2015) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 72 inzerátov (30 na bazoši, 20 na autobazar.eu, 22 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 55 rôznych áut zo Slovenska.",
+    "ads": 55,
+    "median": "5 000 €",
+    "r2": "90 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 43,
+      "total_count": 45,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 45,
+      "new_count": 2,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 5100,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T18:58:47"
     }
   },
   {
@@ -1565,6 +1629,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:32:28"
+    }
+  },
+  {
+    "slug": "suzuki-jimny",
+    "file": "suzuki-jimny-analyza.html",
+    "name": "Suzuki Jimny",
+    "brand": "Suzuki",
+    "model": "Jimny",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Suzuki Jimny (tretia generácia 1998–2018 a štvrtá generácia 2018+) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 165 inzerátov (89 na bazoši, 48 na autobazar.eu, 28 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 107 rôznych áut zo Slovenska.",
+    "ads": 107,
+    "median": "6 325 €",
+    "r2": "91 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 56,
+      "total_count": 87,
+      "active_count": 1,
+      "inactive_count": 0,
+      "unverified_count": 86,
+      "new_count": 31,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 7000,
+      "seen_median": 4000,
+      "seen_price_count": 1,
+      "last_observed_at": "2026-11-30T01:00:48"
     }
   },
   {
@@ -8352,38 +8448,6 @@
     }
   },
   {
-    "slug": "mitsubishi-pajero",
-    "file": "mitsubishi-pajero-analyza.html",
-    "name": "Mitsubishi Pajero",
-    "brand": "Mitsubishi",
-    "model": "Pajero",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Mitsubishi Pajero (Pajero III / IV a Pajero Sport, 2000–2021) od 2 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 256 inzerátov (154 na bazoši, 38 na autobazar.eu, 64 na bazar.sk) – prezreli sme 87 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 189 rôznych áut zo Slovenska.",
-    "ads": 189,
-    "median": "7 595 €",
-    "r2": "76 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 74,
-      "total_count": 79,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 79,
-      "new_count": 5,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 7690,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:59:30"
-    }
-  },
-  {
     "slug": "nissan-leaf",
     "file": "nissan-leaf-analyza.html",
     "name": "Nissan Leaf",
@@ -8445,38 +8509,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:04:12"
-    }
-  },
-  {
-    "slug": "opel-antara",
-    "file": "opel-antara-analyza.html",
-    "name": "Opel Antara",
-    "brand": "Opel",
-    "model": "Antara",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Opel Antara (2006–2015) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 71 inzerátov (30 na bazoši, 19 na autobazar.eu, 22 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 54 rôznych áut zo Slovenska.",
-    "ads": 54,
-    "median": "5 100 €",
-    "r2": "91 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 43,
-      "total_count": 45,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 45,
-      "new_count": 2,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 5100,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T18:58:47"
     }
   },
   {
@@ -8797,38 +8829,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:29:54"
-    }
-  },
-  {
-    "slug": "suzuki-jimny",
-    "file": "suzuki-jimny-analyza.html",
-    "name": "Suzuki Jimny",
-    "brand": "Suzuki",
-    "model": "Jimny",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Suzuki Jimny (tretia generácia 1998–2018 a štvrtá generácia 2018+) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 164 inzerátov (87 na bazoši, 50 na autobazar.eu, 27 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 104 rôznych áut zo Slovenska.",
-    "ads": 104,
-    "median": "6 225 €",
-    "r2": "92 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 56,
-      "total_count": 87,
-      "active_count": 1,
-      "inactive_count": 0,
-      "unverified_count": 86,
-      "new_count": 31,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 7000,
-      "seen_median": 4000,
-      "seen_price_count": 1,
-      "last_observed_at": "2026-11-30T01:00:48"
     }
   },
   {
