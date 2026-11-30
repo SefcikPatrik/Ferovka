@@ -224,6 +224,38 @@
     }
   },
   {
+    "slug": "renault-thalia",
+    "file": "renault-thalia-analyza.html",
+    "name": "Renault Thalia",
+    "brand": "Renault",
+    "model": "Thalia",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Renault Thalia (sedan na báze Clio, 1999–2012) od 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 139 inzerátov (103 na bazoši, 17 na autobazar.eu, 19 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 123 rôznych áut zo Slovenska.",
+    "ads": 123,
+    "median": "1 600 €",
+    "r2": "56 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 57,
+      "total_count": 57,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 57,
+      "new_count": 0,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 1500,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-23T13:42:09"
+    }
+  },
+  {
     "slug": "skoda-felicia",
     "file": "skoda-felicia-analyza.html",
     "name": "Škoda Felicia",
@@ -256,6 +288,38 @@
     }
   },
   {
+    "slug": "skoda-octavia",
+    "file": "skoda-octavia-analyza.html",
+    "name": "Škoda Octavia",
+    "brand": "Škoda",
+    "model": "Octavia",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Škoda Octavia (liftback aj combi, všetky generácie vrátane RS a Scout) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 9 548 inzerátov (3 512 na bazoši, 3 636 na autobazar.eu, 2 400 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 5 478 rôznych áut zo Slovenska.",
+    "ads": 5478,
+    "median": "10 900 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 3448,
+      "total_count": 9204,
+      "active_count": 5,
+      "inactive_count": 1,
+      "unverified_count": 9198,
+      "new_count": 5756,
+      "price_changed_count": 1,
+      "price_lowered_count": 1,
+      "paired_count": 1,
+      "paired_median_change_pct": -3.4,
+      "historical_median": 11190,
+      "seen_median": 15290,
+      "seen_price_count": 5,
+      "last_observed_at": "2026-11-29T14:36:31"
+    }
+  },
+  {
     "slug": "toyota-proace-verso",
     "file": "toyota-proace-verso-analyza.html",
     "name": "Toyota Proace Verso",
@@ -285,6 +349,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:01:48"
+    }
+  },
+  {
+    "slug": "vw-golf",
+    "file": "vw-golf-analyza.html",
+    "name": "Volkswagen Golf",
+    "brand": "Volkswagen",
+    "model": "Golf",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Volkswagen Golf (hatchback aj Variant, generácie IV až VIII vrátane GTI, GTD a R) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 4 137 inzerátov (1 876 na bazoši, 1 333 na autobazar.eu, 928 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 2 605 rôznych áut zo Slovenska.",
+    "ads": 2605,
+    "median": "9 899 €",
+    "r2": "92 %",
+    "history": {
+      "updated_at": "2026-11-29T14:46:56",
+      "as_of": "2026-11-29",
+      "coverage": "partial",
+      "baseline_count": 1577,
+      "total_count": 4022,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 4022,
+      "new_count": 2445,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T19:59:33"
     }
   },
   {
@@ -8448,38 +8544,6 @@
     }
   },
   {
-    "slug": "skoda-octavia",
-    "file": "skoda-octavia-analyza.html",
-    "name": "Škoda Octavia",
-    "brand": "Škoda",
-    "model": "Octavia",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Škoda Octavia (liftback aj combi, všetky generácie vrátane RS a Scout) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 9 665 inzerátov (3 509 na bazoši, 3 725 na autobazar.eu, 2 431 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 5 531 rôznych áut zo Slovenska.",
-    "ads": 5531,
-    "median": "10 900 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 3448,
-      "total_count": 9204,
-      "active_count": 5,
-      "inactive_count": 1,
-      "unverified_count": 9198,
-      "new_count": 5756,
-      "price_changed_count": 1,
-      "price_lowered_count": 1,
-      "paired_count": 1,
-      "paired_median_change_pct": -3.4,
-      "historical_median": 11190,
-      "seen_median": 15290,
-      "seen_price_count": 5,
-      "last_observed_at": "2026-11-29T14:36:31"
-    }
-  },
-  {
     "slug": "toyota-land-cruiser",
     "file": "toyota-land-cruiser-analyza.html",
     "name": "Toyota Land Cruiser 120 / 150",
@@ -8605,38 +8669,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:22:54"
-    }
-  },
-  {
-    "slug": "vw-golf",
-    "file": "vw-golf-analyza.html",
-    "name": "Volkswagen Golf",
-    "brand": "Volkswagen",
-    "model": "Golf",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Volkswagen Golf (hatchback aj Variant, generácie IV až VIII vrátane GTI, GTD a R) od 2 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 4 185 inzerátov (1 899 na bazoši, 1 358 na autobazar.eu, 928 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 2 611 rôznych áut zo Slovenska.",
-    "ads": 2611,
-    "median": "9 990 €",
-    "r2": "92 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 1577,
-      "total_count": 4022,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 4022,
-      "new_count": 2445,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T19:59:33"
     }
   },
   {
@@ -8861,38 +8893,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:33:56"
-    }
-  },
-  {
-    "slug": "renault-thalia",
-    "file": "renault-thalia-analyza.html",
-    "name": "Renault Thalia",
-    "brand": "Renault",
-    "model": "Thalia",
-    "kind": "model",
-    "date": "2026-11-23",
-    "summary": "Analýza aktuálnych inzerátov Renault Thalia (sedan na báze Clio, 1999–2012) od 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (23. 11. 2026). Na portáloch je spolu 143 inzerátov (106 na bazoši, 19 na autobazar.eu, 18 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 123 rôznych áut zo Slovenska.",
-    "ads": 123,
-    "median": "1 500 €",
-    "r2": "55 %",
-    "history": {
-      "updated_at": "2026-11-29T14:46:56",
-      "as_of": "2026-11-29",
-      "coverage": "partial",
-      "baseline_count": 57,
-      "total_count": 57,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 57,
-      "new_count": 0,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 1500,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-23T13:42:09"
     }
   }
 ]
