@@ -640,6 +640,38 @@
     }
   },
   {
+    "slug": "fiat-doblo",
+    "file": "fiat-doblo-analyza.html",
+    "name": "Fiat Doblo",
+    "brand": "Fiat",
+    "model": "Doblo",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Fiat Doblo (osobné verzie 2005–2022, 5 aj 7 miest) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 412 inzerátov (168 na bazoši, 84 na autobazar.eu, 160 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 304 rôznych áut zo Slovenska.",
+    "ads": 304,
+    "median": "7 000 €",
+    "r2": "89 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 96,
+      "total_count": 122,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 122,
+      "new_count": 26,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 7338,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T19:00:06"
+    }
+  },
+  {
     "slug": "fiat-punto",
     "file": "fiat-punto-analyza.html",
     "name": "Fiat Punto",
@@ -861,6 +893,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:23:42"
+    }
+  },
+  {
+    "slug": "kia-carens",
+    "file": "kia-carens-analyza.html",
+    "name": "Kia Carens",
+    "brand": "Kia",
+    "model": "Carens",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Kia Carens (Carens III 2006–2013 a IV 2013–2019, 5 aj 7 miest) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 69 inzerátov (23 na bazoši, 30 na autobazar.eu, 16 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 39 rôznych áut zo Slovenska.",
+    "ads": 39,
+    "median": "7 000 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 39,
+      "total_count": 40,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 40,
+      "new_count": 1,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 6745,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T19:01:05"
     }
   },
   {
@@ -1149,6 +1213,38 @@
       "seen_median": 39990,
       "seen_price_count": 439,
       "last_observed_at": "2026-11-30T02:17:57"
+    }
+  },
+  {
+    "slug": "mercedes-glk",
+    "file": "mercedes-glk-analyza.html",
+    "name": "Mercedes-Benz GLK",
+    "brand": "Mercedes-Benz",
+    "model": "GLK",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Mercedes GLK (X204, 2008–2015) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 194 inzerátov (85 na bazoši, 45 na autobazar.eu, 64 na bazar.sk) – prezreli sme 86 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 119 rôznych áut zo Slovenska.",
+    "ads": 119,
+    "median": "9 990 €",
+    "r2": "82 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 79,
+      "total_count": 81,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 81,
+      "new_count": 2,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 9990,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-24T19:00:38"
     }
   },
   {
@@ -8032,38 +8128,6 @@
     }
   },
   {
-    "slug": "fiat-doblo",
-    "file": "fiat-doblo-analyza.html",
-    "name": "Fiat Doblo",
-    "brand": "Fiat",
-    "model": "Doblo",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Fiat Doblo (osobné verzie 2005–2022, 5 aj 7 miest) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 414 inzerátov (170 na bazoši, 84 na autobazar.eu, 160 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 314 rôznych áut zo Slovenska.",
-    "ads": 314,
-    "median": "7 692 €",
-    "r2": "89 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 96,
-      "total_count": 122,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 122,
-      "new_count": 26,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 7338,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T19:00:06"
-    }
-  },
-  {
     "slug": "ford-ecosport",
     "file": "ford-ecosport-analyza.html",
     "name": "Ford EcoSport",
@@ -8157,38 +8221,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:10:49"
-    }
-  },
-  {
-    "slug": "kia-carens",
-    "file": "kia-carens-analyza.html",
-    "name": "Kia Carens",
-    "brand": "Kia",
-    "model": "Carens",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Kia Carens (Carens III 2006–2013 a IV 2013–2019, 5 aj 7 miest) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 77 inzerátov (26 na bazoši, 33 na autobazar.eu, 18 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 44 rôznych áut zo Slovenska.",
-    "ads": 44,
-    "median": "6 990 €",
-    "r2": "95 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 39,
-      "total_count": 40,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 40,
-      "new_count": 1,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 6745,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T19:01:05"
     }
   },
   {
@@ -8317,38 +8349,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T19:24:00"
-    }
-  },
-  {
-    "slug": "mercedes-glk",
-    "file": "mercedes-glk-analyza.html",
-    "name": "Mercedes-Benz GLK",
-    "brand": "Mercedes-Benz",
-    "model": "GLK",
-    "kind": "model",
-    "date": "2026-11-24",
-    "summary": "Analýza aktuálnych inzerátov Mercedes GLK (X204, 2008–2015) od 5 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (24. 11. 2026). Na portáloch je spolu 185 inzerátov (78 na bazoši, 43 na autobazar.eu, 64 na bazar.sk) – prezreli sme 84 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 109 rôznych áut zo Slovenska.",
-    "ads": 109,
-    "median": "9 990 €",
-    "r2": "80 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 79,
-      "total_count": 81,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 81,
-      "new_count": 2,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 9990,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-24T19:00:38"
     }
   },
   {
