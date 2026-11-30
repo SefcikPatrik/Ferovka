@@ -1152,6 +1152,38 @@
     }
   },
   {
+    "slug": "hyundai-i30-kombi",
+    "file": "hyundai-i30-kombi-analyza.html",
+    "name": "Hyundai i30 kombi",
+    "brand": "Hyundai",
+    "model": "i30 kombi",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Hyundai i30 kombi (CW / Wagon, všetky generácie) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 1 347 inzerátov (350 na bazoši, 500 na autobazar.eu, 497 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 413 rôznych áut zo Slovenska.",
+    "ads": 413,
+    "median": "11 500 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 274,
+      "total_count": 538,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 538,
+      "new_count": 264,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 11000,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-29T21:01:09"
+    }
+  },
+  {
     "slug": "hyundai-tucson",
     "file": "hyundai-tucson-analyza.html",
     "name": "Hyundai Tucson",
@@ -2109,6 +2141,38 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-24T18:58:47"
+    }
+  },
+  {
+    "slug": "opel-astra",
+    "file": "opel-astra-analyza.html",
+    "name": "Opel Astra",
+    "brand": "Opel",
+    "model": "Astra",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Opel Astra (Astra G až L, hatchback, kombi aj sedan) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 1 024 inzerátov (364 na bazoši, 405 na autobazar.eu, 255 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 679 rôznych áut zo Slovenska.",
+    "ads": 679,
+    "median": "5 600 €",
+    "r2": "93 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 567,
+      "total_count": 805,
+      "active_count": 0,
+      "inactive_count": 0,
+      "unverified_count": 805,
+      "new_count": 238,
+      "price_changed_count": 0,
+      "price_lowered_count": 0,
+      "paired_count": 0,
+      "paired_median_change_pct": null,
+      "historical_median": 5500,
+      "seen_median": null,
+      "seen_price_count": 0,
+      "last_observed_at": "2026-11-29T14:42:14"
     }
   },
   {
@@ -3165,6 +3229,38 @@
       "seen_median": 16990,
       "seen_price_count": 579,
       "last_observed_at": "2026-11-30T02:30:11"
+    }
+  },
+  {
+    "slug": "skoda-superb",
+    "file": "skoda-superb-analyza.html",
+    "name": "Škoda Superb",
+    "brand": "Škoda",
+    "model": "Superb",
+    "kind": "model",
+    "date": "2026-11-30",
+    "summary": "Analýza aktuálnych inzerátov Škoda Superb (liftback aj combi) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (30. 11. 2026). Na portáloch je spolu 4 714 inzerátov (1 690 na bazoši, 1 744 na autobazar.eu, 1 280 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 2 672 rôznych áut zo Slovenska.",
+    "ads": 2672,
+    "median": "15 990 €",
+    "r2": "94 %",
+    "history": {
+      "updated_at": "2026-11-30T02:53:41",
+      "as_of": "2026-11-30",
+      "coverage": "partial",
+      "baseline_count": 1346,
+      "total_count": 4997,
+      "active_count": 4,
+      "inactive_count": 0,
+      "unverified_count": 4993,
+      "new_count": 3651,
+      "price_changed_count": 1,
+      "price_lowered_count": 1,
+      "paired_count": 1,
+      "paired_median_change_pct": -29.8,
+      "historical_median": 16490,
+      "seen_median": 13000,
+      "seen_price_count": 3,
+      "last_observed_at": "2026-11-30T02:49:34"
     }
   },
   {
@@ -6656,38 +6752,6 @@
     }
   },
   {
-    "slug": "opel-astra",
-    "file": "opel-astra-analyza.html",
-    "name": "Opel Astra",
-    "brand": "Opel",
-    "model": "Astra",
-    "kind": "model",
-    "date": "2026-11-29",
-    "summary": "Analýza aktuálnych inzerátov Opel Astra (Astra G až L, hatchback, kombi aj sedan) od 1 500 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 1 032 inzerátov (368 na bazoši, 409 na autobazar.eu, 255 na bazar.sk) – prezreli sme 96 %. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 686 rôznych áut zo Slovenska.",
-    "ads": 686,
-    "median": "5 745 €",
-    "r2": "93 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 567,
-      "total_count": 805,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 805,
-      "new_count": 238,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 5500,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-29T14:42:14"
-    }
-  },
-  {
     "slug": "opel-combo",
     "file": "opel-combo-analyza.html",
     "name": "Opel Combo",
@@ -8000,38 +8064,6 @@
     }
   },
   {
-    "slug": "skoda-superb",
-    "file": "skoda-superb-analyza.html",
-    "name": "Škoda Superb",
-    "brand": "Škoda",
-    "model": "Superb",
-    "kind": "model",
-    "date": "2026-11-29",
-    "summary": "Analýza aktuálnych inzerátov Škoda Superb (liftback aj combi) od 4 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (29. 11. 2026). Na portáloch je spolu 4 715 inzerátov (1 688 na bazoši, 1 747 na autobazar.eu, 1 280 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 2 688 rôznych áut zo Slovenska.",
-    "ads": 2688,
-    "median": "15 990 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 1346,
-      "total_count": 4997,
-      "active_count": 4,
-      "inactive_count": 0,
-      "unverified_count": 4993,
-      "new_count": 3651,
-      "price_changed_count": 1,
-      "price_lowered_count": 1,
-      "paired_count": 1,
-      "paired_median_change_pct": -29.8,
-      "historical_median": 16490,
-      "seen_median": 13000,
-      "seen_price_count": 3,
-      "last_observed_at": "2026-11-30T02:49:34"
-    }
-  },
-  {
     "slug": "skoda-yeti",
     "file": "skoda-yeti-analyza.html",
     "name": "Škoda Yeti",
@@ -8861,38 +8893,6 @@
       "seen_median": null,
       "seen_price_count": 0,
       "last_observed_at": "2026-11-29T20:12:34"
-    }
-  },
-  {
-    "slug": "hyundai-i30-kombi",
-    "file": "hyundai-i30-kombi-analyza.html",
-    "name": "Hyundai i30 kombi",
-    "brand": "Hyundai",
-    "model": "i30 kombi",
-    "kind": "model",
-    "date": "2026-11-28",
-    "summary": "Analýza aktuálnych inzerátov Hyundai i30 kombi (CW / Wagon, všetky generácie) od 3 000 € na auto.bazos.sk, www.autobazar.eu a auto.bazar.sk (28. 11. 2026). Na portáloch je spolu 1 342 inzerátov (349 na bazoši, 498 na autobazar.eu, 495 na bazar.sk) – prezreli sme všetky. Po zlúčení áut ponúkaných na viacerých portáloch a vynechaní ponúk z Česka ostáva 412 rôznych áut zo Slovenska.",
-    "ads": 412,
-    "median": "11 500 €",
-    "r2": "94 %",
-    "history": {
-      "updated_at": "2026-11-30T02:53:41",
-      "as_of": "2026-11-30",
-      "coverage": "partial",
-      "baseline_count": 274,
-      "total_count": 538,
-      "active_count": 0,
-      "inactive_count": 0,
-      "unverified_count": 538,
-      "new_count": 264,
-      "price_changed_count": 0,
-      "price_lowered_count": 0,
-      "paired_count": 0,
-      "paired_median_change_pct": null,
-      "historical_median": 11000,
-      "seen_median": null,
-      "seen_price_count": 0,
-      "last_observed_at": "2026-11-29T21:01:09"
     }
   }
 ]
