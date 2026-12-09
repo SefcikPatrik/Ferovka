@@ -556,7 +556,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- account + leaderboard ---------- */
 const acct=(()=>{
-  const API='/api/skuska';
+  const API='/api/skuska/';
   let user=null,board=[],timer=null,best=null,showAll=false,busy=false,lastSync=null,online=true;
   const colors=['#e0115f','#0b5fd9','#0f7a3e','#a15c00','#7b2fd0','#c2410c','#0e7490','#b3122e'];
   const color=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]};
