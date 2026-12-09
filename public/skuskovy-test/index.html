@@ -300,6 +300,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:0 16px 32px}
       <p class="s">Zaregistruj sa a tvoje zvládnuté otázky sa započítajú do rebríčka. Postup sa ti uloží aj na iné zariadenie.</p>
       <form id="authForm" autocomplete="on" novalidate>
         <label class="fld">Meno v rebríčku<input id="aName" name="username" autocomplete="username" maxlength="24" required placeholder="napr. Patrik S."></label>
+        <label class="fld hidden" id="aMailF">E-mail <span style="font-weight:400;color:var(--mute)">(len pri registrácii)</span><input id="aMail" type="email" autocomplete="email" maxlength="200" placeholder="meno@stuba.sk"></label>
         <label class="fld">Heslo<input id="aPass" name="password" type="password" autocomplete="current-password" maxlength="200" required placeholder="aspoň 4 znaky"></label>
         <div class="err" id="aErr" role="alert"></div>
         <div class="btns"><button class="btn" type="submit" data-act="registracia" id="aReg">Registrovať</button><button class="btn sec" type="submit" data-act="prihlasenie" id="aLog">Prihlásiť</button></div>
@@ -558,7 +559,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- account + leaderboard ---------- */
 const acct=(()=>{
   const API='/api/skuska/';
-  let user=null,board=[],timer=null,best=null,showAll=false,busy=false,lastSync=null,online=true;
+  let user=null,board=[],timer=null,best=null,showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
   const colors=['#e0115f','#0b5fd9','#0f7a3e','#a15c00','#7b2fd0','#c2410c','#0e7490','#b3122e'];
   const color=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]};
   const call=async(body)=>{
@@ -592,6 +593,7 @@ const acct=(()=>{
     box.innerHTML=`<div class="me"><div class="av" style="background:${color(user.meno)}">${esc(user.meno.trim()[0]||'?')}</div><div><b>${esc(user.meno)}</b><small>${me>=0?`${me+1}. miesto z ${board.length}`:'v rebríčku'}</small></div></div>
       <div class="myrank"><div><b>${c.mast}</b><span>zvládnuté</span></div><div><b>${c.all?Math.round(c.ok/c.all*100)+'%':'–'}</b><span>úspešnosť</span></div><div><b>${best!=null?best+'%':'–'}</b><span>najl. skúška</span></div></div>
       <div class="sync"><span id="syncSt">${lastSync?'Uložené '+lastSync:'Postup sa ukladá automaticky'}</span><span><button class="link" id="aDel">Zmazať účet</button> · <button class="link" id="aOut">Odhlásiť</button></span></div><div id="delBox"></div>`;
+    if(mailOn&&!user.overene)box.insertAdjacentHTML('afterbegin',`<div class="note" style="margin:0 0 14px" id="verBox"><b>Over svoj e-mail</b>, inak ťa rebríček nezobrazí.<label class="fld" style="margin-top:8px">E-mail<input id="vMail" type="email" autocomplete="email" maxlength="200" placeholder="meno@stuba.sk"></label><div class="err" id="vErr" role="alert"></div><button class="btn" id="vSend" style="width:100%;min-height:40px">Poslať overovací kód</button></div>`);
   }
   function apply(j){if(j&&Array.isArray(j.rebricek)){board=j.rebricek;online=true}renderBoard();if(user)renderAcct()}
   async function refresh(){try{const r=await fetch(API+'?lb=1',{credentials:'same-origin'});const j=await r.json();if(j&&j.ok)apply(j)}catch(e){online=false;renderBoard()}}
@@ -616,13 +618,43 @@ const acct=(()=>{
     $('aErr').textContent='';
     if(meno.length<3){$('aErr').textContent='Zadaj meno (aspoň 3 znaky).';return}
     if(heslo.length<4){$('aErr').textContent='Heslo musí mať aspoň 4 znaky.';return}
+    const email=mailOn?$('aMail').value.trim():'';
+    if(akcia==='registracia'&&mailOn&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('aErr').textContent='Zadaj platný e-mail – pošleme naň overovací kód.';return}
     $('aReg').disabled=$('aLog').disabled=true;
     try{
-      const j=await call({akcia,meno,heslo,hist:H,best:store.get('best',null)});
+      const j=await call({akcia,meno,heslo,email,hist:H,best:store.get('best',null)});
+      if(j.overenie){formHTML=formHTML||$('acct').innerHTML;return showCode(j.meno,j.email)}
       setUser(j.user);toast(akcia==='registracia'?`Vitaj, ${j.user.meno}! Si v rebríčku.`:`Ahoj, ${j.user.meno}!`);
       renderAcct();await sync();
     }catch(e){$('aErr').textContent=e.message}
     finally{const a=$('aReg'),b=$('aLog');if(a)a.disabled=false;if(b)b.disabled=false}
+  }
+  const codeForm=(id,label)=>`<label class="fld">${label}<input id="${id}" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" style="font:700 22px/1 'Red Hat Display';letter-spacing:6px;text-align:center"></label>`;
+  function showCode(meno,email){
+    $('acct').innerHTML=`<h2>📧 Over svoj e-mail</h2><p class="s">Poslali sme 6-miestny kód na <b>${esc(email)}</b>. Pozri aj priečinok Spam / Promo akcie.</p>
+      <form id="codeForm" novalidate>${codeForm('cCode','Kód z e-mailu')}<div class="err" id="cErr" role="alert"></div>
+      <div class="btns"><button class="btn" type="submit" id="cGo">Potvrdiť</button></div></form>
+      <div class="row" style="justify-content:space-between"><button class="link" id="cResend" data-meno="${esc(meno)}">Poslať kód znova</button><button class="link" id="cBack">Späť</button></div>`;
+    $('acct').dataset.meno=meno;$('cCode').focus();
+  }
+  async function confirmCode(){
+    const kod=$('cCode').value.replace(/\D/g,'');if(kod.length!==6){$('cErr').textContent='Kód má 6 číslic.';return}
+    $('cGo').disabled=true;
+    try{const j=await call({akcia:'overenie',meno:$('acct').dataset.meno,kod});setUser(j.user);toast(`Vitaj, ${j.user.meno}! Si v rebríčku.`);renderAcct();await sync()}
+    catch(e){$('cErr').textContent=e.message}finally{const b=$('cGo');if(b)b.disabled=false}
+  }
+  async function verifySend(){
+    const email=$('vMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('vErr').textContent='Zadaj platný e-mail.';return}
+    $('vSend').disabled=true;
+    try{const j=await call({akcia:'overit-email',email});
+      $('verBox').innerHTML=`<b>Kód sme poslali na ${esc(j.email)}</b><div style="margin-top:8px">${codeForm('vCode','Kód z e-mailu')}</div><div class="err" id="vErr" role="alert"></div><button class="btn" id="vGo" style="width:100%;min-height:40px">Overiť</button>`;$('vCode').focus()}
+    catch(e){$('vErr').textContent=e.message;$('vSend').disabled=false}
+  }
+  async function verifyCode(){
+    const kod=$('vCode').value.replace(/\D/g,'');if(kod.length!==6){$('vErr').textContent='Kód má 6 číslic.';return}
+    $('vGo').disabled=true;
+    try{const j=await call({akcia:'overit-kod',kod});user=j.user;toast('E-mail overený, si v rebríčku!');renderAcct();await sync()}
+    catch(e){$('vErr').textContent=e.message;$('vGo').disabled=false}
   }
   async function logout(){
     await sync();
@@ -635,17 +667,22 @@ const acct=(()=>{
     try{await call({akcia:'zmazanie',heslo:$('dPass').value});H={};store.set('hist',H);store.set('who',null);store.set('best',null);location.reload()}
     catch(e){$('dErr').textContent=e.message}
   }
-  document.addEventListener('submit',e=>{if(e.target.id!=='authForm')return;e.preventDefault();const b=e.submitter;auth(b&&b.dataset.act==='registracia'?'registracia':'prihlasenie')});
+  document.addEventListener('submit',e=>{if(e.target.id==='codeForm'){e.preventDefault();return confirmCode()}if(e.target.id!=='authForm')return;e.preventDefault();const b=e.submitter;auth(b&&b.dataset.act==='registracia'?'registracia':'prihlasenie')});
   document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
     if(t.id==='aOut')logout();
     else if(t.id==='aDel'){$('delBox').innerHTML='<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><label class="fld">Heslo na potvrdenie<input id="dPass" type="password" autocomplete="current-password"></label><div class="err" id="dErr" role="alert"></div><button class="btn" id="aDelGo" style="background:var(--bad);width:100%">Zmazať účet aj z rebríčka</button></div>';$('dPass').focus()}
     else if(t.id==='aDelGo')remove();
+    else if(t.id==='vSend')verifySend();
+    else if(t.id==='vGo')verifyCode();
+    else if(t.id==='cBack'){$('acct').innerHTML=formHTML;applyMail()}
+    else if(t.id==='cResend'){t.disabled=true;call({akcia:'znova',meno:$('acct').dataset.meno}).then(()=>{$('cErr').textContent='';toast('Nový kód je na ceste')}).catch(e=>{$('cErr').textContent=e.message}).finally(()=>{t.disabled=false})}
     else if(t.id==='lbMore'){showAll=!showAll;renderBoard()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync()}else refresh()});
   setInterval(()=>{if(!document.hidden&&!busy)refresh()},5000);
+  function applyMail(){const f=$('aMailF');if(f)f.classList.toggle('hidden',!mailOn);const p=document.querySelector('#acct p.s');if(p&&mailOn&&$('authForm'))p.textContent='Zaregistruj sa (meno, e-mail a heslo) a tvoje zvládnuté otázky sa započítajú do rebríčka. E-mail overíme kódom.'}
   return{
     async init(){
-      try{const j=await call();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
+      try{const j=await call();mailOn=!!j.mail;applyMail();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
       catch(e){online=false;renderBoard()}
     },
     dirty(){if(user){clearTimeout(timer);timer=setTimeout(sync,700)}},

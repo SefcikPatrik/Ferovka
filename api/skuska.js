@@ -1,15 +1,23 @@
 // Vercel Function: players and the leaderboard of the study test at /skuskovy-test/ (not linked from the site).
 //   GET  /api/skuska                                   → { user: {meno, hist, best} | null, rebricek: [...] }
-//   POST /api/skuska { akcia: "registracia" | "prihlasenie", meno, heslo }
+//   POST /api/skuska { akcia: "registracia", meno, heslo, email }   → with e-mail verification on: sends a 6-digit code
+//   POST /api/skuska { akcia: "overenie", meno, kod }               → finishes the registration
+//   POST /api/skuska { akcia: "znova", meno }                       → sends a new code
+//   POST /api/skuska { akcia: "prihlasenie", meno, heslo }
+//   POST /api/skuska { akcia: "overit-email", email } / { akcia: "overit-kod", kod }  (logged-in older accounts)
+// E-mail verification is on when RESEND_API_KEY is set (sender SKUSKA_MAIL_FROM, default test@overauto.eu). Then only
+// verified players are on the leaderboard (markers under skuska/lb2/). Registrations and code e-mails are rate limited
+// per IP and per e-mail (skuska/limit/...).
 //   POST /api/skuska { akcia: "odhlasenie" }
 //   POST /api/skuska { akcia: "postup", hist, best }   (logged in; saves progress, updates the leaderboard)
 //   POST /api/skuska { akcia: "zmazanie", heslo }       (logged in; deletes the player and their leaderboard row)
 // Private Vercel Blob store (same as the OverAuto accounts, separate prefix):
 //   skuska/hraci/<sha256(name)>.json  – name, scrypt hash of the password, progress per question, best exam
-//   skuska/rebricek.json              – {players: {id: {meno, mast, ok, all, best, t}}}, updated with ETag (ifMatch)
+//   skuska/lb/<id>~<mast>~<ok>~<all>~<best>~<base64url name>  – one empty marker per player; the whole leaderboard
+//                                     is read with a single list() call (no shared file → no write conflicts)
 // Session: own cookie "sk_session" (HMAC with AUTH_SECRET in a separate "skuska|" domain), unrelated to OverAuto login.
 import crypto from "node:crypto";
-import { del, get, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import { checkPassword, hashPassword, jsonBody, readCookie, sameSite } from "./_auth.js";
 
 const COOKIE = "sk_session";
@@ -17,6 +25,9 @@ const MAX_AGE = 60 * 60 * 24 * 180;
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,22}[\p{L}\p{N}._-]$/u;
 const MAX_Q = 400; // the test has 246 questions; anything larger is not a real progress record
 const BOARD = "skuska/rebricek.json";
+const MAIL_ON = () => Boolean(process.env.RESEND_API_KEY);
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const CODE_TTL = 15 * 60 * 1000;
 // offensive names: cannot be registered and are hidden from the leaderboard (checked without diacritics / leetspeak)
 const BLOCK = /n[i!y]+g+[ae3]*r|n[ie]gg|negr(?!on)|kurv|p[i!]c[ou]|p[i!]ca(?!ss)|kokot|j[e3]b[ae]|buz[e3]r|hitl[e3]r|nazi(?!m)|f+u+c+k|sh[i!]t|cunt|whore|retard|d[e3]b[i!]l|mrd(?!en|an)|chuj|pussy|kkt/;
 const fold = (n) => normName(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -89,32 +100,108 @@ function score(hist) {
   return { mast, ok, all };
 }
 
-/** Writes one player's row into the shared leaderboard (optimistic concurrency, retried on a conflicting write). */
-async function updateBoard(id, row) {
-  for (let i = 0; i < 6; i++) {
-    const { data, etag } = await load(BOARD, true);
-    const board = data && typeof data.players === "object" ? data : { players: {} };
-    if (row) board.players[id] = row;
-    else delete board.players[id];
-    try {
-      await save(BOARD, board, etag ? { ifMatch: etag } : { allowOverwrite: !data });
-      return board;
-    } catch (e) {
-      if (!/precondition|412|already exists|etag/i.test(`${e?.name} ${e?.message}`)) throw e;
-      await new Promise((r) => setTimeout(r, 80 + Math.random() * 200));
+const LBP = () => (MAIL_ON() ? "skuska/lb2/" : "skuska/lb/");
+const b64 = (s) => Buffer.from(s, "utf8").toString("base64url");
+const unb64 = (s) => Buffer.from(s, "base64url").toString("utf8");
+
+/** All leaderboard markers → rows {id, meno, mast, ok, all, best, t} (newest marker per player wins). */
+async function readBoard() {
+  const rows = new Map();
+  let cursor;
+  do {
+    const r = await list({ prefix: LBP(), limit: 1000, cursor });
+    for (const b of r.blobs) {
+      const m = /^skuska\/lb2?\/([0-9a-f]{40})~(\d+)~(\d+)~(\d+)~(\d+|x)~([A-Za-z0-9_-]+)$/.exec(b.pathname);
+      if (!m) continue;
+      const t = new Date(b.uploadedAt).getTime();
+      const old = rows.get(m[1]);
+      if (old && old.t >= t) continue;
+      rows.set(m[1], { id: m[1], meno: unb64(m[6]), mast: +m[2], ok: +m[3], all: +m[4], best: m[5] === "x" ? null : +m[5], t, path: b.pathname });
     }
-  }
-  throw new Error("leaderboard busy");
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  return [...rows.values()];
 }
-function ranking(board) {
-  return Object.values(board?.players ?? {})
+/** Replaces the player's marker (row = null removes the player from the leaderboard). */
+async function updateBoard(id, row) {
+  const LB = LBP();
+  const old = (await list({ prefix: `${LB}${id}~`, limit: 100 })).blobs.map((b) => b.pathname);
+  let keep = null;
+  if (row) {
+    keep = `${LB}${id}~${row.mast}~${row.ok}~${row.all}~${row.best ?? "x"}~${b64(row.meno)}`;
+    if (!old.includes(keep)) await put(keep, "1", { access: "private", contentType: "text/plain", addRandomSuffix: false, allowOverwrite: true });
+  }
+  const stale = old.filter((p) => p !== keep);
+  if (stale.length) await del(stale).catch(() => {});
+}
+function ranking(rows) {
+  return rows
     .filter((p) => !offensive(p.meno))
     .sort((a, b) => b.mast - a.mast || b.ok - a.ok || (b.all ? b.ok / b.all : 0) - (a.all ? a.ok / a.all : 0) || a.t - b.t)
     .slice(0, 100)
     .map(({ meno, mast, ok, all, best }) => ({ meno, mast, ok, all, best: best ?? null }));
 }
+/** One-time move of the old shared skuska/rebricek.json into markers. */
+let migrated = false;
+async function migrate() {
+  if (migrated || MAIL_ON()) return;
+  migrated = true;
+  const { data } = await load(BOARD, true);
+  if (!data?.players) return;
+  const have = new Set((await readBoard()).map((r) => r.id));
+  await Promise.all(Object.entries(data.players).filter(([id]) => /^[0-9a-f]{40}$/.test(id) && !have.has(id)).map(([id, r]) => updateBoard(id, r)));
+  await del(BOARD).catch(() => {});
+}
+async function board() {
+  await migrate().catch((e) => console.error("skuska migrate", e?.message));
+  return ranking(await readBoard());
+}
+const normEmail = (e) => String(e ?? "").trim().toLowerCase();
+const emailPath = (e) => `skuska/emaily/${crypto.createHash("sha256").update(normEmail(e)).digest("hex").slice(0, 40)}.json`;
+const pendingPath = (id) => `skuska/cakajuce/${id}.json`;
+const newCode = () => String(crypto.randomInt(0, 1000000)).padStart(6, "0");
+const codeHash = (scope, code) => mac(`code|${scope}|${String(code).replace(/\D/g, "")}`).toString("base64url");
+const codeOk = (scope, code, stored) => {
+  const a = Buffer.from(codeHash(scope, code)), b = Buffer.from(String(stored ?? ""));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+const left = (n) => (n <= 0 ? "Pošli si nový kód." : n === 1 ? "Zostáva 1 pokus." : n <= 4 ? `Zostávajú ${n} pokusy.` : `Zostáva ${n} pokusov.`);
+const mask = (e) => e.replace(/^(.).*?(.?)@/, (_, a, b) => `${a}***${b}@`);
+const ipOf = (req) => String(req.headers["x-forwarded-for"] ?? req.headers["x-real-ip"] ?? "").split(",")[0].trim() || "?";
+
+/** true = over the limit (max actions per window) for this kind+key; otherwise records the action. */
+async function limited(kind, key, max, windowMs) {
+  const h = crypto.createHash("sha256").update(`${kind}|${key}|${secret().slice(0, 12)}`).digest("hex").slice(0, 32);
+  const prefix = `skuska/limit/${kind}/${h}/`;
+  const now = Date.now();
+  const { blobs } = await list({ prefix, limit: 500 });
+  const recent = blobs.filter((b) => now - Number(b.pathname.slice(prefix.length)) < windowMs);
+  const old = blobs.filter((b) => !recent.includes(b)).map((b) => b.pathname);
+  if (old.length) del(old).catch(() => {});
+  if (recent.length >= max) return true;
+  await put(prefix + now, "1", { access: "private", contentType: "text/plain", addRandomSuffix: false, allowOverwrite: true });
+  return false;
+}
+async function sendCode(email, meno, code) {
+  const from = process.env.SKUSKA_MAIL_FROM || "Skúškový test <test@overauto.eu>";
+  const html = `<div style="font-family:system-ui,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0e1424">
+<h2 style="margin:0 0 12px">Skúškový test – overovací kód</h2><p>Ahoj ${meno.replace(/[<>&"]/g, "")},</p><p>tvoj kód na dokončenie registrácie:</p>
+<p style="font-size:34px;font-weight:800;letter-spacing:8px;background:#eef1f7;border-radius:12px;padding:14px 0;text-align:center;margin:16px 0">${code}</p>
+<p style="color:#5a6378;font-size:14px">Kód platí 15 minút. Ak si sa neregistroval ty, tento e-mail ignoruj.</p></div>`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [email], subject: `${code} je tvoj kód do Skúškového testu`, html, text: `Tvoj overovací kód: ${code} (platí 15 minút).` }),
+  });
+  if (!r.ok) {
+    console.error("skuska mail", r.status, (await r.text()).slice(0, 300));
+    throw Object.assign(new Error("mail"), { mail: true });
+  }
+}
 const fail = (res, status, error) => res.status(status).json({ ok: false, error });
 let cache = null;
+const view = (r) => ({ meno: r.meno, hist: r.hist ?? {}, best: r.best ?? null, overene: Boolean(r.overene) || !MAIL_ON(), email: r.email ? mask(r.email) : null });
+const onBoard = (r) => !MAIL_ON() || Boolean(r.overene);
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -123,14 +210,14 @@ export default async function handler(req, res) {
     if (req.method === "GET") {
       if (req.query?.lb) {
         // live polling (every few seconds): only the leaderboard, briefly cached per function instance
-        if (!cache || Date.now() - cache.t > 1500) cache = { t: Date.now(), rows: ranking((await load(BOARD, true)).data) };
+        if (!cache || Date.now() - cache.t > 1500) cache = { t: Date.now(), rows: await board() };
         return res.status(200).json({ ok: true, rebricek: cache.rows });
       }
       const s = session(req);
-      const [{ data: board }, me] = await Promise.all([load(BOARD, true), s ? load(playerPath(s.id), true) : { data: null }]);
+      const [rows, me] = await Promise.all([board(), s ? load(playerPath(s.id), true) : { data: null }]);
       if (s && !me.data) clearCookie(res);
-      const user = s && me.data ? { meno: me.data.meno, hist: me.data.hist ?? {}, best: me.data.best ?? null } : null;
-      return res.status(200).json({ ok: true, user, rebricek: ranking(board) });
+      const user = s && me.data ? view(me.data) : null;
+      return res.status(200).json({ ok: true, mail: MAIL_ON(), user, rebricek: rows });
     }
     if (req.method !== "POST") {
       res.setHeader("Allow", "GET, POST");
@@ -152,30 +239,113 @@ export default async function handler(req, res) {
       if (heslo.length < 4 || heslo.length > 200) return fail(res, 400, "Heslo musí mať aspoň 4 znaky.");
       const id = playerId(meno);
       const { data: rec } = await load(playerPath(id), true);
-      if (akcia === "registracia") {
-        if (rec) return fail(res, 409, "Toto meno už niekto používa. Vyber si iné alebo sa prihlás.");
-        const hist = cleanHist(body.hist);
-        const best = Number.isFinite(body.best) ? Math.max(0, Math.min(100, Math.round(body.best))) : null;
-        const record = { meno, heslo: await hashPassword(heslo), vytvorene: new Date().toISOString(), hist, best };
-        try {
-          await save(playerPath(id), record, { allowOverwrite: false });
-        } catch (e) {
-          if (/already exists|precondition|412/i.test(`${e?.name} ${e?.message}`)) return fail(res, 409, "Toto meno už niekto používa.");
-          throw e;
-        }
-        await updateBoard(id, { meno, ...score(hist), best, t: Date.now() });
-        setCookie(res, id, meno);
-        return res.status(200).json({ ok: true, user: { meno, hist, best } });
+      if (akcia === "prihlasenie") {
+        if (!rec || !(await checkPassword(heslo, rec.heslo))) return fail(res, 401, "Nesprávne meno alebo heslo.");
+        setCookie(res, id, rec.meno);
+        return res.status(200).json({ ok: true, user: view(rec) });
       }
-      if (!rec || !(await checkPassword(heslo, rec.heslo))) return fail(res, 401, "Nesprávne meno alebo heslo.");
-      setCookie(res, id, rec.meno);
-      return res.status(200).json({ ok: true, user: { meno: rec.meno, hist: rec.hist ?? {}, best: rec.best ?? null } });
+      if (rec) return fail(res, 409, "Toto meno už niekto používa. Vyber si iné alebo sa prihlás.");
+      if (await limited("reg", ipOf(req), 25, 3600e3)) return fail(res, 429, "Príliš veľa registrácií z tejto siete. Skús to o hodinu.");
+      const hist = cleanHist(body.hist);
+      const best = Number.isFinite(body.best) ? Math.max(0, Math.min(100, Math.round(body.best))) : null;
+      if (MAIL_ON()) {
+        const email = normEmail(body.email);
+        if (!EMAIL.test(email)) return fail(res, 400, "Zadaj platný e-mail – pošleme naň overovací kód.");
+        if ((await load(emailPath(email), true)).data) return fail(res, 409, "S týmto e-mailom už je zaregistrovaný iný hráč.");
+        const { data: pend } = await load(pendingPath(id), true);
+        if (pend && pend.exp > Date.now() && pend.email !== email) return fail(res, 409, "Toto meno si práve niekto registruje. Vyber si iné.");
+        if (await limited("mail", email, 4, 3600e3)) return fail(res, 429, "Na tento e-mail sme už poslali viac kódov. Skús to o hodinu.");
+        const code = newCode();
+        await save(pendingPath(id), { meno, email, heslo: await hashPassword(heslo), kod: codeHash(id, code), exp: Date.now() + CODE_TTL, pokusy: 0, hist, best });
+        await sendCode(email, meno, code);
+        return res.status(200).json({ ok: true, overenie: true, meno, email: mask(email) });
+      }
+      const record = { meno, heslo: await hashPassword(heslo), vytvorene: new Date().toISOString(), hist, best };
+      try {
+        await save(playerPath(id), record, { allowOverwrite: false });
+      } catch (e) {
+        if (/already exists|precondition|412/i.test(`${e?.name} ${e?.message}`)) return fail(res, 409, "Toto meno už niekto používa.");
+        throw e;
+      }
+      await updateBoard(id, { meno, ...score(hist), best });
+      cache = null;
+      setCookie(res, id, meno);
+      return res.status(200).json({ ok: true, user: view(record) });
+    }
+
+    if (akcia === "overenie" || akcia === "znova") {
+      const meno = normName(body.meno), id = playerId(meno);
+      const { data: pend } = await load(pendingPath(id), true);
+      if (!pend || pend.exp < Date.now() - (akcia === "znova" ? 24 * 3600e3 : 0))
+        return fail(res, 400, "Kód vypršal alebo registrácia neexistuje. Zaregistruj sa znova.");
+      if (akcia === "znova") {
+        if (await limited("mail", pend.email, 4, 3600e3)) return fail(res, 429, "Poslali sme už viac kódov. Skús to o hodinu.");
+        const code = newCode();
+        Object.assign(pend, { kod: codeHash(id, code), exp: Date.now() + CODE_TTL, pokusy: 0 });
+        await save(pendingPath(id), pend);
+        await sendCode(pend.email, pend.meno, code);
+        return res.status(200).json({ ok: true, overenie: true, meno: pend.meno, email: mask(pend.email) });
+      }
+      if (pend.pokusy >= 5) return fail(res, 429, "Príliš veľa nesprávnych pokusov. Pošli si nový kód.");
+      if (!codeOk(id, body.kod, pend.kod)) {
+        pend.pokusy = (pend.pokusy || 0) + 1;
+        await save(pendingPath(id), pend);
+        return fail(res, 400, `Nesprávny kód. ${left(5 - pend.pokusy)}`);
+      }
+      if ((await load(playerPath(id), true)).data) return fail(res, 409, "Toto meno už medzitým niekto zaregistroval.");
+      if ((await load(emailPath(pend.email), true)).data) return fail(res, 409, "S týmto e-mailom už je zaregistrovaný iný hráč.");
+      const record = { meno: pend.meno, heslo: pend.heslo, email: pend.email, overene: true, vytvorene: new Date().toISOString(), hist: pend.hist ?? {}, best: pend.best ?? null };
+      await save(playerPath(id), record, { allowOverwrite: false });
+      await save(emailPath(pend.email), { id });
+      await del(pendingPath(id)).catch(() => {});
+      await updateBoard(id, { meno: record.meno, ...score(record.hist), best: record.best });
+      cache = null;
+      setCookie(res, id, record.meno);
+      return res.status(200).json({ ok: true, user: view(record) });
+    }
+
+    if (akcia === "overit-email" || akcia === "overit-kod") {
+      const s = session(req);
+      if (!s) return fail(res, 401, "Nie si prihlásený.");
+      if (!MAIL_ON()) return fail(res, 400, "Overovanie e-mailu nie je zapnuté.");
+      const { data: rec } = await load(playerPath(s.id), true);
+      if (!rec) return fail(res, 401, "Účet neexistuje.");
+      if (rec.overene) return res.status(200).json({ ok: true, user: view(rec) });
+      if (akcia === "overit-email") {
+        const email = normEmail(body.email);
+        if (!EMAIL.test(email)) return fail(res, 400, "Zadaj platný e-mail.");
+        if ((await load(emailPath(email), true)).data) return fail(res, 409, "S týmto e-mailom už je zaregistrovaný iný hráč.");
+        if (await limited("mail", email, 4, 3600e3) || await limited("mailip", ipOf(req), 30, 3600e3))
+          return fail(res, 429, "Poslali sme už viac kódov. Skús to o hodinu.");
+        const code = newCode();
+        rec.cakajuci = { email, kod: codeHash(s.id + "|e", code), exp: Date.now() + CODE_TTL, pokusy: 0 };
+        await save(playerPath(s.id), rec);
+        await sendCode(email, rec.meno, code);
+        return res.status(200).json({ ok: true, overenie: true, email: mask(email) });
+      }
+      const c = rec.cakajuci;
+      if (!c || c.exp < Date.now()) return fail(res, 400, "Kód vypršal. Pošli si nový.");
+      if (c.pokusy >= 5) return fail(res, 429, "Príliš veľa nesprávnych pokusov. Pošli si nový kód.");
+      if (!codeOk(s.id + "|e", body.kod, c.kod)) {
+        c.pokusy++;
+        await save(playerPath(s.id), rec);
+        return fail(res, 400, `Nesprávny kód. ${left(5 - c.pokusy)}`);
+      }
+      if ((await load(emailPath(c.email), true)).data) return fail(res, 409, "S týmto e-mailom už je zaregistrovaný iný hráč.");
+      rec.email = c.email;
+      rec.overene = true;
+      delete rec.cakajuci;
+      await save(playerPath(s.id), rec);
+      await save(emailPath(rec.email), { id: s.id });
+      await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null });
+      cache = null;
+      return res.status(200).json({ ok: true, user: view(rec) });
     }
 
     if (akcia === "postup") {
       const s = session(req);
       if (!s) return fail(res, 401, "Nie si prihlásený.");
-      const { data: rec, etag } = await load(playerPath(s.id), true);
+      const { data: rec } = await load(playerPath(s.id), true);
       if (!rec) {
         clearCookie(res);
         return fail(res, 401, "Účet neexistuje.");
@@ -183,13 +353,10 @@ export default async function handler(req, res) {
       rec.hist = cleanHist(body.hist);
       if (Number.isFinite(body.best)) rec.best = Math.max(rec.best ?? 0, Math.max(0, Math.min(100, Math.round(body.best))));
       rec.zmenene = new Date().toISOString();
-      await save(playerPath(s.id), rec, etag ? { ifMatch: etag } : {}).catch(async (e) => {
-        if (!/precondition|412/i.test(`${e?.name} ${e?.message}`)) throw e;
-        await save(playerPath(s.id), rec); // a parallel save from another tab: last write wins for the player's own file
-      });
-      const board = await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null, t: Date.now() });
+      await save(playerPath(s.id), rec); // the player's own file: last write wins (e.g. two open tabs)
+      if (onBoard(rec)) await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null });
       cache = null;
-      return res.status(200).json({ ok: true, rebricek: ranking(board) });
+      return res.status(200).json({ ok: true, rebricek: await board() });
     }
     if (akcia === "zmazanie") {
       const s = session(req);
@@ -197,12 +364,14 @@ export default async function handler(req, res) {
       const { data: rec } = await load(playerPath(s.id), true);
       if (rec && !(await checkPassword(String(body.heslo ?? ""), rec.heslo))) return fail(res, 401, "Nesprávne heslo.");
       if (rec) await del(playerPath(s.id));
+      if (rec?.email) await del(emailPath(rec.email)).catch(() => {});
       await updateBoard(s.id, null);
       clearCookie(res);
       return res.status(200).json({ ok: true });
     }
     return fail(res, 400, "Neznáma akcia.");
   } catch (e) {
+    if (e?.mail) return fail(res, 502, "E-mail s kódom sa nepodarilo odoslať. Skontroluj adresu alebo to skús o chvíľu.");
     console.error("skuska", e?.message);
     return fail(res, 500, "Server je dočasne nedostupný, skús to o chvíľu.");
   }
