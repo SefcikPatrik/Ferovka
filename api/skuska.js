@@ -114,12 +114,18 @@ function ranking(board) {
     .map(({ meno, mast, ok, all, best }) => ({ meno, mast, ok, all, best: best ?? null }));
 }
 const fail = (res, status, error) => res.status(status).json({ ok: false, error });
+let cache = null;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
   try {
     if (req.method === "GET") {
+      if (req.query?.lb) {
+        // live polling (every few seconds): only the leaderboard, briefly cached per function instance
+        if (!cache || Date.now() - cache.t > 1500) cache = { t: Date.now(), rows: ranking((await load(BOARD, true)).data) };
+        return res.status(200).json({ ok: true, rebricek: cache.rows });
+      }
       const s = session(req);
       const [{ data: board }, me] = await Promise.all([load(BOARD, true), s ? load(playerPath(s.id), true) : { data: null }]);
       if (s && !me.data) clearCookie(res);
@@ -182,6 +188,7 @@ export default async function handler(req, res) {
         await save(playerPath(s.id), rec); // a parallel save from another tab: last write wins for the player's own file
       });
       const board = await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null, t: Date.now() });
+      cache = null;
       return res.status(200).json({ ok: true, rebricek: ranking(board) });
     }
     if (akcia === "zmazanie") {

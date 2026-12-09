@@ -198,6 +198,7 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .lb .pb{grid-column:2/4;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
 .lb .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .lb li:nth-child(1) .pb i{background:linear-gradient(90deg,#f5b301,#ffd84d)}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 "Red Hat Text";color:var(--bad);letter-spacing:.06em}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,17,95,.55)}70%{box-shadow:0 0 0 7px rgba(224,17,95,0)}100%{box-shadow:0 0 0 0 rgba(224,17,95,0)}}.lb li.up{animation:up 1.4s ease}.lb li.chg{animation:chg 1.4s ease}@keyframes up{0%{background:rgba(79,209,139,.45);transform:translateY(8px)}100%{background:transparent;transform:none}}@keyframes chg{0%{background:rgba(255,179,71,.35)}100%{background:transparent}}.lb li.you.up,.lb li.you.chg{animation-name:chg}
 .lbempty{color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:0 16px 32px}
@@ -305,7 +306,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:0 16px 32px}
       </form>
     </div>
     <div class="sbox">
-      <h2>Rebríček</h2>
+      <h2>Rebríček <span class="live"><i class="live-dot"></i>LIVE</span></h2>
       <p class="s">Poradie podľa počtu zvládnutých otázok (2× správne po sebe), potom podľa správnych odpovedí.</p>
       <ol class="lb" id="lb"><li class="lbempty">Načítavam…</li></ol>
       <button class="link lbmore hidden" id="lbMore">Zobraziť všetkých</button>
@@ -568,6 +569,7 @@ const acct=(()=>{
   };
   const myRow=()=>user&&board.findIndex(r=>r.meno.toLowerCase()===user.meno.toLowerCase());
   const total=Q.length;
+  let prev={},prevPts={};
   function renderBoard(){
     const lb=$('lb');
     if(!online&&!board.length){lb.innerHTML='<li class="lbempty">Rebríček sa nepodarilo načítať.</li>';return}
@@ -577,7 +579,9 @@ const acct=(()=>{
     if(!showAll&&board.length>15){idx=idx.slice(0,15);if(me>=15)idx.push(me)}
     const medal=['🥇','🥈','🥉'];
     lb.innerHTML=idx.map(i=>{const r=board[i],you=i===me,acc=r.all?Math.round(r.ok/r.all*100):0;
-      return `<li class="${you?'you':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${esc(r.meno)}">${esc(r.meno)}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
+      const key=r.meno.toLowerCase(),up=prev[key]!=null&&prev[key]>i,chg=prev[key]!=null&&(prev[key]!==i||prevPts[key]!==r.mast+'/'+r.ok);
+      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${esc(r.meno)}">${esc(r.meno)}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
+    prev={};prevPts={};board.forEach((r,i)=>{prev[r.meno.toLowerCase()]=i;prevPts[r.meno.toLowerCase()]=r.mast+'/'+r.ok});
     $('lbMore').classList.toggle('hidden',board.length<=15);
     $('lbMore').textContent=showAll?'Zobraziť menej':`Zobraziť všetkých (${board.length})`;
   }
@@ -590,7 +594,7 @@ const acct=(()=>{
       <div class="sync"><span id="syncSt">${lastSync?'Uložené '+lastSync:'Postup sa ukladá automaticky'}</span><span><button class="link" id="aDel">Zmazať účet</button> · <button class="link" id="aOut">Odhlásiť</button></span></div><div id="delBox"></div>`;
   }
   function apply(j){if(j&&Array.isArray(j.rebricek)){board=j.rebricek;online=true}renderBoard();if(user)renderAcct()}
-  async function refresh(){try{apply(await call())}catch(e){online=false;renderBoard()}}
+  async function refresh(){try{const r=await fetch(API+'?lb=1',{credentials:'same-origin'});const j=await r.json();if(j&&j.ok)apply(j)}catch(e){online=false;renderBoard()}}
   async function sync(){
     clearTimeout(timer);timer=null;if(!user)return;
     if(busy){timer=setTimeout(sync,1500);return}
@@ -638,13 +642,13 @@ const acct=(()=>{
     else if(t.id==='aDelGo')remove();
     else if(t.id==='lbMore'){showAll=!showAll;renderBoard()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync()}else refresh()});
-  setInterval(()=>{if(!document.hidden&&!busy)refresh()},45000);
+  setInterval(()=>{if(!document.hidden&&!busy)refresh()},5000);
   return{
     async init(){
       try{const j=await call();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
       catch(e){online=false;renderBoard()}
     },
-    dirty(){if(user){clearTimeout(timer);timer=setTimeout(sync,2500)}},
+    dirty(){if(user){clearTimeout(timer);timer=setTimeout(sync,700)}},
     best(p){best=Math.max(best??0,p);store.set('best',best);if(user){sync()}}
   };
 })();
