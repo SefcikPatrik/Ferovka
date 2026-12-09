@@ -17,6 +17,11 @@ const MAX_AGE = 60 * 60 * 24 * 180;
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,22}[\p{L}\p{N}._-]$/u;
 const MAX_Q = 400; // the test has 246 questions; anything larger is not a real progress record
 const BOARD = "skuska/rebricek.json";
+// offensive names: cannot be registered and are hidden from the leaderboard (checked without diacritics / leetspeak)
+const BLOCK = /n[i!y]+g+[ae3]*r|n[ie]gg|negr(?!on)|kurv|p[i!]c[ou]|p[i!]ca(?!ss)|kokot|j[e3]b[ae]|buz[e3]r|hitl[e3]r|nazi(?!m)|f+u+c+k|sh[i!]t|cunt|whore|retard|d[e3]b[i!]l|mrd(?!en|an)|chuj|pussy|kkt/;
+const fold = (n) => normName(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[0@]/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/[\s._-]+/g, "");
+const offensive = (n) => BLOCK.test(fold(n));
 
 function secret() {
   const s = process.env.AUTH_SECRET;
@@ -103,6 +108,7 @@ async function updateBoard(id, row) {
 }
 function ranking(board) {
   return Object.values(board?.players ?? {})
+    .filter((p) => !offensive(p.meno))
     .sort((a, b) => b.mast - a.mast || b.ok - a.ok || (b.all ? b.ok / b.all : 0) - (a.all ? a.ok / a.all : 0) || a.t - b.t)
     .slice(0, 100)
     .map(({ meno, mast, ok, all, best }) => ({ meno, mast, ok, all, best: best ?? null }));
@@ -115,7 +121,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const s = session(req);
-      const [{ data: board }, me] = await Promise.all([load(BOARD), s ? load(playerPath(s.id), true) : { data: null }]);
+      const [{ data: board }, me] = await Promise.all([load(BOARD, true), s ? load(playerPath(s.id), true) : { data: null }]);
       if (s && !me.data) clearCookie(res);
       const user = s && me.data ? { meno: me.data.meno, hist: me.data.hist ?? {}, best: me.data.best ?? null } : null;
       return res.status(200).json({ ok: true, user, rebricek: ranking(board) });
@@ -136,6 +142,7 @@ export default async function handler(req, res) {
     if (akcia === "registracia" || akcia === "prihlasenie") {
       const meno = normName(body.meno), heslo = String(body.heslo ?? "");
       if (!NAME.test(meno)) return fail(res, 400, "Meno musí mať 3 až 24 znakov (písmená, číslice, medzera, . _ -).");
+      if (akcia === "registracia" && offensive(meno)) return fail(res, 400, "Toto meno nie je povolené. Vyber si iné.");
       if (heslo.length < 4 || heslo.length > 200) return fail(res, 400, "Heslo musí mať aspoň 4 znaky.");
       const id = playerId(meno);
       const { data: rec } = await load(playerPath(id), true);
