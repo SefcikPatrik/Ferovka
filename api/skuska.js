@@ -3,12 +3,13 @@
 //   POST /api/skuska { akcia: "registracia" | "prihlasenie", meno, heslo }
 //   POST /api/skuska { akcia: "odhlasenie" }
 //   POST /api/skuska { akcia: "postup", hist, best }   (logged in; saves progress, updates the leaderboard)
+//   POST /api/skuska { akcia: "zmazanie", heslo }       (logged in; deletes the player and their leaderboard row)
 // Private Vercel Blob store (same as the OverAuto accounts, separate prefix):
 //   skuska/hraci/<sha256(name)>.json  – name, scrypt hash of the password, progress per question, best exam
 //   skuska/rebricek.json              – {players: {id: {meno, mast, ok, all, best, t}}}, updated with ETag (ifMatch)
 // Session: own cookie "sk_session" (HMAC with AUTH_SECRET in a separate "skuska|" domain), unrelated to OverAuto login.
 import crypto from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { del, get, put } from "@vercel/blob";
 import { checkPassword, hashPassword, jsonBody, readCookie, sameSite } from "./_auth.js";
 
 const COOKIE = "sk_session";
@@ -175,6 +176,16 @@ export default async function handler(req, res) {
       });
       const board = await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null, t: Date.now() });
       return res.status(200).json({ ok: true, rebricek: ranking(board) });
+    }
+    if (akcia === "zmazanie") {
+      const s = session(req);
+      if (!s) return fail(res, 401, "Nie si prihlásený.");
+      const { data: rec } = await load(playerPath(s.id), true);
+      if (rec && !(await checkPassword(String(body.heslo ?? ""), rec.heslo))) return fail(res, 401, "Nesprávne heslo.");
+      if (rec) await del(playerPath(s.id));
+      await updateBoard(s.id, null);
+      clearCookie(res);
+      return res.status(200).json({ ok: true });
     }
     return fail(res, 400, "Neznáma akcia.");
   } catch (e) {

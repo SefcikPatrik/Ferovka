@@ -587,7 +587,7 @@ const acct=(()=>{
     const me=myRow(),c={mast:0,ok:0,all:0};Object.values(H).forEach(h=>{if(h.last===1&&h.s>=2)c.mast++;c.ok+=h.ok;c.all+=h.ok+h.bad});
     box.innerHTML=`<div class="me"><div class="av" style="background:${color(user.meno)}">${esc(user.meno.trim()[0]||'?')}</div><div><b>${esc(user.meno)}</b><small>${me>=0?`${me+1}. miesto z ${board.length}`:'v rebríčku'}</small></div></div>
       <div class="myrank"><div><b>${c.mast}</b><span>zvládnuté</span></div><div><b>${c.all?Math.round(c.ok/c.all*100)+'%':'–'}</b><span>úspešnosť</span></div><div><b>${best!=null?best+'%':'–'}</b><span>najl. skúška</span></div></div>
-      <div class="sync"><span id="syncSt">${lastSync?'Uložené '+lastSync:'Postup sa ukladá automaticky'}</span><button class="link" id="aOut">Odhlásiť</button></div>`;
+      <div class="sync"><span id="syncSt">${lastSync?'Uložené '+lastSync:'Postup sa ukladá automaticky'}</span><span><button class="link" id="aDel">Zmazať účet</button> · <button class="link" id="aOut">Odhlásiť</button></span></div><div id="delBox"></div>`;
   }
   function apply(j){if(j&&Array.isArray(j.rebricek)){board=j.rebricek;online=true}renderBoard();if(user)renderAcct()}
   async function refresh(){try{apply(await call())}catch(e){online=false;renderBoard()}}
@@ -626,9 +626,16 @@ const acct=(()=>{
     H={};store.set('hist',H);store.set('who',null);store.set('best',null);
     location.reload();
   }
+  async function remove(){
+    clearTimeout(timer);timer=null;
+    try{await call({akcia:'zmazanie',heslo:$('dPass').value});H={};store.set('hist',H);store.set('who',null);store.set('best',null);location.reload()}
+    catch(e){$('dErr').textContent=e.message}
+  }
   document.addEventListener('submit',e=>{if(e.target.id!=='authForm')return;e.preventDefault();const b=e.submitter;auth(b&&b.dataset.act==='registracia'?'registracia':'prihlasenie')});
   document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
     if(t.id==='aOut')logout();
+    else if(t.id==='aDel'){$('delBox').innerHTML='<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><label class="fld">Heslo na potvrdenie<input id="dPass" type="password" autocomplete="current-password"></label><div class="err" id="dErr" role="alert"></div><button class="btn" id="aDelGo" style="background:var(--bad);width:100%">Zmazať účet aj z rebríčka</button></div>';$('dPass').focus()}
+    else if(t.id==='aDelGo')remove();
     else if(t.id==='lbMore'){showAll=!showAll;renderBoard()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync()}else refresh()});
   setInterval(()=>{if(!document.hidden&&!busy)refresh()},45000);
