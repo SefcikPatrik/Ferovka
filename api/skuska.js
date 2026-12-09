@@ -6,10 +6,11 @@
 //   POST /api/skuska { akcia: "zmazanie", heslo }       (logged in; deletes the player and their leaderboard row)
 // Private Vercel Blob store (same as the OverAuto accounts, separate prefix):
 //   skuska/hraci/<sha256(name)>.json  – name, scrypt hash of the password, progress per question, best exam
-//   skuska/rebricek.json              – {players: {id: {meno, mast, ok, all, best, t}}}, updated with ETag (ifMatch)
+//   skuska/lb/<id>~<mast>~<ok>~<all>~<best>~<base64url name>  – one empty marker per player; the whole leaderboard
+//                                     is read with a single list() call (no shared file → no write conflicts)
 // Session: own cookie "sk_session" (HMAC with AUTH_SECRET in a separate "skuska|" domain), unrelated to OverAuto login.
 import crypto from "node:crypto";
-import { del, get, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import { checkPassword, hashPassword, jsonBody, readCookie, sameSite } from "./_auth.js";
 
 const COOKIE = "sk_session";
@@ -89,29 +90,60 @@ function score(hist) {
   return { mast, ok, all };
 }
 
-/** Writes one player's row into the shared leaderboard (optimistic concurrency, retried on a conflicting write). */
-async function updateBoard(id, row) {
-  for (let i = 0; i < 6; i++) {
-    const { data, etag } = await load(BOARD, true);
-    const board = data && typeof data.players === "object" ? data : { players: {} };
-    if (row) board.players[id] = row;
-    else delete board.players[id];
-    try {
-      await save(BOARD, board, etag ? { ifMatch: etag } : { allowOverwrite: !data });
-      return board;
-    } catch (e) {
-      if (!/precondition|412|already exists|etag/i.test(`${e?.name} ${e?.message}`)) throw e;
-      await new Promise((r) => setTimeout(r, 80 + Math.random() * 200));
+const LB = "skuska/lb/";
+const b64 = (s) => Buffer.from(s, "utf8").toString("base64url");
+const unb64 = (s) => Buffer.from(s, "base64url").toString("utf8");
+
+/** All leaderboard markers → rows {id, meno, mast, ok, all, best, t} (newest marker per player wins). */
+async function readBoard() {
+  const rows = new Map();
+  let cursor;
+  do {
+    const r = await list({ prefix: LB, limit: 1000, cursor });
+    for (const b of r.blobs) {
+      const m = /^skuska\/lb\/([0-9a-f]{40})~(\d+)~(\d+)~(\d+)~(\d+|x)~([A-Za-z0-9_-]+)$/.exec(b.pathname);
+      if (!m) continue;
+      const t = new Date(b.uploadedAt).getTime();
+      const old = rows.get(m[1]);
+      if (old && old.t >= t) continue;
+      rows.set(m[1], { id: m[1], meno: unb64(m[6]), mast: +m[2], ok: +m[3], all: +m[4], best: m[5] === "x" ? null : +m[5], t, path: b.pathname });
     }
-  }
-  throw new Error("leaderboard busy");
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  return [...rows.values()];
 }
-function ranking(board) {
-  return Object.values(board?.players ?? {})
+/** Replaces the player's marker (row = null removes the player from the leaderboard). */
+async function updateBoard(id, row) {
+  const old = (await list({ prefix: `${LB}${id}~`, limit: 100 })).blobs.map((b) => b.pathname);
+  let keep = null;
+  if (row) {
+    keep = `${LB}${id}~${row.mast}~${row.ok}~${row.all}~${row.best ?? "x"}~${b64(row.meno)}`;
+    if (!old.includes(keep)) await put(keep, "1", { access: "private", contentType: "text/plain", addRandomSuffix: false, allowOverwrite: true });
+  }
+  const stale = old.filter((p) => p !== keep);
+  if (stale.length) await del(stale).catch(() => {});
+}
+function ranking(rows) {
+  return rows
     .filter((p) => !offensive(p.meno))
     .sort((a, b) => b.mast - a.mast || b.ok - a.ok || (b.all ? b.ok / b.all : 0) - (a.all ? a.ok / a.all : 0) || a.t - b.t)
     .slice(0, 100)
     .map(({ meno, mast, ok, all, best }) => ({ meno, mast, ok, all, best: best ?? null }));
+}
+/** One-time move of the old shared skuska/rebricek.json into markers. */
+let migrated = false;
+async function migrate() {
+  if (migrated) return;
+  migrated = true;
+  const { data } = await load(BOARD, true);
+  if (!data?.players) return;
+  const have = new Set((await readBoard()).map((r) => r.id));
+  await Promise.all(Object.entries(data.players).filter(([id]) => /^[0-9a-f]{40}$/.test(id) && !have.has(id)).map(([id, r]) => updateBoard(id, r)));
+  await del(BOARD).catch(() => {});
+}
+async function board() {
+  await migrate().catch((e) => console.error("skuska migrate", e?.message));
+  return ranking(await readBoard());
 }
 const fail = (res, status, error) => res.status(status).json({ ok: false, error });
 let cache = null;
@@ -123,14 +155,14 @@ export default async function handler(req, res) {
     if (req.method === "GET") {
       if (req.query?.lb) {
         // live polling (every few seconds): only the leaderboard, briefly cached per function instance
-        if (!cache || Date.now() - cache.t > 1500) cache = { t: Date.now(), rows: ranking((await load(BOARD, true)).data) };
+        if (!cache || Date.now() - cache.t > 1500) cache = { t: Date.now(), rows: await board() };
         return res.status(200).json({ ok: true, rebricek: cache.rows });
       }
       const s = session(req);
-      const [{ data: board }, me] = await Promise.all([load(BOARD, true), s ? load(playerPath(s.id), true) : { data: null }]);
+      const [rows, me] = await Promise.all([board(), s ? load(playerPath(s.id), true) : { data: null }]);
       if (s && !me.data) clearCookie(res);
       const user = s && me.data ? { meno: me.data.meno, hist: me.data.hist ?? {}, best: me.data.best ?? null } : null;
-      return res.status(200).json({ ok: true, user, rebricek: ranking(board) });
+      return res.status(200).json({ ok: true, user, rebricek: rows });
     }
     if (req.method !== "POST") {
       res.setHeader("Allow", "GET, POST");
@@ -163,7 +195,7 @@ export default async function handler(req, res) {
           if (/already exists|precondition|412/i.test(`${e?.name} ${e?.message}`)) return fail(res, 409, "Toto meno už niekto používa.");
           throw e;
         }
-        await updateBoard(id, { meno, ...score(hist), best, t: Date.now() });
+        await updateBoard(id, { meno, ...score(hist), best });
         setCookie(res, id, meno);
         return res.status(200).json({ ok: true, user: { meno, hist, best } });
       }
@@ -175,7 +207,7 @@ export default async function handler(req, res) {
     if (akcia === "postup") {
       const s = session(req);
       if (!s) return fail(res, 401, "Nie si prihlásený.");
-      const { data: rec, etag } = await load(playerPath(s.id), true);
+      const { data: rec } = await load(playerPath(s.id), true);
       if (!rec) {
         clearCookie(res);
         return fail(res, 401, "Účet neexistuje.");
@@ -183,13 +215,10 @@ export default async function handler(req, res) {
       rec.hist = cleanHist(body.hist);
       if (Number.isFinite(body.best)) rec.best = Math.max(rec.best ?? 0, Math.max(0, Math.min(100, Math.round(body.best))));
       rec.zmenene = new Date().toISOString();
-      await save(playerPath(s.id), rec, etag ? { ifMatch: etag } : {}).catch(async (e) => {
-        if (!/precondition|412/i.test(`${e?.name} ${e?.message}`)) throw e;
-        await save(playerPath(s.id), rec); // a parallel save from another tab: last write wins for the player's own file
-      });
-      const board = await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null, t: Date.now() });
+      await save(playerPath(s.id), rec); // the player's own file: last write wins (e.g. two open tabs)
+      await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null });
       cache = null;
-      return res.status(200).json({ ok: true, rebricek: ranking(board) });
+      return res.status(200).json({ ok: true, rebricek: await board() });
     }
     if (akcia === "zmazanie") {
       const s = session(req);
