@@ -38,7 +38,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* header */
-header{background:linear-gradient(160deg,var(--band) 0%,var(--band2) 100%);color:#fff;padding:18px 0 76px}
+header{background:linear-gradient(160deg,var(--band) 0%,var(--band2) 100%);color:#fff;padding:20px 0 60px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font:800 18px/1 "Red Hat Display";color:#fff;flex:none}
@@ -61,10 +61,10 @@ header .sub{color:#b9c4e0;font-size:13px;margin-top:2px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.tabs{width:100%}.tab{flex:1;padding:8px 4px;font-size:13px}}
 
-main{margin-top:-56px;padding-bottom:56px}
+main{margin-top:-40px;padding-bottom:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(18px,4vw,32px)}
-.panel{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.panel h2{font-size:17px;margin-bottom:12px}
+.panel{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,24px);box-shadow:var(--shadow)}
+.panel h2{font-size:17px;margin-bottom:14px}
 .hidden{display:none!important}
 
 /* question */
@@ -171,7 +171,8 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 @media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"a s" "b s"}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}}
 .colB .panel:first-child{margin-top:0}
 .side{display:grid;gap:14px}
-.sbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.err:empty{min-height:0;margin:0 0 6px}
 .sbox h2{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .sbox p.s{margin:0 0 12px;color:var(--mute);font-size:13px}
 .fld{display:grid;gap:4px;margin-bottom:10px;font-size:13px;font-weight:600}
@@ -199,9 +200,10 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .lb .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .lb li:nth-child(1) .pb i{background:linear-gradient(90deg,#f5b301,#ffd84d)}
 .live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 "Red Hat Text";color:var(--bad);letter-spacing:.06em}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,17,95,.55)}70%{box-shadow:0 0 0 7px rgba(224,17,95,0)}100%{box-shadow:0 0 0 0 rgba(224,17,95,0)}}.lb li.up{animation:up 1.4s ease}.lb li.chg{animation:chg 1.4s ease}@keyframes up{0%{background:rgba(79,209,139,.45);transform:translateY(8px)}100%{background:transparent;transform:none}}@keyframes chg{0%{background:rgba(255,179,71,.35)}100%{background:transparent}}.lb li.you.up,.lb li.you.chg{animation-name:chg}
-.lbempty{color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
+.lb li.lbempty{display:block;color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
-footer{color:var(--mute);font-size:12px;text-align:center;padding:0 16px 32px}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
+@media(max-width:600px){.keys{display:none}.row{gap:8px 12px}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--band);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:transform .25s;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
 </style>
@@ -291,7 +293,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:0 16px 32px}
       <label class="sw"><input type="checkbox" id="oSmart" checked> Častejšie dávať otázky, ktoré ešte nevieš</label>
       <label class="sw"><input type="checkbox" id="oOnlyWrong"> Precvičovať len otázky, ktoré mám zle</label>
     </div>
-    <div class="row"><span style="color:var(--mute)">Klávesy: <kbd>A</kbd>–<kbd>H</kbd> alebo <kbd>1</kbd>–<kbd>8</kbd> výber · <kbd>Enter</kbd> potvrdiť / ďalej · <kbd>S</kbd> preskočiť</span><button class="link" id="reset" style="margin-left:auto">Vynulovať môj postup</button></div>
+    <div class="row"><span class="keys" style="color:var(--mute)">Klávesy: <kbd>A</kbd>–<kbd>H</kbd> alebo <kbd>1</kbd>–<kbd>8</kbd> výber · <kbd>Enter</kbd> potvrdiť / ďalej · <kbd>S</kbd> preskočiť</span><button class="link" id="reset" style="margin-left:auto">Vynulovať môj postup</button></div>
   </section>
 </div>
   <aside class="side" id="side" aria-label="Rebríček">
