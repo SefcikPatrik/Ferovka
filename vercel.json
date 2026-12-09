@@ -57,6 +57,16 @@
       "source": "/reports/skoda-octavia-combi-analyza.html",
       "destination": "/reports/skoda-octavia-analyza.html",
       "permanent": true
+    },
+    {
+      "source": "/ucenie-565fd1b869ce/",
+      "destination": "/skuskovy-test/",
+      "permanent": true
+    },
+    {
+      "source": "/ucenie-565fd1b869ce",
+      "destination": "/skuskovy-test/",
+      "permanent": true
     }
   ],
   "functions": {
