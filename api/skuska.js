@@ -28,6 +28,7 @@ const BOARD = "skuska/rebricek.json";
 const MAIL_ON = () => Boolean(process.env.RESEND_API_KEY);
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const CODE_TTL = 15 * 60 * 1000;
+const REG_PER_IP = Number(process.env.SKUSKA_REG_PER_IP || 1); // registrations per IP address per 24 h
 // offensive names: cannot be registered and are hidden from the leaderboard (checked without diacritics / leetspeak)
 const BLOCK = /n[i!y]+g+[ae3]*r|n[ie]gg|negr(?!on)|kurv|p[i!]c[ou]|p[i!]ca(?!ss)|kokot|j[e3]b[ae]|buz[e3]r|hitl[e3]r|nazi(?!m)|f+u+c+k|sh[i!]t|cunt|whore|retard|d[e3]b[i!]l|mrd(?!en|an)|chuj|pussy|kkt/;
 const fold = (n) => normName(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -169,6 +170,18 @@ const left = (n) => (n <= 0 ? "Pošli si nový kód." : n === 1 ? "Zostáva 1 po
 const mask = (e) => e.replace(/^(.).*?(.?)@/, (_, a, b) => `${a}***${b}@`);
 const ipOf = (req) => String(req.headers["x-forwarded-for"] ?? req.headers["x-real-ip"] ?? "").split(",")[0].trim() || "?";
 
+/** Rate limit: {over, record()} – record() is called only when the action really happened. */
+async function limiter(kind, key, max, windowMs) {
+  const h = crypto.createHash("sha256").update(`${kind}|${key}|${secret().slice(0, 12)}`).digest("hex").slice(0, 32);
+  const prefix = `skuska/limit/${kind}/${h}/`;
+  const now = Date.now();
+  const { blobs } = await list({ prefix, limit: 500 });
+  const recent = blobs.filter((b) => now - Number(b.pathname.slice(prefix.length)) < windowMs);
+  return {
+    over: recent.length >= max,
+    record: () => put(prefix + Date.now(), "1", { access: "private", contentType: "text/plain", addRandomSuffix: false, allowOverwrite: true }),
+  };
+}
 /** true = over the limit (max actions per window) for this kind+key; otherwise records the action. */
 async function limited(kind, key, max, windowMs) {
   const h = crypto.createHash("sha256").update(`${kind}|${key}|${secret().slice(0, 12)}`).digest("hex").slice(0, 32);
@@ -245,7 +258,9 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, user: view(rec) });
       }
       if (rec) return fail(res, 409, "Toto meno už niekto používa. Vyber si iné alebo sa prihlás.");
-      if (await limited("reg", ipOf(req), 25, 3600e3)) return fail(res, 429, "Príliš veľa registrácií z tejto siete. Skús to o hodinu.");
+      if (body.web) return fail(res, 400, "Registrácia sa nepodarila."); // honeypot field, only bots fill it in
+      const regLimit = await limiter("reg1", ipOf(req), REG_PER_IP, 24 * 3600e3);
+      if (regLimit.over) return fail(res, 429, "Z tejto siete (IP adresy) sa dnes už niekto zaregistroval. Skús to zajtra alebo cez mobilné dáta.");
       const hist = cleanHist(body.hist);
       const best = Number.isFinite(body.best) ? Math.max(0, Math.min(100, Math.round(body.best))) : null;
       if (MAIL_ON()) {
@@ -258,6 +273,7 @@ export default async function handler(req, res) {
         const code = newCode();
         await save(pendingPath(id), { meno, email, heslo: await hashPassword(heslo), kod: codeHash(id, code), exp: Date.now() + CODE_TTL, pokusy: 0, hist, best });
         await sendCode(email, meno, code);
+        await regLimit.record();
         return res.status(200).json({ ok: true, overenie: true, meno, email: mask(email) });
       }
       const record = { meno, heslo: await hashPassword(heslo), vytvorene: new Date().toISOString(), hist, best };
@@ -267,6 +283,7 @@ export default async function handler(req, res) {
         if (/already exists|precondition|412/i.test(`${e?.name} ${e?.message}`)) return fail(res, 409, "Toto meno už niekto používa.");
         throw e;
       }
+      await regLimit.record();
       await updateBoard(id, { meno, ...score(hist), best });
       cache = null;
       setCookie(res, id, meno);
@@ -358,6 +375,28 @@ export default async function handler(req, res) {
       cache = null;
       return res.status(200).json({ ok: true, rebricek: await board() });
     }
+    if (akcia === "admin-zmazat") {
+      // removes players by name (spam / bots): POST {akcia, kluc: SKUSKA_ADMIN, mena: ["…"]}
+      const key = process.env.SKUSKA_ADMIN;
+      const got = Buffer.from(String(body.kluc ?? "")), exp = Buffer.from(String(key ?? ""));
+      if (!key || key.length < 24 || got.length !== exp.length || !crypto.timingSafeEqual(got, exp)) return fail(res, 403, "Zakázané.");
+      const out = [];
+      for (const meno of [].concat(body.mena ?? []).slice(0, 200)) {
+        const id = playerId(meno);
+        const { data: rec } = await load(playerPath(id), true);
+        if (rec) await del(playerPath(id)).catch(() => {});
+        if (rec?.email) await del(emailPath(rec.email)).catch(() => {});
+        await del(pendingPath(id)).catch(() => {});
+        for (const prefix of ["skuska/lb/", "skuska/lb2/"]) {
+          const stale = (await list({ prefix: `${prefix}${id}~`, limit: 100 })).blobs.map((b) => b.pathname);
+          if (stale.length) await del(stale).catch(() => {});
+        }
+        out.push({ meno, ucet: Boolean(rec) });
+      }
+      cache = null;
+      return res.status(200).json({ ok: true, zmazane: out });
+    }
+
     if (akcia === "zmazanie") {
       const s = session(req);
       if (!s) return fail(res, 401, "Nie si prihlásený.");

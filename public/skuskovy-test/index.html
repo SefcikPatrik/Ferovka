@@ -302,6 +302,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:0 16px 32px}
         <label class="fld">Meno v rebríčku<input id="aName" name="username" autocomplete="username" maxlength="24" required placeholder="napr. Patrik S."></label>
         <label class="fld hidden" id="aMailF">E-mail <span style="font-weight:400;color:var(--mute)">(len pri registrácii)</span><input id="aMail" type="email" autocomplete="email" maxlength="200" placeholder="meno@stuba.sk"></label>
         <label class="fld">Heslo<input id="aPass" name="password" type="password" autocomplete="current-password" maxlength="200" required placeholder="aspoň 4 znaky"></label>
+        <label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Web<input id="aWeb" name="web" tabindex="-1" autocomplete="off"></label>
         <div class="err" id="aErr" role="alert"></div>
         <div class="btns"><button class="btn" type="submit" data-act="registracia" id="aReg">Registrovať</button><button class="btn sec" type="submit" data-act="prihlasenie" id="aLog">Prihlásiť</button></div>
       </form>
@@ -622,7 +623,7 @@ const acct=(()=>{
     if(akcia==='registracia'&&mailOn&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('aErr').textContent='Zadaj platný e-mail – pošleme naň overovací kód.';return}
     $('aReg').disabled=$('aLog').disabled=true;
     try{
-      const j=await call({akcia,meno,heslo,email,hist:H,best:store.get('best',null)});
+      const j=await call({akcia,meno,heslo,email,web:($('aWeb')||{}).value||'',hist:H,best:store.get('best',null)});
       if(j.overenie){formHTML=formHTML||$('acct').innerHTML;return showCode(j.meno,j.email)}
       setUser(j.user);toast(akcia==='registracia'?`Vitaj, ${j.user.meno}! Si v rebríčku.`:`Ahoj, ${j.user.meno}!`);
       renderAcct();await sync();
