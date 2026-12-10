@@ -13,7 +13,7 @@
 //   POST /api/skuska { akcia: "zmazanie", heslo }       (logged in; deletes the player and their leaderboard row)
 // Private Vercel Blob store (same as the OverAuto accounts, separate prefix):
 //   skuska/hraci/<sha256(name)>.json  – name, scrypt hash of the password, progress per question, best exam
-//   skuska/lb/<id>~<mast>~<ok>~<all>~<best>~<base64url name>  – one empty marker per player; the whole leaderboard
+//   skuska/lb/<id>~<correct>~<ok>~<all>~<best>~k<rounds>~<base64url name>  – one empty marker per player; the whole leaderboard
 //                                     is read with a single list() call (no shared file → no write conflicts)
 // Session: own cookie "sk_session" (HMAC with AUTH_SECRET in a separate "skuska|" domain), unrelated to OverAuto login.
 import crypto from "node:crypto";
@@ -91,10 +91,12 @@ function cleanHist(h) {
   }
   return out;
 }
+const TOTAL_Q = 246; // questions in the test; answering all of them correctly finishes a round
+// mast = questions answered correctly at least once (shown as "x / 246")
 function score(hist) {
   let mast = 0, ok = 0, all = 0;
   for (const v of Object.values(hist)) {
-    if (v.last === 1 && v.s >= 2) mast++;
+    if (v.ok > 0) mast++;
     ok += v.ok;
     all += v.ok + v.bad;
   }
@@ -105,19 +107,20 @@ const LBP = () => (MAIL_ON() ? "skuska/lb2/" : "skuska/lb/");
 const b64 = (s) => Buffer.from(s, "utf8").toString("base64url");
 const unb64 = (s) => Buffer.from(s, "base64url").toString("utf8");
 
-/** All leaderboard markers → rows {id, meno, mast, ok, all, best, t} (newest marker per player wins). */
+/** All leaderboard markers → rows {id, meno, mast, ok, all, best, kola, t} (newest marker per player wins).
+ *  Markers without the "k<rounds>" part are from before mast meant "answered correctly"; board() rewrites them. */
 async function readBoard() {
   const rows = new Map();
   let cursor;
   do {
     const r = await list({ prefix: LBP(), limit: 1000, cursor });
     for (const b of r.blobs) {
-      const m = /^skuska\/lb2?\/([0-9a-f]{40})~(\d+)~(\d+)~(\d+)~(\d+|x)~([A-Za-z0-9_-]+)$/.exec(b.pathname);
+      const m = /^skuska\/lb2?\/([0-9a-f]{40})~(\d+)~(\d+)~(\d+)~(\d+|x)~(?:k(\d+)~)?([A-Za-z0-9_-]+)$/.exec(b.pathname);
       if (!m) continue;
       const t = new Date(b.uploadedAt).getTime();
       const old = rows.get(m[1]);
       if (old && old.t >= t) continue;
-      rows.set(m[1], { id: m[1], meno: unb64(m[6]), mast: +m[2], ok: +m[3], all: +m[4], best: m[5] === "x" ? null : +m[5], t, path: b.pathname });
+      rows.set(m[1], { id: m[1], meno: unb64(m[7]), mast: +m[2], ok: +m[3], all: +m[4], best: m[5] === "x" ? null : +m[5], kola: m[6] == null ? null : +m[6], t, path: b.pathname });
     }
     cursor = r.hasMore ? r.cursor : undefined;
   } while (cursor);
@@ -129,7 +132,7 @@ async function updateBoard(id, row) {
   const old = (await list({ prefix: `${LB}${id}~`, limit: 100 })).blobs.map((b) => b.pathname);
   let keep = null;
   if (row) {
-    keep = `${LB}${id}~${row.mast}~${row.ok}~${row.all}~${row.best ?? "x"}~${b64(row.meno)}`;
+    keep = `${LB}${id}~${row.mast}~${row.ok}~${row.all}~${row.best ?? "x"}~k${row.kola ?? 0}~${b64(row.meno)}`;
     if (!old.includes(keep)) await put(keep, "1", { access: "private", contentType: "text/plain", addRandomSuffix: false, allowOverwrite: true });
   }
   const stale = old.filter((p) => p !== keep);
@@ -140,7 +143,7 @@ function ranking(rows) {
     .filter((p) => !offensive(p.meno))
     .sort((a, b) => b.mast - a.mast || b.ok - a.ok || (b.all ? b.ok / b.all : 0) - (a.all ? a.ok / a.all : 0) || a.t - b.t)
     .slice(0, 100)
-    .map(({ meno, mast, ok, all, best }) => ({ meno, mast, ok, all, best: best ?? null }));
+    .map(({ meno, mast, ok, all, best, kola }) => ({ meno, mast, ok, all, best: best ?? null, kola: kola ?? 0 }));
 }
 /** One-time move of the old shared skuska/rebricek.json into markers. */
 let migrated = false;
@@ -155,8 +158,19 @@ async function migrate() {
 }
 async function board() {
   await migrate().catch((e) => console.error("skuska migrate", e?.message));
-  return ranking(await readBoard());
+  let rows = await readBoard();
+  const old = rows.filter((r) => r.kola == null);
+  if (old.length) {
+    // one-time rewrite of old-format markers from the players' files
+    await Promise.all(old.map(async (r) => {
+      const { data: rec } = await load(playerPath(r.id), true);
+      await updateBoard(r.id, rec && onBoard(rec) ? row(rec) : null);
+    })).catch((e) => console.error("skuska rewrite", e?.message));
+    rows = await readBoard();
+  }
+  return ranking(rows.filter((r) => r.kola != null));
 }
+const row = (rec) => ({ meno: rec.meno, ...score(rec.hist ?? {}), best: rec.best ?? null, kola: rec.kola ?? 0 });
 const normEmail = (e) => String(e ?? "").trim().toLowerCase();
 const emailPath = (e) => `skuska/emaily/${crypto.createHash("sha256").update(normEmail(e)).digest("hex").slice(0, 40)}.json`;
 const pendingPath = (id) => `skuska/cakajuce/${id}.json`;
@@ -213,7 +227,7 @@ async function sendCode(email, meno, code) {
 }
 const fail = (res, status, error) => res.status(status).json({ ok: false, error });
 let cache = null;
-const view = (r) => ({ meno: r.meno, hist: r.hist ?? {}, best: r.best ?? null, overene: Boolean(r.overene) || !MAIL_ON(), email: r.email ? mask(r.email) : null });
+const view = (r) => ({ meno: r.meno, hist: r.hist ?? {}, best: r.best ?? null, kola: r.kola ?? 0, overene: Boolean(r.overene) || !MAIL_ON(), email: r.email ? mask(r.email) : null });
 const onBoard = (r) => !MAIL_ON() || Boolean(r.overene);
 
 export default async function handler(req, res) {
@@ -284,7 +298,7 @@ export default async function handler(req, res) {
         throw e;
       }
       await regLimit.record();
-      await updateBoard(id, { meno, ...score(hist), best });
+      await updateBoard(id, row(record));
       cache = null;
       setCookie(res, id, meno);
       return res.status(200).json({ ok: true, user: view(record) });
@@ -315,7 +329,7 @@ export default async function handler(req, res) {
       await save(playerPath(id), record, { allowOverwrite: false });
       await save(emailPath(pend.email), { id });
       await del(pendingPath(id)).catch(() => {});
-      await updateBoard(id, { meno: record.meno, ...score(record.hist), best: record.best });
+      await updateBoard(id, row(record));
       cache = null;
       setCookie(res, id, record.meno);
       return res.status(200).json({ ok: true, user: view(record) });
@@ -354,7 +368,7 @@ export default async function handler(req, res) {
       delete rec.cakajuci;
       await save(playerPath(s.id), rec);
       await save(emailPath(rec.email), { id: s.id });
-      await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null });
+      await updateBoard(s.id, row(rec));
       cache = null;
       return res.status(200).json({ ok: true, user: view(rec) });
     }
@@ -368,12 +382,19 @@ export default async function handler(req, res) {
         return fail(res, 401, "Účet neexistuje.");
       }
       rec.hist = cleanHist(body.hist);
+      let kolo = false;
+      if (body.kolo && score(rec.hist).mast >= TOTAL_Q) {
+        // every question answered correctly: count the round and start again from zero
+        rec.kola = (rec.kola ?? 0) + 1;
+        rec.hist = {};
+        kolo = true;
+      }
       if (Number.isFinite(body.best)) rec.best = Math.max(rec.best ?? 0, Math.max(0, Math.min(100, Math.round(body.best))));
       rec.zmenene = new Date().toISOString();
       await save(playerPath(s.id), rec); // the player's own file: last write wins (e.g. two open tabs)
-      if (onBoard(rec)) await updateBoard(s.id, { meno: rec.meno, ...score(rec.hist), best: rec.best ?? null });
+      if (onBoard(rec)) await updateBoard(s.id, row(rec));
       cache = null;
-      return res.status(200).json({ ok: true, rebricek: await board() });
+      return res.status(200).json({ ok: true, kolo, kola: rec.kola ?? 0, rebricek: await board() });
     }
     if (akcia === "admin-zmazat") {
       // removes players by name (spam / bots): POST {akcia, kluc: SKUSKA_ADMIN, mena: ["…"]}

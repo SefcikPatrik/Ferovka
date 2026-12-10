@@ -200,6 +200,16 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .lb .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .lb li:nth-child(1) .pb i{background:linear-gradient(90deg,#f5b301,#ffd84d)}
 .live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 "Red Hat Text";color:var(--bad);letter-spacing:.06em}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,17,95,.55)}70%{box-shadow:0 0 0 7px rgba(224,17,95,0)}100%{box-shadow:0 0 0 0 rgba(224,17,95,0)}}.lb li.up{animation:up 1.4s ease}.lb li.chg{animation:chg 1.4s ease}@keyframes up{0%{background:rgba(79,209,139,.45);transform:translateY(8px)}100%{background:transparent;transform:none}}@keyframes chg{0%{background:rgba(255,179,71,.35)}100%{background:transparent}}.lb li.you.up,.lb li.you.chg{animation-name:chg}
+.kola{margin-left:5px;font-size:12px;white-space:nowrap}
+.sync>span:last-child{white-space:nowrap}
+.fin{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(5,12,30,.6);backdrop-filter:blur(3px);animation:finIn .3s ease}
+.fin>div{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:30px 26px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:finPop .45s cubic-bezier(.2,1.4,.4,1)}
+.fin .big{font-size:60px;line-height:1}
+.fin h2{font:800 30px/1.15 "Red Hat Display";margin:10px 0 6px}
+.fin p{margin:0 0 12px;color:var(--mute)}
+.fin blockquote{margin:16px 0 20px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font:italic 700 18px/1.35 "Red Hat Display";color:var(--ink)}
+.fin .btn{width:100%;min-height:46px}
+@keyframes finIn{from{opacity:0}}@keyframes finPop{from{transform:scale(.7);opacity:0}}
 .lb li.lbempty{display:block;color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
@@ -299,7 +309,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
   <aside class="side" id="side" aria-label="Rebríček">
     <div class="sbox" id="acct">
       <h2>🏆 Súťaž so spolužiakmi</h2>
-      <p class="s">Zaregistruj sa a tvoje zvládnuté otázky sa započítajú do rebríčka. Postup sa ti uloží aj na iné zariadenie.</p>
+      <p class="s">Zaregistruj sa a otázky, na ktoré odpovieš správne, sa započítajú do rebríčka. Postup sa ti uloží aj na iné zariadenie.</p>
       <form id="authForm" autocomplete="on" novalidate>
         <label class="fld">Meno v rebríčku<input id="aName" name="username" autocomplete="username" maxlength="24" required placeholder="napr. Patrik S."></label>
         <label class="fld hidden" id="aMailF">E-mail <span style="font-weight:400;color:var(--mute)">(len pri registrácii)</span><input id="aMail" type="email" autocomplete="email" maxlength="200" placeholder="meno@stuba.sk"></label>
@@ -311,7 +321,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
     </div>
     <div class="sbox">
       <h2>Rebríček <span class="live"><i class="live-dot"></i>LIVE</span></h2>
-      <p class="s">Poradie podľa počtu zvládnutých otázok (2× správne po sebe), potom podľa správnych odpovedí.</p>
+      <p class="s">Koľko otázok z 246 už každý zodpovedal správne. Kto prejde všetky, dostane 🏆 a ide odznova od nuly.</p>
       <ol class="lb" id="lb"><li class="lbempty">Načítavam…</li></ol>
       <button class="link lbmore hidden" id="lbMore">Zobraziť všetkých</button>
     </div>
@@ -369,7 +379,7 @@ function lecUI(){
 function record(q,right){
   const h=H[q.id]||{ok:0,bad:0,s:0,last:null};
   if(right){h.ok++;h.s++;h.last=1}else{h.bad++;h.s=0;h.last=0}
-  H[q.id]=h;store.set('hist',H);acct.dirty();
+  H[q.id]=h;store.set('hist',H);acct.dirty();checkDone();
 }
 
 /* ---------- LEARN ---------- */
@@ -562,7 +572,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- account + leaderboard ---------- */
 const acct=(()=>{
   const API='/api/skuska/';
-  let user=null,board=[],timer=null,best=null,showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
+  let user=null,board=[],timer=null,best=null,kola=store.get('kola',0),showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
   const colors=['#e0115f','#0b5fd9','#0f7a3e','#a15c00','#7b2fd0','#c2410c','#0e7490','#b3122e'];
   const color=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]};
   const call=async(body)=>{
@@ -584,7 +594,7 @@ const acct=(()=>{
     const medal=['🥇','🥈','🥉'];
     lb.innerHTML=idx.map(i=>{const r=board[i],you=i===me,acc=r.all?Math.round(r.ok/r.all*100):0;
       const key=r.meno.toLowerCase(),up=prev[key]!=null&&prev[key]>i,chg=prev[key]!=null&&(prev[key]!==i||prevPts[key]!==r.mast+'/'+r.ok);
-      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${esc(r.meno)}">${esc(r.meno)}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
+      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${esc(r.meno)}${r.kola?`<span class="kola">🏆${r.kola>1?'×'+r.kola:''}</span>`:''}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
     prev={};prevPts={};board.forEach((r,i)=>{prev[r.meno.toLowerCase()]=i;prevPts[r.meno.toLowerCase()]=r.mast+'/'+r.ok});
     $('lbMore').classList.toggle('hidden',board.length<=15);
     $('lbMore').textContent=showAll?'Zobraziť menej':`Zobraziť všetkých (${board.length})`;
@@ -592,9 +602,9 @@ const acct=(()=>{
   function renderAcct(){
     const box=$('acct');
     if(!user)return;
-    const me=myRow(),c={mast:0,ok:0,all:0};Object.values(H).forEach(h=>{if(h.last===1&&h.s>=2)c.mast++;c.ok+=h.ok;c.all+=h.ok+h.bad});
-    box.innerHTML=`<div class="me"><div class="av" style="background:${color(user.meno)}">${esc(user.meno.trim()[0]||'?')}</div><div><b>${esc(user.meno)}</b><small>${me>=0?`${me+1}. miesto z ${board.length}`:'v rebríčku'}</small></div></div>
-      <div class="myrank"><div><b>${c.mast}</b><span>zvládnuté</span></div><div><b>${c.all?Math.round(c.ok/c.all*100)+'%':'–'}</b><span>úspešnosť</span></div><div><b>${best!=null?best+'%':'–'}</b><span>najl. skúška</span></div></div>
+    const me=myRow(),c={mast:0,ok:0,all:0};Object.values(H).forEach(h=>{if(h.ok>0)c.mast++;c.ok+=h.ok;c.all+=h.ok+h.bad});
+    box.innerHTML=`<div class="me"><div class="av" style="background:${color(user.meno)}">${esc(user.meno.trim()[0]||'?')}</div><div><b>${esc(user.meno)}</b><small>${me>=0?`${me+1}. miesto z ${board.length}`:'v rebríčku'}${kola?` · 🏆 ${kola}× prejdené`:''}</small></div></div>
+      <div class="myrank"><div><b>${c.mast}<small style="font-size:12px;color:var(--mute)">/${total}</small></b><span>správne</span></div><div><b>${c.all?Math.round(c.ok/c.all*100)+'%':'–'}</b><span>úspešnosť</span></div><div><b>${best!=null?best+'%':'–'}</b><span>najl. skúška</span></div></div>
       <div class="sync"><span id="syncSt">${lastSync?'Uložené '+lastSync:'Postup sa ukladá automaticky'}</span><span><button class="link" id="aDel">Zmazať účet</button> · <button class="link" id="aOut">Odhlásiť</button></span></div><div id="delBox"></div>`;
     if(mailOn&&!user.overene)box.insertAdjacentHTML('afterbegin',`<div class="note" style="margin:0 0 14px" id="verBox"><b>Over svoj e-mail</b>, inak ťa rebríček nezobrazí.<label class="fld" style="margin-top:8px">E-mail<input id="vMail" type="email" autocomplete="email" maxlength="200" placeholder="meno@stuba.sk"></label><div class="err" id="vErr" role="alert"></div><button class="btn" id="vSend" style="width:100%;min-height:40px">Poslať overovací kód</button></div>`);
   }
@@ -609,7 +619,7 @@ const acct=(()=>{
     finally{busy=false}
   }
   function setUser(u){
-    user=u;best=u.best??null;
+    user=u;best=u.best??null;kola=Math.max(u.kola??0,0);store.set('kola',kola);
     const server=u.hist||{};
     // the account's progress wins; local progress is kept only when the account has none yet
     if(Object.keys(server).length)H=server;
@@ -682,21 +692,47 @@ const acct=(()=>{
     else if(t.id==='lbMore'){showAll=!showAll;renderBoard()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync()}else refresh()});
   setInterval(()=>{if(!document.hidden&&!busy)refresh()},5000);
-  function applyMail(){const f=$('aMailF');if(f)f.classList.toggle('hidden',!mailOn);const p=document.querySelector('#acct p.s');if(p&&mailOn&&$('authForm'))p.textContent='Zaregistruj sa (meno, e-mail a heslo) a tvoje zvládnuté otázky sa započítajú do rebríčka. E-mail overíme kódom.'}
+  function applyMail(){const f=$('aMailF');if(f)f.classList.toggle('hidden',!mailOn);const p=document.querySelector('#acct p.s');if(p&&mailOn&&$('authForm'))p.textContent='Zaregistruj sa (meno, e-mail a heslo) a otázky, na ktoré odpovieš správne, sa započítajú do rebríčka. E-mail overíme kódom.'}
   return{
     async init(){
       try{const j=await call();mailOn=!!j.mail;applyMail();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
       catch(e){online=false;renderBoard()}
     },
+    // all questions answered correctly: count the round on the server (it resets the progress there)
+    async finish(){
+      clearTimeout(timer);timer=null;
+      if(!user){kola++;store.set('kola',kola);return true}
+      for(let i=0;busy&&i<50;i++)await new Promise(r=>setTimeout(r,200));
+      busy=true;
+      try{const j=await call({akcia:'postup',hist:H,best,kolo:true});kola=j.kola??kola+1;store.set('kola',kola);user.kola=kola;board=j.rebricek||board;return true}
+      catch(e){toast(e.message);return false}
+      finally{busy=false}
+    },
+    after(){renderBoard();if(user)renderAcct()},
     dirty(){if(user){clearTimeout(timer);timer=setTimeout(sync,700)}},
     best(p){best=Math.max(best??0,p);store.set('best',best);if(user){sync()}}
   };
 })();
 
+let finishing=false;
+const allDone=()=>Q.every(q=>H[q.id]&&H[q.id].ok>0);
+function checkDone(){if(finishing||!allDone())return;finishing=true;setTimeout(celebrate,900)}
+function celebrate(){
+  const d=document.createElement('div');d.className='fin';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div><div class="big">🏆</div><h2>Dokázal si to!</h2><p>Na všetkých ${Q.length} otázok si už odpovedal správne.</p><blockquote>„Prví sa stanú poslednými a poslední prvými.“</blockquote><p>Postup sa vynuluje a ideš odznova od nuly. Trofej ti v rebríčku zostane.</p><button class="btn" id="finGo">Ideme odznova</button></div>`;
+  document.body.appendChild(d);$('finGo').focus();
+  $('finGo').onclick=async()=>{
+    const b=$('finGo');b.disabled=true;b.textContent='Ukladám…';
+    if(!await acct.finish()){b.disabled=false;b.textContent='Skúsiť znova';return}
+    H={};st={ok:0,all:0,streak:0};retry=[];recent=[];store.set('hist',H);
+    d.remove();finishing=false;kpis();lecUI();acct.after();if(mode==='learn')next();toast('Nové kolo – od nuly!');
+  };
+}
+
 /* ---------- init ---------- */
 const th=store.get('theme',null);if(th)document.documentElement.dataset.theme=th;
 $('bLec').innerHTML='<option value="*">všetky prednášky</option>'+lecs.map(l=>`<option value="${esc(l)}">${esc(lecName(l))}</option>`).join('');
-lecUI();kpis();next();acct.init();
+lecUI();kpis();next();acct.init().then(checkDone);
 const h=location.hash.slice(1);if(['learn','exam','browse'].includes(h))setMode(h);
 })();
 </script>
