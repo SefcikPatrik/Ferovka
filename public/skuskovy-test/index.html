@@ -202,6 +202,8 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 "Red Hat Text";color:var(--bad);letter-spacing:.06em}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,17,95,.55)}70%{box-shadow:0 0 0 7px rgba(224,17,95,0)}100%{box-shadow:0 0 0 0 rgba(224,17,95,0)}}.lb li.up{animation:up 1.4s ease}.lb li.chg{animation:chg 1.4s ease}@keyframes up{0%{background:rgba(79,209,139,.45);transform:translateY(8px)}100%{background:transparent;transform:none}}@keyframes chg{0%{background:rgba(255,179,71,.35)}100%{background:transparent}}.lb li.you.up,.lb li.you.chg{animation-name:chg}
 .kola{margin-left:5px;font-size:12px;white-space:nowrap}
 .sync>span:last-child{white-space:nowrap}
+.lb .on{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px;animation:onp 1.8s infinite}@keyframes onp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.lblive{font-size:12px;font-weight:600;color:#16a34a;margin:-4px 0 6px}.lblive:empty{display:none}.lblive::before{content:;display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
 .fin{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(5,12,30,.6);backdrop-filter:blur(3px);animation:finIn .3s ease}
 .fin>div{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:30px 26px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:finPop .45s cubic-bezier(.2,1.4,.4,1)}
 .fin .big{font-size:60px;line-height:1}
@@ -321,7 +323,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
     </div>
     <div class="sbox">
       <h2>Rebríček <span class="live"><i class="live-dot"></i>LIVE</span></h2>
-      <p class="s">Koľko otázok z 246 už každý zodpovedal správne. Kto prejde všetky, dostane 🏆 a ide odznova od nuly.</p>
+      <p class="s">Koľko otázok z 246 už každý zodpovedal správne. Kto prejde všetky, dostane 🏆 a ide odznova od nuly. Zelená bodka = práve hrá.</p>
+      <div class="lblive" id="lbLive"></div>
       <ol class="lb" id="lb"><li class="lbempty">Načítavam…</li></ol>
       <button class="link lbmore hidden" id="lbMore">Zobraziť všetkých</button>
     </div>
@@ -594,8 +597,9 @@ const acct=(()=>{
     const medal=['🥇','🥈','🥉'];
     lb.innerHTML=idx.map(i=>{const r=board[i],you=i===me,acc=r.all?Math.round(r.ok/r.all*100):0;
       const key=r.meno.toLowerCase(),up=prev[key]!=null&&prev[key]>i,chg=prev[key]!=null&&(prev[key]!==i||prevPts[key]!==r.mast+'/'+r.ok);
-      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${esc(r.meno)}${r.kola?`<span class="kola">🏆${r.kola>1?'×'+r.kola:''}</span>`:''}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
+      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${r.live?'Práve hrá · ':''}${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${r.live?'<i class="on" aria-label="práve hrá"></i>':''}${esc(r.meno)}${r.kola?`<span class="kola">🏆${r.kola>1?'×'+r.kola:''}</span>`:''}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
     prev={};prevPts={};board.forEach((r,i)=>{prev[r.meno.toLowerCase()]=i;prevPts[r.meno.toLowerCase()]=r.mast+'/'+r.ok});
+    const n=board.filter(r=>r.live).length,lc=$('lbLive');if(lc)lc.textContent=n?`${n} ${plural(n,'hráč práve hrá','hráči práve hrajú','hráčov práve hrá')}`:'';
     $('lbMore').classList.toggle('hidden',board.length<=15);
     $('lbMore').textContent=showAll?'Zobraziť menej':`Zobraziť všetkých (${board.length})`;
   }

@@ -91,6 +91,7 @@ function cleanHist(h) {
   }
   return out;
 }
+const LIVE_MS = 3 * 60e3;
 const TOTAL_Q = 246; // questions in the test; answering all of them correctly finishes a round
 // mast = questions answered correctly at least once (shown as "x / 246")
 function score(hist) {
@@ -143,7 +144,8 @@ function ranking(rows) {
     .filter((p) => !offensive(p.meno))
     .sort((a, b) => b.mast - a.mast || b.ok - a.ok || (b.all ? b.ok / b.all : 0) - (a.all ? a.ok / a.all : 0) || a.t - b.t)
     .slice(0, 100)
-    .map(({ meno, mast, ok, all, best, kola }) => ({ meno, mast, ok, all, best: best ?? null, kola: kola ?? 0 }));
+    // live = answered a question in the last few minutes (every answer rewrites the player's marker)
+    .map(({ meno, mast, ok, all, best, kola, t }) => ({ meno, mast, ok, all, best: best ?? null, kola: kola ?? 0, live: Date.now() - t < LIVE_MS }));
 }
 /** One-time move of the old shared skuska/rebricek.json into markers. */
 let migrated = false;
