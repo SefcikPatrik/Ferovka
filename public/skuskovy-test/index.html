@@ -212,6 +212,8 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .fin blockquote{margin:16px 0 20px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font:italic 700 18px/1.35 "Red Hat Display";color:var(--ink)}
 .fin .btn{width:100%;min-height:46px}
 @keyframes finIn{from{opacity:0}}@keyframes finPop{from{transform:scale(.7);opacity:0}}
+.seqbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px 0 14px}.seqbar i{display:block;height:100%;background:var(--acc);transition:width .3s}.seqpos{color:var(--ink)}
+.tab{flex:none}@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tab{padding:9px 6px;font-size:13.5px}}
 .lb li.lbempty{display:block;color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
@@ -228,7 +230,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
       <button class="iconbtn" id="theme" title="Prepnúť tmavý / svetlý režim" aria-label="Prepnúť tmavý alebo svetlý režim">◐</button>
     </div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-mode="learn" aria-selected="true">Precvičovanie</button>
+      <button class="tab" role="tab" data-mode="seq" aria-selected="true">Postupne všetky</button>
+      <button class="tab" role="tab" data-mode="learn" aria-selected="false">Precvičovanie</button>
       <button class="tab" role="tab" data-mode="exam" aria-selected="false">Skúška nanečisto</button>
       <button class="tab" role="tab" data-mode="browse" aria-selected="false">Všetky otázky</button>
     </div>
@@ -248,6 +251,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
   <section id="vLearn">
     <div class="card" aria-live="polite">
       <div class="meta"><span class="tag" id="lec">…</span><span id="state"></span><span id="multi" class="multi"></span><span class="qprog" id="qno"></span></div>
+      <div class="seqbar hidden" id="seqBar"><i id="seqFill"></i></div>
       <div id="q">Načítavam…</div>
       <div id="body"></div>
       <div id="verdict"></div>
@@ -352,7 +356,11 @@ let H=store.get('hist',{});            // id -> {ok,bad,s(streak),last(1 ok / 0 
 let st=store.get('stats',{ok:0,all:0,streak:0});
 let active=new Set((store.get('active',null)||lecs).filter(l=>lecs.includes(l)));if(!active.size)active=new Set(lecs);
 const opt={count:store.get('oCount',true),shuffle:store.get('oShuffle',true),smart:store.get('oSmart',true),onlyWrong:store.get('oOnlyWrong',false)};
-let mode='learn';
+let mode='seq';
+let seq=store.get('seq',null);
+const seqNew=()=>{seq={ord:shuffle(Q.map(q=>q.id)),i:0,kolo:(seq&&seq.kolo||0)+1};store.set('seq',seq)};
+let curSeq=false;
+if(!seq||!Array.isArray(seq.ord)||seq.ord.length!==Q.length||!seq.ord.every(id=>Q.some(q=>q.id===id))||!(seq.i>=0))seqNew();
 
 const status=q=>{const h=H[q.id];if(!h)return'new';if(h.last===0)return'wrong';if(h.s>=2)return'mast';return'learning'};
 const pool=()=>Q.filter(q=>active.has(q.l));
@@ -402,10 +410,18 @@ function pick(){
   const x=Math.random()*tot;return list[ws.findIndex(v=>v>=x)];
 }
 function next(){
+  if(mode==='seq'){
+    if(cur&&curSeq&&cur.id===seq.ord[seq.i])seq.i++;
+    if(seq.i>=seq.ord.length){seqNew();toast(`Prešiel si všetkých ${Q.length} otázok! Ideš odznova – ${seq.kolo}. kolo.`)}
+    store.set('seq',seq);
+    cur=Q.find(q=>q.id===seq.ord[seq.i]);curSeq=true;sel=new Set();done=false;
+    order=cur.o?cur.o.map((_,i)=>i):[];if(cur.o&&opt.shuffle)shuffle(order);
+    return render();
+  }
   if(!active.size){cur=null;$('q').textContent='Vyber aspoň jednu prednášku nižšie.';$('body').innerHTML='';$('act').innerHTML='';$('verdict').innerHTML='';$('lec').textContent='–';$('state').innerHTML='';$('multi').textContent='';$('qno').textContent='';return}
   const q=pick();
   if(!q){cur=null;$('q').textContent=opt.onlyWrong?'Nemáš žiadne zle zodpovedané otázky. 🎉':'Žiadne otázky.';$('body').innerHTML='';$('verdict').innerHTML='';$('act').innerHTML=opt.onlyWrong?'<button class="btn" id="offWrong">Precvičovať všetky</button>':'';$('state').innerHTML='';$('multi').textContent='';return}
-  cur=q;recent.push(q.id);if(recent.length>8)recent.shift();
+  cur=q;curSeq=false;recent.push(q.id);if(recent.length>8)recent.shift();
   sel=new Set();done=false;
   order=q.o?q.o.map((_,i)=>i):[];if(q.o&&opt.shuffle)shuffle(order);
   render();
@@ -415,7 +431,8 @@ function stateBadge(q){const s=status(q),h=H[q.id];
 function countText(q){const n=q.a.length;return n===1?'1 správna odpoveď':`${n} ${plural(n,'','správne odpovede','správnych odpovedí')}`}
 function render(){
   const q=cur;
-  $('lec').textContent=lecName(q.l);$('state').innerHTML=stateBadge(q);$('qno').textContent='otázka č. '+q.n+' · r. '+q.r;
+  $('lec').textContent=lecName(q.l);$('state').innerHTML=stateBadge(q);$('qno').innerHTML=(mode==='seq'?`<b class="seqpos">${seq.i+1} / ${seq.ord.length}</b> · `:'')+'otázka č. '+q.n+' · r. '+q.r;
+  const sb=$('seqBar');if(sb){sb.classList.toggle('hidden',mode!=='seq');$('seqFill').style.width=(seq.i/seq.ord.length*100)+'%'}
   $('q').textContent=q.q;$('verdict').innerHTML='';
   if(q.o){
     $('multi').textContent=opt.count?countText(q):(q.a.length>1?'':'');
@@ -436,9 +453,9 @@ function toggle(pos){
   const g=$('go');if(g)g.disabled=!sel.size;
 }
 function grade(right){
-  done=true;st.all++;if(right){st.ok++;st.streak++}else{st.streak=0;retry.push({id:cur.id,at:3})}
+  done=true;st.all++;if(right){st.ok++;st.streak++}else{st.streak=0;if(mode!=='seq')retry.push({id:cur.id,at:3})}
   record(cur,right);kpis();lecUI();
-  const msg=right?(st.streak>=5&&st.streak%5===0?`Správne ✓ <small>${st.streak} v rade!</small>`:'Správne ✓'):'Nesprávne ✗ <small>otázka sa ti o chvíľu vráti</small>';
+  const msg=right?(st.streak>=5&&st.streak%5===0?`Správne ✓ <small>${st.streak} v rade!</small>`:'Správne ✓'):(mode==='seq'?'Nesprávne ✗':'Nesprávne ✗ <small>otázka sa ti o chvíľu vráti</small>');
   $('verdict').innerHTML=`<div class="verdict ${right?'ok':'bad'}">${msg}</div>`+(cur.note?`<div class="note">${esc(cur.note)}</div>`:'');
   $('act').innerHTML='<button class="btn" id="nx">Ďalšia otázka <kbd>Enter</kbd></button>';
   $('state').innerHTML=stateBadge(cur);
@@ -515,9 +532,10 @@ function browse(){
 
 /* ---------- mode switch ---------- */
 function setMode(m){
-  mode=m;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.mode===m));
-  $('vLearn').classList.toggle('hidden',m!=='learn');$('vExam').classList.toggle('hidden',m!=='exam');$('vBrowse').classList.toggle('hidden',m!=='browse');
-  $('setPanel').classList.toggle('hidden',m==='browse');$('lecPanel').classList.toggle('hidden',m==='browse');
+  const was=mode;mode=m;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.mode===m));
+  $('vLearn').classList.toggle('hidden',m!=='learn'&&m!=='seq');$('vExam').classList.toggle('hidden',m!=='exam');$('vBrowse').classList.toggle('hidden',m!=='browse');
+  $('setPanel').classList.toggle('hidden',m==='browse');$('lecPanel').classList.toggle('hidden',m==='browse'||m==='seq');
+  if((m==='seq'||m==='learn')&&was!==m&&(was==='seq'||was==='learn'||!cur))next();
   if(m==='browse')browse();
   if(m==='exam'&&!ex){$('examSetup').classList.remove('hidden');$('examRun').classList.add('hidden');examSetupUI()}
   try{history.replaceState(null,'','#'+m)}catch(e){}
@@ -531,7 +549,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.epos!=null)return examToggle(+t.dataset.epos);
   if(t.dataset.self!=null){ex.qs[ex.i].self=+t.dataset.self;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
   if(t.dataset.n!=null){exN=+t.dataset.n;store.set('examN',exN);return examSetupUI()}
-  if(t.classList.contains('lec')){const l=t.dataset.l;active.has(l)?active.delete(l):active.add(l);store.set('active',[...active]);lecUI();kpis();if(!cur||!active.has(cur.l)||done)next();return}
+  if(t.classList.contains('lec')){const l=t.dataset.l;active.has(l)?active.delete(l):active.add(l);store.set('active',[...active]);lecUI();kpis();if(mode!=='seq'&&(!cur||!active.has(cur.l)||done))next();return}
   switch(t.id){
     case'go':return check();
     case'skip':case'nx':return next();
@@ -559,7 +577,7 @@ document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
   const k=e.key.toLowerCase();
-  if(mode==='learn'&&cur){
+  if((mode==='learn'||mode==='seq')&&cur){
     if(k==='enter'){e.preventDefault();const b=$('nx')||$('go')||$('show');if(b&&!b.disabled)b.click();return}
     if(k==='s'&&!done){e.preventDefault();return next()}
     const i=L.indexOf(k);if(k.length===1&&i>=0)return toggle(i);
@@ -737,7 +755,7 @@ function celebrate(){
 const th=store.get('theme',null);if(th)document.documentElement.dataset.theme=th;
 $('bLec').innerHTML='<option value="*">všetky prednášky</option>'+lecs.map(l=>`<option value="${esc(l)}">${esc(lecName(l))}</option>`).join('');
 lecUI();kpis();next();acct.init().then(checkDone);
-const h=location.hash.slice(1);if(['learn','exam','browse'].includes(h))setMode(h);
+const h=location.hash.slice(1);setMode(['seq','learn','exam','browse'].includes(h)?h:'seq');
 })();
 </script>
 </body>
