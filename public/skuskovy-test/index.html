@@ -214,6 +214,7 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 @keyframes finIn{from{opacity:0}}@keyframes finPop{from{transform:scale(.7);opacity:0}}
 .seqbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px 0 14px}.seqbar i{display:block;height:100%;background:var(--acc);transition:width .3s}.seqpos{color:var(--ink)}
 .tab{flex:none}@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tab{padding:9px 6px;font-size:13.5px}}
+.gate{text-align:center;padding:36px 24px}.gate .gi{font-size:44px;line-height:1;margin-bottom:10px}.gate h2{font:800 22px/1.2 "Red Hat Display";margin:0 0 8px}.gate p{color:var(--mute);margin:0 auto 18px;max-width:440px}
 .lb li.lbempty{display:block;color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
@@ -248,6 +249,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
 
 <main class="wrap"><div class="layout"><div class="colA">
   <!-- LEARN -->
+  <section class="panel gate hidden" id="gate"><div class="gi">🔒</div><h2 id="gateH">Načítavam…</h2><p id="gateP"></p><button class="btn hidden" id="gateGo">Prihlásiť sa / Registrovať</button></section>
   <section id="vLearn">
     <div class="card" aria-live="polite">
       <div class="meta"><span class="tag" id="lec">…</span><span id="state"></span><span id="multi" class="multi"></span><span class="qprog" id="qno"></span></div>
@@ -538,6 +540,7 @@ function setMode(m){
   if((m==='seq'||m==='learn')&&was!==m&&(was==='seq'||was==='learn'||!cur))next();
   if(m==='browse')browse();
   if(m==='exam'&&!ex){$('examSetup').classList.remove('hidden');$('examRun').classList.add('hidden');examSetupUI()}
+  gateUI();
   try{history.replaceState(null,'','#'+m)}catch(e){}
 }
 
@@ -560,6 +563,7 @@ document.addEventListener('click',e=>{
     case'allOn':active=new Set(lecs);store.set('active',[...active]);lecUI();kpis();return next();
     case'allOff':active=new Set();store.set('active',[]);lecUI();kpis();return next();
     case'reset':if(t.dataset.armed){H={};st={ok:0,all:0,streak:0};retry=[];store.set('hist',H);acct.dirty();kpis();lecUI();if(cur)render();t.textContent='Vynulovať môj postup';delete t.dataset.armed;toast('Postup vynulovaný')}else{t.dataset.armed=1;t.textContent='Naozaj vynulovať? Klikni znova';setTimeout(()=>{if(t.dataset.armed){delete t.dataset.armed;t.textContent='Vynulovať môj postup'}},4000)}return;
+    case'gateGo':{const n=$('aName');if(n){n.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>n.focus({preventScroll:true}),300)}return}
     case'theme':{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';store.set('theme',r.dataset.theme);return}
     case'examStart':case'examAgain':return examStart();
     case'examWrong':$('oOnlyWrong').checked=true;opt.onlyWrong=true;store.set('oOnlyWrong',true);setMode('learn');return next();
@@ -574,7 +578,7 @@ document.addEventListener('click',e=>{
 $('bSearch').addEventListener('input',browse);$('bLec').addEventListener('change',browse);$('bFilter').addEventListener('change',browse);
 $('bHide').addEventListener('change',()=>$('blist').classList.toggle('hideans',$('bHide').checked));
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey||gated)return;
   if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
   const k=e.key.toLowerCase();
   if((mode==='learn'||mode==='seq')&&cur){
@@ -593,7 +597,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- account + leaderboard ---------- */
 const acct=(()=>{
   const API='/api/skuska/';
-  let user=null,board=[],timer=null,best=null,kola=store.get('kola',0),showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
+  let loaded=false,user=null,board=[],timer=null,best=null,kola=store.get('kola',0),showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
   const colors=['#e0115f','#0b5fd9','#0f7a3e','#a15c00','#7b2fd0','#c2410c','#0e7490','#b3122e'];
   const color=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]};
   const call=async(body)=>{
@@ -646,7 +650,7 @@ const acct=(()=>{
     // the account's progress wins; local progress is kept only when the account has none yet
     if(Object.keys(server).length)H=server;
     store.set('hist',H);store.set('who',u.meno);
-    kpis();lecUI();if(cur&&!done)render();
+    kpis();lecUI();if(cur&&!done)render();gateUI();
   }
   async function auth(akcia){
     const meno=$('aName').value.trim(),heslo=$('aPass').value;
@@ -719,7 +723,10 @@ const acct=(()=>{
     async init(){
       try{const j=await call();mailOn=!!j.mail;applyMail();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
       catch(e){online=false;renderBoard()}
+      loaded=true;gateUI();
     },
+    user:()=>user,
+    loaded:()=>loaded,
     // all questions answered correctly: count the round on the server (it resets the progress there)
     async finish(){
       clearTimeout(timer);timer=null;
@@ -749,6 +756,18 @@ function celebrate(){
     H={};st={ok:0,all:0,streak:0};retry=[];recent=[];store.set('hist',H);
     d.remove();finishing=false;kpis();lecUI();acct.after();if(mode==='learn')next();toast('Nové kolo – od nuly!');
   };
+}
+
+let gated=true;
+function gateUI(){
+  const u=acct.user(),ld=acct.loaded();
+  gated=!u&&mode!=='browse';
+  $('gate').classList.toggle('hidden',!gated);
+  $('vLearn').classList.toggle('hidden',gated||(mode!=='learn'&&mode!=='seq'));
+  $('vExam').classList.toggle('hidden',gated||mode!=='exam');
+  $('gateH').textContent=ld?'Testy sú len pre prihlásených':'Načítavam…';
+  $('gateP').textContent=ld?'Zaregistruj sa alebo sa prihlás v paneli Súťaž so spolužiakmi. Potom môžeš plniť testy a tvoje odpovede sa započítajú do rebríčka. Otázky s odpoveďami si môžeš pozrieť aj bez prihlásenia v záložke Všetky otázky.':'';
+  $('gateGo').classList.toggle('hidden',!ld);
 }
 
 /* ---------- init ---------- */
