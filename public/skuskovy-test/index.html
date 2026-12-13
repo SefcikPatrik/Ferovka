@@ -215,6 +215,7 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .seqbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px 0 14px}.seqbar i{display:block;height:100%;background:var(--acc);transition:width .3s}.seqpos{color:var(--ink)}
 .tab{flex:none}@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tab{padding:9px 6px;font-size:13.5px}}
 .gate{text-align:center;padding:36px 24px}.gate .gi{font-size:44px;line-height:1;margin-bottom:10px}.gate h2{font:800 22px/1.2 "Red Hat Display";margin:0 0 8px}.gate p{color:var(--mute);margin:0 auto 18px;max-width:440px}
+.kola{display:inline-flex;align-items:center;line-height:1;vertical-align:middle}.kola b{font:800 11px/1 "Red Hat Text";color:var(--mute);margin-left:1px}
 .lb li.lbempty{display:block;color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
@@ -308,8 +309,11 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
     <div class="opts2">
       <label class="sw"><input type="checkbox" id="oCount" checked> Ukázať, koľko odpovedí je správnych</label>
       <label class="sw"><input type="checkbox" id="oShuffle" checked> Zamiešať poradie možností (aby si sa neučil písmenká)</label>
-      <label class="sw"><input type="checkbox" id="oSmart" checked> Častejšie dávať otázky, ktoré ešte nevieš</label>
-      <label class="sw"><input type="checkbox" id="oOnlyWrong"> Precvičovať len otázky, ktoré mám zle</label>
+      <label class="sw lo"><input type="checkbox" id="oSmart" checked> Častejšie dávať otázky, ktoré ešte nevieš</label>
+      <label class="sw lo"><input type="checkbox" id="oOnlyNew"> Len ešte nezodpovedané otázky</label>
+      <label class="sw lo"><input type="checkbox" id="oOnlyWrong"> Len otázky, ktoré mám naposledy zle</label>
+      <label class="sw lo"><input type="checkbox" id="oMistakes"> Moje chyby – najprv tie, ktoré som mal zle najčastejšie a naposledy</label>
+      <label class="sw lo"><input type="checkbox" id="oMulti"> Len otázky s viac ako jednou správnou odpoveďou</label>
     </div>
     <div class="row"><span class="keys" style="color:var(--mute)">Klávesy: <kbd>A</kbd>–<kbd>H</kbd> alebo <kbd>1</kbd>–<kbd>8</kbd> výber · <kbd>Enter</kbd> potvrdiť / ďalej · <kbd>S</kbd> preskočiť</span><button class="link" id="reset" style="margin-left:auto">Vynulovať môj postup</button></div>
   </section>
@@ -357,7 +361,8 @@ const lecs=[...new Set(Q.map(q=>q.l))].sort((a,b)=>a.localeCompare(b,'sk'));
 let H=store.get('hist',{});            // id -> {ok,bad,s(streak),last(1 ok / 0 bad)}
 let st=store.get('stats',{ok:0,all:0,streak:0});
 let active=new Set((store.get('active',null)||lecs).filter(l=>lecs.includes(l)));if(!active.size)active=new Set(lecs);
-const opt={count:store.get('oCount',true),shuffle:store.get('oShuffle',true),smart:store.get('oSmart',true),onlyWrong:store.get('oOnlyWrong',false)};
+const opt={count:store.get('oCount',true),shuffle:store.get('oShuffle',true),smart:store.get('oSmart',true),onlyWrong:store.get('oOnlyWrong',false),onlyNew:store.get('oOnlyNew',false),mistakes:store.get('oMistakes',false),multi:store.get('oMulti',false)};
+const filtersOn=()=>opt.onlyWrong||opt.onlyNew||opt.mistakes||opt.multi;
 let mode='seq';
 let seq=store.get('seq',null);
 const seqNew=()=>{seq={ord:shuffle(Q.map(q=>q.id)),i:0,kolo:(seq&&seq.kolo||0)+1};store.set('seq',seq)};
@@ -390,8 +395,8 @@ function lecUI(){
   $('examInfo').textContent=`z ${n} ${plural(n,'otázky','otázok','otázok')} vo vybraných prednáškach`;
 }
 function record(q,right){
-  const h=H[q.id]||{ok:0,bad:0,s:0,last:null};
-  if(right){h.ok++;h.s++;h.last=1}else{h.bad++;h.s=0;h.last=0}
+  const h=H[q.id]||{ok:0,bad:0,s:0,last:null,c:0};
+  if(right){h.ok++;h.s++;h.last=1;h.c=(h.c||0)+1}else{h.bad++;h.s=0;h.last=0}
   H[q.id]=h;store.set('hist',H);acct.dirty();checkDone();
 }
 
@@ -399,13 +404,22 @@ function record(q,right){
 let cur=null,order=[],sel=new Set(),done=false,recent=[],retry=[];
 function pick(){
   let p=pool();
-  if(opt.onlyWrong){p=p.filter(q=>status(q)==='wrong');if(!p.length)return null}
+  if(opt.onlyWrong)p=p.filter(q=>status(q)==='wrong');
+  if(opt.onlyNew)p=p.filter(q=>status(q)==='new');
+  if(opt.mistakes)p=p.filter(q=>H[q.id]&&H[q.id].bad>0);
+  if(opt.multi)p=p.filter(q=>q.o&&q.a.length>1);
+  if(!p.length)return null
   if(!p.length)return null;
   // a wrongly answered question comes back after ~3 others
   const due=retry.find(r=>r.at<=0&&p.some(q=>q.id===r.id));
   retry.forEach(r=>r.at--);
   if(due){retry=retry.filter(r=>r!==due);return Q.find(q=>q.id===due.id)}
   const cand=p.filter(q=>!recent.includes(q.id));const list=cand.length?cand:p;
+  if(opt.mistakes){
+    // most frequent and most recent mistakes first: weight by the number of wrong answers, last answer wrong counts extra
+    let tot=0;const ws=list.map(q=>{const h=H[q.id];return tot+=h.bad*h.bad+(h.last===0?8:0)});
+    const x=Math.random()*tot;return list[ws.findIndex(v=>v>=x)];
+  }
   if(!opt.smart)return list[Math.floor(Math.random()*list.length)];
   const wt={new:4,wrong:6,learning:3,mast:.6};
   let tot=0;const ws=list.map(q=>tot+=wt[status(q)]);
@@ -414,7 +428,7 @@ function pick(){
 function next(){
   if(mode==='seq'){
     if(cur&&curSeq&&cur.id===seq.ord[seq.i])seq.i++;
-    if(seq.i>=seq.ord.length){seqNew();toast(`Prešiel si všetkých ${Q.length} otázok! Ideš odznova – ${seq.kolo}. kolo.`)}
+    if(seq.i>=seq.ord.length){seqNew();if(acct.user()&&allSeen()&&!finishing){finishing=true;celebrate('seq')}else toast(`Prešiel si všetkých ${Q.length} otázok! Ideš odznova – ${seq.kolo}. kolo.`)}
     store.set('seq',seq);
     cur=Q.find(q=>q.id===seq.ord[seq.i]);curSeq=true;sel=new Set();done=false;
     order=cur.o?cur.o.map((_,i)=>i):[];if(cur.o&&opt.shuffle)shuffle(order);
@@ -422,13 +436,14 @@ function next(){
   }
   if(!active.size){cur=null;$('q').textContent='Vyber aspoň jednu prednášku nižšie.';$('body').innerHTML='';$('act').innerHTML='';$('verdict').innerHTML='';$('lec').textContent='–';$('state').innerHTML='';$('multi').textContent='';$('qno').textContent='';return}
   const q=pick();
-  if(!q){cur=null;$('q').textContent=opt.onlyWrong?'Nemáš žiadne zle zodpovedané otázky. 🎉':'Žiadne otázky.';$('body').innerHTML='';$('verdict').innerHTML='';$('act').innerHTML=opt.onlyWrong?'<button class="btn" id="offWrong">Precvičovať všetky</button>':'';$('state').innerHTML='';$('multi').textContent='';return}
+  if(!q){cur=null;$('q').textContent=filtersOn()?(opt.onlyWrong||opt.mistakes?'Nemáš žiadne otázky, ktoré by spĺňali zvolené filtre. 🎉':'Žiadna otázka nespĺňa zvolené filtre.'):'Žiadne otázky.';$('body').innerHTML='';$('verdict').innerHTML='';$('act').innerHTML=filtersOn()?'<button class="btn" id="offWrong">Vypnúť filtre a precvičovať všetky</button>':'';$('state').innerHTML='';$('multi').textContent='';return}
   cur=q;curSeq=false;recent.push(q.id);if(recent.length>8)recent.shift();
   sel=new Set();done=false;
   order=q.o?q.o.map((_,i)=>i):[];if(q.o&&opt.shuffle)shuffle(order);
   render();
 }
-function stateBadge(q){const s=status(q),h=H[q.id];
+function stateBadge(q){const h0=H[q.id];return (h0&&h0.bad&&opt.mistakes&&mode==='learn'?`<span class="pill badp">zle ${h0.bad}×</span> `:'')+stateBadge0(q)}
+function stateBadge0(q){const s=status(q),h=H[q.id];
   return s==='new'?'<span class="pill new">nová</span>':s==='wrong'?'<span class="pill badp">naposledy zle</span>':s==='mast'?'<span class="pill okp">zvládnutá</span>':`<span class="pill new">${h.ok}× správne</span>`}
 function countText(q){const n=q.a.length;return n===1?'1 správna odpoveď':`${n} ${plural(n,'','správne odpovede','správnych odpovedí')}`}
 function render(){
@@ -540,6 +555,7 @@ function setMode(m){
   if((m==='seq'||m==='learn')&&was!==m&&(was==='seq'||was==='learn'||!cur))next();
   if(m==='browse')browse();
   if(m==='exam'&&!ex){$('examSetup').classList.remove('hidden');$('examRun').classList.add('hidden');examSetupUI()}
+  document.querySelectorAll('.lo').forEach(e=>e.classList.toggle('hidden',m==='seq'));
   gateUI();
   try{history.replaceState(null,'','#'+m)}catch(e){}
 }
@@ -559,7 +575,7 @@ document.addEventListener('click',e=>{
     case'show':return show();
     case'yes':return grade(true);
     case'no':return grade(false);
-    case'offWrong':$('oOnlyWrong').checked=false;opt.onlyWrong=false;store.set('oOnlyWrong',false);return next();
+    case'offWrong':[['oOnlyWrong','onlyWrong'],['oOnlyNew','onlyNew'],['oMistakes','mistakes'],['oMulti','multi']].forEach(([id,k])=>{$(id).checked=false;opt[k]=false;store.set(id,false)});return next();
     case'allOn':active=new Set(lecs);store.set('active',[...active]);lecUI();kpis();return next();
     case'allOff':active=new Set();store.set('active',[]);lecUI();kpis();return next();
     case'reset':if(t.dataset.armed){H={};st={ok:0,all:0,streak:0};retry=[];store.set('hist',H);acct.dirty();kpis();lecUI();if(cur)render();t.textContent='Vynulovať môj postup';delete t.dataset.armed;toast('Postup vynulovaný')}else{t.dataset.armed=1;t.textContent='Naozaj vynulovať? Klikni znova';setTimeout(()=>{if(t.dataset.armed){delete t.dataset.armed;t.textContent='Vynulovať môj postup'}},4000)}return;
@@ -572,8 +588,8 @@ document.addEventListener('click',e=>{
     case'eQuit':ex=null;return setMode('exam');
   }
 });
-[['oCount','count'],['oShuffle','shuffle'],['oSmart','smart'],['oOnlyWrong','onlyWrong']].forEach(([id,k])=>{
-  $(id).checked=opt[k];$(id).addEventListener('change',()=>{opt[k]=$(id).checked;store.set(id,opt[k]);if(k==='onlyWrong'||(cur&&!done&&k==='shuffle'))next();else if(cur&&!done)render()});
+[['oCount','count'],['oShuffle','shuffle'],['oSmart','smart'],['oOnlyWrong','onlyWrong'],['oOnlyNew','onlyNew'],['oMistakes','mistakes'],['oMulti','multi']].forEach(([id,k])=>{
+  $(id).checked=opt[k];$(id).addEventListener('change',()=>{opt[k]=$(id).checked;store.set(id,opt[k]);if(['onlyWrong','onlyNew','mistakes','multi'].includes(k)){if(mode==='learn')next()}else if(cur&&!done){if(k==='shuffle'){order=cur.o?cur.o.map((_,i)=>i):[];if(cur.o&&opt.shuffle)shuffle(order)}render()}});
 });
 $('bSearch').addEventListener('input',browse);$('bLec').addEventListener('change',browse);$('bFilter').addEventListener('change',browse);
 $('bHide').addEventListener('change',()=>$('blist').classList.toggle('hideans',$('bHide').checked));
@@ -619,7 +635,7 @@ const acct=(()=>{
     const medal=['🥇','🥈','🥉'];
     lb.innerHTML=idx.map(i=>{const r=board[i],you=i===me,acc=r.all?Math.round(r.ok/r.all*100):0;
       const key=r.meno.toLowerCase(),up=prev[key]!=null&&prev[key]>i,chg=prev[key]!=null&&(prev[key]!==i||prevPts[key]!==r.mast+'/'+r.ok);
-      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${r.live?'Práve hrá · ':''}${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${r.live?'<i class="on" aria-label="práve hrá"></i>':''}${esc(r.meno)}${r.kola?`<span class="kola">🏆${r.kola>1?'×'+r.kola:''}</span>`:''}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
+      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${r.live?'Práve hrá · ':''}${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${r.live?'<i class="on" aria-label="práve hrá"></i>':''}${esc(r.meno)}${r.kola?`<span class="kola" style="font-size:${Math.min(13+r.kola*4,34)}px">🏆${r.kola>1?'<b>×'+r.kola+'</b>':''}</span>`:''}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
     prev={};prevPts={};board.forEach((r,i)=>{prev[r.meno.toLowerCase()]=i;prevPts[r.meno.toLowerCase()]=r.mast+'/'+r.ok});
     const n=board.filter(r=>r.live).length,lc=$('lbLive');if(lc)lc.textContent=n?`${n} ${plural(n,'hráč práve hrá','hráči práve hrajú','hráčov práve hrá')}`:'';
     $('lbMore').classList.toggle('hidden',board.length<=15);
@@ -628,7 +644,7 @@ const acct=(()=>{
   function renderAcct(){
     const box=$('acct');
     if(!user)return;
-    const me=myRow(),c={mast:0,ok:0,all:0};Object.values(H).forEach(h=>{if(h.ok>0)c.mast++;c.ok+=h.ok;c.all+=h.ok+h.bad});
+    const me=myRow(),c={mast:0,ok:0,all:0};Object.values(H).forEach(h=>{if((h.c??h.ok)>0)c.mast++;c.ok+=h.ok;c.all+=h.ok+h.bad});
     box.innerHTML=`<div class="me"><div class="av" style="background:${color(user.meno)}">${esc(user.meno.trim()[0]||'?')}</div><div><b>${esc(user.meno)}</b><small>${me>=0?`${me+1}. miesto z ${board.length}`:'v rebríčku'}${kola?` · 🏆 ${kola}× prejdené`:''}</small></div></div>
       <div class="myrank"><div><b>${c.mast}<small style="font-size:12px;color:var(--mute)">/${total}</small></b><span>správne</span></div><div><b>${c.all?Math.round(c.ok/c.all*100)+'%':'–'}</b><span>úspešnosť</span></div><div><b>${best!=null?best+'%':'–'}</b><span>najl. skúška</span></div></div>
       <div class="sync"><span id="syncSt">${lastSync?'Uložené '+lastSync:'Postup sa ukladá automaticky'}</span><span><button class="link" id="aDel">Zmazať účet</button> · <button class="link" id="aOut">Odhlásiť</button></span></div><div id="delBox"></div>`;
@@ -648,7 +664,7 @@ const acct=(()=>{
     user=u;best=u.best??null;kola=Math.max(u.kola??0,0);store.set('kola',kola);
     const server=u.hist||{};
     // the account's progress wins; local progress is kept only when the account has none yet
-    if(Object.keys(server).length)H=server;
+    if(Object.keys(server).length){H=server;Object.values(H).forEach(h=>{if(h.c==null)h.c=h.ok})}
     store.set('hist',H);store.set('who',u.meno);
     kpis();lecUI();if(cur&&!done)render();gateUI();
   }
@@ -728,12 +744,13 @@ const acct=(()=>{
     user:()=>user,
     loaded:()=>loaded,
     // all questions answered correctly: count the round on the server (it resets the progress there)
-    async finish(){
+    // returns true (round counted), 'no' (server did not count it) or false (network error)
+    async finish(kind){
       clearTimeout(timer);timer=null;
-      if(!user){kola++;store.set('kola',kola);return true}
+      if(!user)return 'no';
       for(let i=0;busy&&i<50;i++)await new Promise(r=>setTimeout(r,200));
       busy=true;
-      try{const j=await call({akcia:'postup',hist:H,best,kolo:true});kola=j.kola??kola+1;store.set('kola',kola);user.kola=kola;board=j.rebricek||board;return true}
+      try{const j=await call({akcia:'postup',hist:H,best,kolo:kind==='seq'?'seq':true});kola=j.kola??kola;store.set('kola',kola);user.kola=kola;board=j.rebricek||board;return j.kolo?true:'no'}
       catch(e){toast(e.message);return false}
       finally{busy=false}
     },
@@ -744,17 +761,24 @@ const acct=(()=>{
 })();
 
 let finishing=false;
-const allDone=()=>Q.every(q=>H[q.id]&&H[q.id].ok>0);
-function checkDone(){if(finishing||!allDone())return;finishing=true;setTimeout(celebrate,900)}
-function celebrate(){
+// c = correct answers in the current round (the leaderboard number); older entries without c count their ok
+const normH=()=>{Object.values(H).forEach(h=>{if(h.c==null)h.c=h.ok})};normH();
+const allDone=()=>Q.every(q=>H[q.id]&&H[q.id].c>0);
+const allSeen=()=>Q.every(q=>H[q.id]&&H[q.id].ok+H[q.id].bad>0);
+function checkDone(){if(finishing||!allDone())return;finishing=true;setTimeout(()=>celebrate('all'),900)}
+function celebrate(kind){
   const d=document.createElement('div');d.className='fin';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
-  d.innerHTML=`<div><div class="big">🏆</div><h2>Dokázal si to!</h2><p>Na všetkých ${Q.length} otázok si už odpovedal správne.</p><blockquote>„Prví sa stanú poslednými a poslední prvými.“</blockquote><p>Postup sa vynuluje a ideš odznova od nuly. Trofej ti v rebríčku zostane.</p><button class="btn" id="finGo">Ideme odznova</button></div>`;
+  const why=kind==='seq'?`Prešiel si všetkých ${Q.length} otázok od začiatku do konca.`:`Na všetkých ${Q.length} otázok si už odpovedal správne.`;
+  d.innerHTML=`<div><div class="big">🏆</div><h2>Dokázal si to!</h2><p>${why}</p><blockquote>„Prví sa stanú poslednými a poslední prvými.“</blockquote><p>Do rebríčka dostaneš trofej (čím viac kôl, tým väčšia) a počet správnych sa ti vynuluje – ideš odznova od nuly.</p><button class="btn" id="finGo">Ideme odznova</button></div>`;
   document.body.appendChild(d);$('finGo').focus();
   $('finGo').onclick=async()=>{
     const b=$('finGo');b.disabled=true;b.textContent='Ukladám…';
-    if(!await acct.finish()){b.disabled=false;b.textContent='Skúsiť znova';return}
-    H={};st={ok:0,all:0,streak:0};retry=[];recent=[];store.set('hist',H);
-    d.remove();finishing=false;kpis();lecUI();acct.after();if(mode==='learn')next();toast('Nové kolo – od nuly!');
+    const r=await acct.finish(kind);
+    if(r===false){b.disabled=false;b.textContent='Skúsiť znova';return}
+    d.remove();finishing=false;
+    if(r==='no'){toast('Kolo sa nezapočítalo – niektoré otázky si preskočil.');return}
+    Object.values(H).forEach(h=>h.c=0);retry=[];recent=[];store.set('hist',H);
+    kpis();lecUI();acct.after();if(mode==='learn')next();toast('Nové kolo – od nuly! 🏆');
   };
 }
 

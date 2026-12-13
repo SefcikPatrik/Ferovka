@@ -87,17 +87,19 @@ function cleanHist(h) {
   const int = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
   for (const [k, v] of Object.entries(h).slice(0, MAX_Q)) {
     if (!/^\d{1,5}$/.test(k) || !v || typeof v !== "object") continue;
-    out[k] = { ok: int(v.ok, 10000), bad: int(v.bad, 10000), s: int(v.s, 10000), last: v.last === 1 ? 1 : v.last === 0 ? 0 : null };
+    const ok = int(v.ok, 10000);
+    // c = correct answers in the current round (older clients did not send it: then all ok count)
+    out[k] = { ok, bad: int(v.bad, 10000), s: int(v.s, 10000), last: v.last === 1 ? 1 : v.last === 0 ? 0 : null, c: v.c == null ? ok : Math.min(ok, int(v.c, 10000)) };
   }
   return out;
 }
 const LIVE_MS = 3 * 60e3;
 const TOTAL_Q = 246; // questions in the test; answering all of them correctly finishes a round
-// mast = questions answered correctly at least once (shown as "x / 246")
+// mast = questions answered correctly at least once in the current round (shown as "x / 246")
 function score(hist) {
   let mast = 0, ok = 0, all = 0;
   for (const v of Object.values(hist)) {
-    if (v.ok > 0) mast++;
+    if ((v.c ?? v.ok) > 0) mast++;
     ok += v.ok;
     all += v.ok + v.bad;
   }
@@ -385,11 +387,18 @@ export default async function handler(req, res) {
       }
       rec.hist = cleanHist(body.hist);
       let kolo = false;
-      if (body.kolo && score(rec.hist).mast >= TOTAL_Q) {
-        // every question answered correctly: count the round and start again from zero
-        rec.kola = (rec.kola ?? 0) + 1;
-        rec.hist = {};
-        kolo = true;
+      if (body.kolo) {
+        // a round is done when every question was answered correctly in it, or (mode "Postupne") when all questions
+        // were answered and at least 246 answers were given since the last trophy
+        const sc = score(rec.hist);
+        const since = sc.all - (rec.kolaAll ?? 0);
+        const seen = Object.values(rec.hist).filter((v) => v.ok + v.bad > 0).length;
+        if (sc.mast >= TOTAL_Q || (body.kolo === "seq" && seen >= TOTAL_Q && since >= TOTAL_Q)) {
+          rec.kola = (rec.kola ?? 0) + 1;
+          rec.kolaAll = sc.all;
+          for (const v of Object.values(rec.hist)) v.c = 0; // the leaderboard number starts again from zero
+          kolo = true;
+        }
       }
       if (Number.isFinite(body.best)) rec.best = Math.max(rec.best ?? 0, Math.max(0, Math.min(100, Math.round(body.best))));
       rec.zmenene = new Date().toISOString();
