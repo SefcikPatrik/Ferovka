@@ -94,6 +94,9 @@ function cleanHist(h) {
   return out;
 }
 const LIVE_MS = 3 * 60e3;
+// new registrations are closed; set SKUSKA_REG_OPEN=1 on Vercel to open them again
+const REG_OPEN = () => process.env.SKUSKA_REG_OPEN === "1";
+const REG_CLOSED_MSG = "Registrácia je uzavretá. Prihlásiť sa môžu len existujúci hráči.";
 const TOTAL_Q = 246; // questions in the test; answering all of them correctly finishes a round
 // mast = questions answered correctly at least once in the current round (shown as "x / 246")
 function score(hist) {
@@ -248,7 +251,7 @@ export default async function handler(req, res) {
       const [rows, me] = await Promise.all([board(), s ? load(playerPath(s.id), true) : { data: null }]);
       if (s && !me.data) clearCookie(res);
       const user = s && me.data ? view(me.data) : null;
-      return res.status(200).json({ ok: true, mail: MAIL_ON(), user, rebricek: rows });
+      return res.status(200).json({ ok: true, mail: MAIL_ON(), reg: REG_OPEN(), user, rebricek: rows });
     }
     if (req.method !== "POST") {
       res.setHeader("Allow", "GET, POST");
@@ -266,6 +269,7 @@ export default async function handler(req, res) {
     if (akcia === "registracia" || akcia === "prihlasenie") {
       const meno = normName(body.meno), heslo = String(body.heslo ?? "");
       if (!NAME.test(meno)) return fail(res, 400, "Meno musí mať 3 až 24 znakov (písmená, číslice, medzera, . _ -).");
+      if (akcia === "registracia" && !REG_OPEN()) return fail(res, 403, REG_CLOSED_MSG);
       if (akcia === "registracia" && offensive(meno)) return fail(res, 400, "Toto meno nie je povolené. Vyber si iné.");
       if (heslo.length < 4 || heslo.length > 200) return fail(res, 400, "Heslo musí mať aspoň 4 znaky.");
       const id = playerId(meno);
@@ -309,6 +313,7 @@ export default async function handler(req, res) {
     }
 
     if (akcia === "overenie" || akcia === "znova") {
+      if (!REG_OPEN()) return fail(res, 403, REG_CLOSED_MSG);
       const meno = normName(body.meno), id = playerId(meno);
       const { data: pend } = await load(pendingPath(id), true);
       if (!pend || pend.exp < Date.now() - (akcia === "znova" ? 24 * 3600e3 : 0))

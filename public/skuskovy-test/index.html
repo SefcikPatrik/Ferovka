@@ -618,7 +618,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- account + leaderboard ---------- */
 const acct=(()=>{
   const API='/api/skuska/';
-  let loaded=false,user=null,board=[],timer=null,best=null,kola=store.get('kola',0),showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
+  let regOpen=true,loaded=false,user=null,board=[],timer=null,best=null,kola=store.get('kola',0),showAll=false,busy=false,lastSync=null,online=true,mailOn=false,formHTML='';
   const colors=['#e0115f','#0b5fd9','#0f7a3e','#a15c00','#7b2fd0','#c2410c','#0e7490','#b3122e'];
   const color=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]};
   const call=async(body)=>{
@@ -739,14 +739,22 @@ const acct=(()=>{
     else if(t.id==='lbMore'){showAll=!showAll;renderBoard()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync()}else refresh()});
   setInterval(()=>{if(!document.hidden&&!busy)refresh()},5000);
-  function applyMail(){const f=$('aMailF');if(f)f.classList.toggle('hidden',!mailOn);const p=document.querySelector('#acct p.s');if(p&&mailOn&&$('authForm'))p.textContent='Zaregistruj sa (meno, e-mail a heslo) a otázky, na ktoré odpovieš správne, sa započítajú do rebríčka. E-mail overíme kódom.'}
+  function applyReg(){
+    if(regOpen||!$('authForm'))return;
+    const r=$('aReg');if(r){r.dataset.act='prihlasenie';r.classList.add('hidden')}
+    const l=$('aLog');if(l)l.classList.remove('sec');
+    const p=document.querySelector('#acct p.s');if(p)p.textContent='Registrácia je uzavretá. Prihlás sa svojím menom a heslom.';
+    const h=document.querySelector('#acct h2');if(h)h.textContent='🔑 Prihlásenie';
+  }
+  function applyMail(){applyReg();const f=$('aMailF');if(f)f.classList.toggle('hidden',!mailOn);const p=document.querySelector('#acct p.s');if(p&&mailOn&&$('authForm'))p.textContent='Zaregistruj sa (meno, e-mail a heslo) a otázky, na ktoré odpovieš správne, sa započítajú do rebríčka. E-mail overíme kódom.'}
   return{
     async init(){
-      try{const j=await call();mailOn=!!j.mail;applyMail();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
+      try{const j=await call();mailOn=!!j.mail;regOpen=j.reg!==false;applyMail();if(j.user)setUser(j.user);else if(store.get('who',null)){/* signed out elsewhere: keep the local progress */store.set('who',null)}apply(j)}
       catch(e){online=false;renderBoard()}
       loaded=true;gateUI();
     },
     user:()=>user,
+    regOpen:()=>regOpen,
     loaded:()=>loaded,
     // all questions answered correctly: count the round on the server (it resets the progress there)
     // returns true (round counted), 'no' (server did not count it) or false (network error)
@@ -797,6 +805,7 @@ function gateUI(){
   $('gateH').textContent=ld?'Testy sú len pre prihlásených':'Načítavam…';
   $('gateP').textContent=ld?'Zaregistruj sa alebo sa prihlás v paneli Súťaž so spolužiakmi. Potom môžeš plniť testy a tvoje odpovede sa započítajú do rebríčka. Otázky s odpoveďami si môžeš pozrieť aj bez prihlásenia v záložke Všetky otázky.':'';
   $('gateGo').classList.toggle('hidden',!ld);
+  if(ld&&!acct.regOpen()){$('gateP').textContent='Prihlás sa v paneli vpravo (na mobile nižšie). Registrácia nových hráčov je uzavretá. Otázky s odpoveďami si môžeš pozrieť aj bez prihlásenia v záložke Všetky otázky.';$('gateGo').textContent='Prihlásiť sa'}
 }
 
 /* ---------- init ---------- */
