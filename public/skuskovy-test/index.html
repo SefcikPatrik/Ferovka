@@ -315,7 +315,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
       <label class="sw"><input type="checkbox" id="oCount" checked> Ukázať, koľko odpovedí je správnych</label>
       <label class="sw"><input type="checkbox" id="oShuffle" checked> Zamiešať poradie možností (aby si sa neučil písmenká)</label>
       <label class="sw lo"><input type="checkbox" id="oSmart" checked> Častejšie dávať otázky, ktoré ešte nevieš</label>
-      <label class="sw lo"><input type="checkbox" id="oOnlyNew"> Len ešte nezodpovedané otázky</label>
+      <label class="sw lo"><input type="checkbox" id="oOnlyNew"> Len otázky, ktoré mi chýbajú do 246/246 (ešte nezodpovedané správne)</label>
       <label class="sw lo"><input type="checkbox" id="oOnlyWrong"> Len otázky, ktoré mám naposledy zle</label>
       <label class="sw lo"><input type="checkbox" id="oMistakes"> Moje chyby – najprv tie, ktoré som mal zle najčastejšie a naposledy</label>
       <label class="sw lo"><input type="checkbox" id="oMulti"> Len otázky s viac ako jednou správnou odpoveďou</label>
@@ -410,7 +410,7 @@ let cur=null,order=[],sel=new Set(),done=false,recent=[],retry=[];
 function pick(){
   let p=pool();
   if(opt.onlyWrong)p=p.filter(q=>status(q)==='wrong');
-  if(opt.onlyNew)p=p.filter(q=>status(q)==='new');
+  if(opt.onlyNew)p=p.filter(q=>!(H[q.id]&&H[q.id].c>0));
   if(opt.mistakes)p=p.filter(q=>H[q.id]&&H[q.id].bad>0);
   if(opt.multi)p=p.filter(q=>q.o&&q.a.length>1);
   if(!p.length)return null
