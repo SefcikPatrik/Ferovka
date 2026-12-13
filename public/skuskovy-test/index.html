@@ -200,7 +200,7 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .lb .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .lb li:nth-child(1) .pb i{background:linear-gradient(90deg,#f5b301,#ffd84d)}
 .live{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 11px/1 "Red Hat Text";color:var(--bad);letter-spacing:.06em}.live-dot{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,17,95,.55)}70%{box-shadow:0 0 0 7px rgba(224,17,95,0)}100%{box-shadow:0 0 0 0 rgba(224,17,95,0)}}.lb li.up{animation:up 1.4s ease}.lb li.chg{animation:chg 1.4s ease}@keyframes up{0%{background:rgba(79,209,139,.45);transform:translateY(8px)}100%{background:transparent;transform:none}}@keyframes chg{0%{background:rgba(255,179,71,.35)}100%{background:transparent}}.lb li.you.up,.lb li.you.chg{animation-name:chg}
-.kola{margin-left:5px;font-size:12px;white-space:nowrap}
+.kola{white-space:nowrap}
 .sync>span:last-child{white-space:nowrap}
 .lb .on{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px;animation:onp 1.8s infinite}@keyframes onp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .lblive{font-size:12px;font-weight:600;color:#16a34a;margin:-4px 0 6px}.lblive:empty{display:none}.lblive::before{content:;display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
@@ -215,7 +215,12 @@ mark{background:#ffe08a;color:#000;border-radius:3px;padding:0 1px}
 .seqbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:-4px 0 14px}.seqbar i{display:block;height:100%;background:var(--acc);transition:width .3s}.seqpos{color:var(--ink)}
 .tab{flex:none}@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tab{padding:9px 6px;font-size:13.5px}}
 .gate{text-align:center;padding:36px 24px}.gate .gi{font-size:44px;line-height:1;margin-bottom:10px}.gate h2{font:800 22px/1.2 "Red Hat Display";margin:0 0 8px}.gate p{color:var(--mute);margin:0 auto 18px;max-width:440px}
-.kola{display:inline-flex;align-items:center;line-height:1;vertical-align:middle}.kola b{font:800 11px/1 "Red Hat Text";color:var(--mute);margin-left:1px}
+.lb .nm{display:flex;align-items:center;min-width:0}.lb .nmt{white-space:normal;overflow-wrap:anywhere;min-width:0;line-height:1.25}
+.wrap{max-width:1560px}
+main{margin-top:24px!important}header{padding-bottom:28px!important}
+@media(min-width:980px){#q{font-size:clamp(22px,1.9vw,28px)}.opt{min-height:58px;padding:14px 18px;font-size:17px}#vLearn .card,#vExam .card{padding:28px 32px}}@media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 380px}}@media(min-width:1200px){.layout{grid-template-columns:minmax(0,1fr) 430px}}
+.lb .pt small{white-space:nowrap}.lb .nm .on,.lb .nm small{flex:none}
+.kola{display:inline-flex;align-items:center;flex:none;line-height:1;margin:0 6px 0 0}.kola b{font:800 11px/1 "Red Hat Text";color:var(--mute);margin-left:1px}
 .lb li.lbempty{display:block;color:var(--mute);font-size:14px;padding:14px 0;text-align:center}
 .lbmore{margin-top:8px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:4px 16px 32px}
@@ -635,7 +640,7 @@ const acct=(()=>{
     const medal=['🥇','🥈','🥉'];
     lb.innerHTML=idx.map(i=>{const r=board[i],you=i===me,acc=r.all?Math.round(r.ok/r.all*100):0;
       const key=r.meno.toLowerCase(),up=prev[key]!=null&&prev[key]>i,chg=prev[key]!=null&&(prev[key]!==i||prevPts[key]!==r.mast+'/'+r.ok);
-      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${r.live?'Práve hrá · ':''}${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${r.live?'<i class="on" aria-label="práve hrá"></i>':''}${esc(r.meno)}${r.kola?`<span class="kola" style="font-size:${Math.min(13+r.kola*4,34)}px">🏆${r.kola>1?'<b>×'+r.kola+'</b>':''}</span>`:''}${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
+      return `<li class="${you?'you':''}${up?' up':''}${chg&&!up?' chg':''}"><span class="rk${i<3?' medal':''}">${i<3?medal[i]:i+1}</span><span class="nm" title="${r.live?'Práve hrá · ':''}${esc(r.meno)}${r.kola?' · prešiel všetky otázky '+r.kola+'×':''}">${r.live?'<i class="on" aria-label="práve hrá"></i>':''}${r.kola?`<span class="kola" style="font-size:${Math.min(13+r.kola*4,34)}px">🏆${r.kola>1?'<b>×'+r.kola+'</b>':''}</span>`:''}<span class="nmt">${esc(r.meno)}</span>${you?'<small>TY</small>':''}</span><span class="pt">${r.mast}<span class="of"> / ${total}</span><small>${acc} % správne${r.best!=null?' · skúška '+r.best+' %':''}</small></span><span class="pb"><i style="width:${Math.min(100,r.mast/total*100)}%"></i></span></li>`}).join('');
     prev={};prevPts={};board.forEach((r,i)=>{prev[r.meno.toLowerCase()]=i;prevPts[r.meno.toLowerCase()]=r.mast+'/'+r.ok});
     const n=board.filter(r=>r.live).length,lc=$('lbLive');if(lc)lc.textContent=n?`${n} ${plural(n,'hráč práve hrá','hráči práve hrajú','hráčov práve hrá')}`:'';
     $('lbMore').classList.toggle('hidden',board.length<=15);
