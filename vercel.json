@@ -3,6 +3,14 @@
     {
       "source": "/reports/:file.html",
       "destination": "/api/report?file=:file.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/api/portfolio"
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/api/portfolio"
     }
   ],
   "redirects": [
