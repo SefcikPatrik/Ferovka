@@ -58,7 +58,7 @@ h2{font-size:16px;margin:22px 4px 10px}
 .spark{width:64px;height:30px}
 .vr{text-align:right}.vr b{display:block;font-size:15px}.vr span{font-size:13px;font-weight:600}
 .det{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
-.det div{display:flex;justify-content:space-between;gap:8px}.det div span:first-child{color:var(--mute)}
+.det>div:not(.sc){display:flex;justify-content:space-between;gap:8px}.det>div:not(.sc)>span:first-child{color:var(--mute)}
 .det .full{grid-column:1/-1}
 .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%}
@@ -66,6 +66,21 @@ h2{font-size:16px;margin:22px 4px 10px}
 .al{display:grid;grid-template-columns:12px 1fr auto auto;gap:4px 10px;align-items:center;font-size:13.5px;padding:5px 0}
 .al .sw{width:10px;height:10px;border-radius:3px}
 .al .t{color:var(--mute);font-size:12.5px;min-width:74px;text-align:right}
+.est{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(109,124,255,.10);border:1px solid rgba(109,124,255,.28)}
+.est .eh{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.est .ev{font-size:22px;font-weight:700;margin:2px 0 4px}
+.est .en{font-size:12px;color:var(--mute);margin-top:6px}
+.vr small{display:block;font-size:11.5px;font-weight:600;opacity:.85}
+.sc{grid-column:1/-1;margin-top:4px}
+.sc .chart{height:170px}
+.ranges.sm{margin:4px 0 6px}
+.ranges.sm button{padding:6px 0;font-size:12px}
+.us{padding:4px 14px}
+.us .pos{padding:10px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.us .pos:last-child{border-bottom:0}
+.us .det{border-top:0;padding-top:0;margin-top:6px}
+.ext{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(109,124,255,.10);font-size:13px}.ext small{color:var(--mute)}
+.dir{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:2px}.dir b{font-size:16px}.dir span{font-size:12.5px;color:var(--mute)}.dir.up{background:var(--upbg)}.dir.down{background:var(--downbg)}
 .foot{color:var(--mute);font-size:12px;margin:18px 4px 0;line-height:1.6}
 .warn{background:var(--downbg);color:#ffb3b3;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:10px}
 #ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translate(-50%,-60px);width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;z-index:9;transition:transform .15s}
@@ -100,18 +115,21 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <div class="lbl">Hodnota portfólia</div>
     <div class="big" id="total">–</div>
     <div class="chips"><span class="chip" id="day">–</span><span class="chip" id="gain">–</span></div>
+    <div id="est"></div>
     <div class="ranges" id="ranges" role="group" aria-label="Obdobie grafu">
       <button data-r="1d">1D</button><button data-r="5d">5D</button><button data-r="1mo">1M</button><button data-r="6mo">6M</button><button data-r="1y">1R</button><button data-r="5y">5R</button>
     </div>
-    <div class="chart" id="chart"><svg id="svg" aria-label="Graf hodnoty portfólia"></svg><div class="tip" id="tip"></div></div>
-    <div class="ax"><span id="ax0"></span><span id="ax1"></span></div>
-    <div class="rchg" id="rchg"></div>
+    <div id="mainChart"><div class="chart"><svg aria-label="Graf hodnoty portfólia"></svg><div class="tip"></div></div>
+    <div class="ax"><span></span><span></span></div>
+    <div class="rchg"></div></div>
   </section>
   <h2>Pozície</h2>
   <div id="list"></div>
+  <h2>Americký trh</h2>
+  <section class="card us" id="us"></section>
   <h2>Rozloženie</h2>
   <section class="card" id="alloc"></section>
-  <p class="foot">Ceny: Yahoo Finance (Xetra, Londýn), oneskorené približne o 15 minút; obnovujú sa pri otvorení a každú minútu, kým je stránka otvorená. Graf počíta s dnešným počtom frakcií. Zisk je oproti priemernej nákupnej cene z Finaxu.</p>
+  <p class="foot">Ceny: Yahoo Finance (Xetra, Londýn), oneskorené približne o 15 minút; obnovujú sa pri otvorení a každú minútu, kým je stránka otvorená. Graf počíta s dnešným počtom frakcií. Keď sú európske burzy zatvorené, „odhad podľa USA“ prepočítava hodnotu podľa amerických futures a ETF na rovnaké trhy (v eurách) – je to len orientačné, skutočné ceny sa ukážu po otvorení búrz. Zisk je oproti priemernej nákupnej cene z Finaxu.</p>
 </main>
 
 <dialog id="edit">
@@ -139,7 +157,7 @@ const tm=t=>new Date(t*1000).toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'
 const dt=(t,y)=>new Date(t*1000).toLocaleDateString('sk-SK',y?{day:'numeric',month:'numeric',year:'numeric'}:{day:'numeric',month:'numeric'});
 const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
 
-let D=null,C=null,range=localStorage.getItem('pfRange')||'1d',open=new Set(JSON.parse(localStorage.getItem('pfOpen')||'[]')),busy=false,lastLoad=0;
+let D=null,C=null,SC={},symR=JSON.parse(localStorage.getItem('pfSymR')||'{}'),range=localStorage.getItem('pfRange')||'1d',open=new Set(JSON.parse(localStorage.getItem('pfOpen')||'[]')),busy=false,lastLoad=0;
 
 async function api(q,body){
   const r=await fetch('/api/portfolio/'+(q?'?'+q:''),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
@@ -164,9 +182,11 @@ function calc(){
     const q=Q[it.sym]||{},p=q.price??null,pc=q.prev??p;
     const val=p!=null?it.units*p:0,pv=pc!=null?it.units*pc:0;
     tot+=val;prev+=pv;if(p!=null){cost+=it.units*it.avg;inv+=val}
-    return {...it,q,p,pc,val,dayE:val-pv,dayP:pc?(p/pc-1)*100:0,gainE:val-it.units*it.avg,gainP:it.avg&&p!=null?(p/it.avg-1)*100:0,color:COLORS[i%COLORS.length]};
+    const ep=q.est&&p!=null?q.est.price:null;
+    return {...it,q,p,pc,val,ep,eVal:ep!=null?it.units*ep:val,dayE:val-pv,dayP:pc?(p/pc-1)*100:0,gainE:val-it.units*it.avg,gainP:it.avg&&p!=null?(p/it.avg-1)*100:0,color:COLORS[i%COLORS.length]};
   });
-  return {rows,tot,prev,cost,inv};
+  const eTot=(H.cash||0)+rows.reduce((a,r)=>a+r.eVal,0);
+  return {rows,tot,prev,cost,inv,eTot,hasEst:rows.some(r=>r.ep!=null)};
 }
 function sparkSvg(pts,base){
   if(!pts||pts.length<2)return '<svg class="spark"></svg>';
@@ -177,7 +197,7 @@ function sparkSvg(pts,base){
 }
 function render(){
   if(!D)return;$('warn').innerHTML='';
-  const {rows,tot,prev,cost,inv}=calc(),Q=D.quotes,H=D.holdings;
+  const {rows,tot,prev,cost,inv,eTot,hasEst}=calc(),Q=D.quotes,H=D.holdings;
   const openNow=rows.some(r=>r.q.open),times=rows.map(r=>r.q.time).filter(Boolean),latest=times.length?Math.max(...times):null;
   const today=latest&&sameDay(latest*1000,Date.now());
   $('status').innerHTML=`<span class="dot${openNow?' on':''}"></span>${openNow?'Burza otvorená':'Burza zatvorená'} · ${latest?(today?'ceny z '+tm(latest):'ceny k '+dt(latest)+' '+tm(latest)):''}`;
@@ -186,6 +206,10 @@ function render(){
   $('day').className='chip '+cls(dE);$('day').innerHTML=`<small>${today?'Dnes':'Posledný deň'}</small>${sEur(dE)} (${sPct(dP)})`;
   const gE=inv-cost,gP=cost?gE/cost*100:0;
   $('gain').className='chip '+cls(gE);$('gain').innerHTML=`<small>Celkovo</small>${sEur(gE)} (${sPct(gP)})`;
+  const usOpen=(D.us||[]).some(u=>u.open&&u.s.startsWith('^')),eUntil=Math.max(0,...rows.map(r=>r.q.est?r.q.est.until:0));
+  if(hasEst){const c=eTot-tot;$('est').innerHTML=`<div class="est"><div class="eh">Odhad teraz podľa USA · <span class="dot${usOpen?' on':''}"></span>${usOpen?'americký trh otvorený':'americký trh zatvorený'}${eUntil?' · údaje z '+(sameDay(eUntil*1000,Date.now())?'':dt(eUntil)+' ')+tm(eUntil):''}</div>
+    <div class="ev">${eur(eTot)}</div><span class="chip ${cls(c)}"><small>Od záveru Európy</small>${sEur(c)} (${sPct(tot?c/tot*100:0)})</span>
+    <div class="en">Orientačný prepočet, kým sú európske burzy zatvorené.</div></div>`}else $('est').innerHTML='';
   const errs=rows.filter(r=>r.q.error||r.q.stale);
   if(errs.length)$('warn').innerHTML=`<div class="warn">Pre ${errs.map(r=>esc(r.sym)).join(', ')} sa nepodarilo načítať aktuálnu cenu${errs.some(r=>r.q.stale)?' (zobrazujem staršiu)':''}.</div>`;
   if(!rows.length){$('list').innerHTML='<div class="card empty">Zatiaľ nemáš žiadne pozície. Pridaj ich cez ⋯ → Upraviť pozície.</div>';$('alloc').innerHTML='';drawChart();return}
@@ -193,59 +217,88 @@ function render(){
     <div class="row1" data-s="${esc(r.sym)}" role="button" aria-expanded="${o}">
       <div class="nm"><b>${esc(r.name)}</b><span>${esc(r.sym.replace(/\.(DE|L)$/,''))} · ${r.p!=null?eur(r.p):'–'}</span></div>
       ${sparkSvg(r.q.spark,r.q.prev)}
-      <div class="vr"><b>${eur(r.val)}</b><span class="${cls(r.dayP)}">${sPct(r.dayP)}</span></div>
+      <div class="vr"><b>${eur(r.val)}</b><span class="${cls(r.dayP)}">${sPct(r.dayP)}</span>${r.ep!=null?`<small class="${cls(r.q.est.r)}">USA ${sPct(r.q.est.r*100)}</small>`:''}</div>
     </div>${o?`<div class="det">
       <div><span>Frakcie</span><span>${fmt(r.units,4)}</span></div><div><span>Podiel</span><span>${fmt(share,1)} %${r.target?' / '+fmt(r.target,1)+' %':''}</span></div>
       <div><span>Aktuálna</span><span>${r.p!=null?eur(r.p):'–'}</span></div><div><span>Nákupná</span><span>${eur(r.avg)}</span></div>
       <div><span>Predch. záver</span><span>${r.pc!=null?eur(r.pc):'–'}</span></div><div><span>Dnes</span><span class="${cls(r.dayE)}">${sEur(r.dayE)}</span></div>
       <div><span>Zisk</span><span class="${cls(r.gainE)}">${sEur(r.gainE)}</span></div><div><span>Zisk %</span><span class="${cls(r.gainP)}">${sPct(r.gainP)}</span></div>
       <div class="full"><span>Investované</span><span>${eur(r.units*r.avg)}</span></div>
+      ${r.ep!=null?`<div class="full"><span>Odhad teraz (USA)</span><span class="${cls(r.q.est.r)}">${eur(r.ep)} · ${sEur(r.eVal-r.val)}</span></div><div class="full" style="font-size:12px"><span>Podľa</span><span>${esc(r.q.est.src)}</span></div>`:''}
+      ${symBox(r.sym)}
     </div>`:''}</article>`}).join('');
+  const nf=(u,v)=>u.s==='EURUSD=X'?fmt(v,4):fmt(v,2);
+  const xs=(D.us||[]).filter(u=>u.ext),avg=xs.length?xs.reduce((a,u)=>a+u.ext.r,0)/xs.length*100:null;
+  const dir=avg==null?'':avg>0.15?['up','▲ Trh v USA smeruje hore']:avg<-0.15?['down','▼ Trh v USA smeruje dole']:['','▬ Trh v USA zatiaľ bez výrazného smeru'];
+  const sum=dir?`<div class="dir ${dir[0]}"><b>${dir[1]}</b><span>${xs.some(u=>sameDay(u.time*1000,Date.now()))?'po zatvorení':'pred otvorením'}: futures v priemere ${sPct(avg)}</span></div>`:'';
+  $('us').innerHTML=sum+(D.us||[]).map(u=>{const o=open.has(u.s),c=u.prev?(u.price/u.prev-1)*100:0;return `<article class="pos"><div class="row1" data-s="${esc(u.s)}" role="button" aria-expanded="${o}">
+      <div class="nm"><b><span class="dot${u.open?' on':''}"></span> ${esc(u.n)}</b><span>${u.open?'obchoduje sa':'zatvorené'}${u.time?' · '+(sameDay(u.time*1000,Date.now())?'':dt(u.time)+' ')+tm(u.time):''}</span></div>
+      ${sparkSvg(u.spark,u.prev)}
+      <div class="vr"><b>${nf(u,u.price)}</b><span class="${cls(c)}">${sPct(c)}</span></div></div>${u.ext?`<div class="ext"><span>${sameDay(u.time*1000,Date.now())?'Po zatvorení':'Pred otvorením'} <small>(podľa futures, ${tm(u.ext.time)})</small></span><span><b>${nf(u,u.ext.price)}</b> <span class="${cls(u.ext.r)}">${u.ext.r>0?'▲':u.ext.r<0?'▼':''} ${sPct(u.ext.r*100)}</span></span></div>`:''}${o?`<div class="det">${symBox(u.s)}</div>`:''}</article>`}).join('')||'<div class="empty">Údaje o americkom trhu sa nepodarilo načítať.</div>';
+  document.querySelectorAll('.sc').forEach(el=>drawSym(el.dataset.s));
   const parts=rows.map(r=>({n:r.name,v:r.val,t:r.target,c:r.color}));if(H.cash||H.cashTarget)parts.push({n:'Hotovosť',v:H.cash||0,t:H.cashTarget||0,c:'#8c95a8'});
   $('alloc').innerHTML=`<div class="bar">${parts.map(p=>`<i style="width:${tot?p.v/tot*100:0}%;background:${p.c}"></i>`).join('')}</div>`+parts.map(p=>{const a=tot?p.v/tot*100:0,d=a-p.t;return `<div class="al"><span class="sw" style="background:${p.c}"></span><span>${esc(p.n)}</span><b>${fmt(a,1)} %</b><span class="t">${p.t?'cieľ '+fmt(p.t,1)+' %':''}</span></div>`}).join('');
   drawChart();
 }
 
-/* ---------- chart ---------- */
-function drawChart(){
-  const svg=$('svg'),box=$('chart'),W=box.clientWidth||320,Hh=box.clientHeight||200;
-  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
-  document.querySelectorAll('#ranges button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===range));
-  if(!C||!C.pts||C.pts.length<2||C.range!==range){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="var(--mute)" font-size="13">${C&&C.range===range?'Na tento deň zatiaľ nie sú dáta':'Načítavam graf…'}</text>`;$('rchg').textContent='';$('ax0').textContent=$('ax1').textContent='';return}
-  let pts=C.pts.slice();
-  // 1D: keep the live total as the last point so the chart ends where the big number is
-  if(range==='1d'&&D){const {tot}=calc();if(pts.length)pts[pts.length-1]=[pts.at(-1)[0],tot]}
-  const base=C.base??pts[0][1],vals=pts.map(p=>p[1]).concat([base]);
-  const mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.08||1,lo=mn-pad,hi=mx+pad;
+/* ---------- charts ---------- */
+const RL={'1d':'Dnes','5d':'Za 5 dní','1mo':'Za mesiac','6mo':'Za 6 mesiacov','1y':'Za rok','5y':'Za 5 rokov'};
+const RB=[['1d','1D'],['5d','5D'],['1mo','1M'],['6mo','6M'],['1y','1R'],['5y','5R']];
+let gid=0;
+function lineChart(root,pts,base,rng,fv,msg){
+  const box=root.querySelector('.chart'),svg=box.querySelector('svg'),tip=box.querySelector('.tip'),info=root.querySelector('.rchg'),ax=root.querySelectorAll('.ax span');
+  const W=box.clientWidth||320,Hh=box.clientHeight||200;svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  if(!pts||pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="var(--mute)" font-size="13">${msg||'Načítavam graf…'}</text>`;info.textContent='';ax.forEach(a=>a.textContent='');box.onpointermove=box.onpointerdown=null;return}
+  base=base??pts[0][1];const vals=pts.map(p=>p[1]).concat([base]);
+  const mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.08||Math.abs(mx)*.001||1,lo=mn-pad,hi=mx+pad;
   const T=18,B=6,x=i=>i/(pts.length-1)*W,y=v=>T+(hi-v)/(hi-lo)*(Hh-T-B);
-  const last=pts.at(-1)[1],chg=last-base,col=chg>=0?'var(--up)':'var(--down)',colHex=chg>=0?'#22c55e':'#ff5c5c';
+  const last=pts.at(-1)[1],chg=last-base,col=chg>=0?'var(--up)':'var(--down)',colHex=chg>=0?'#22c55e':'#ff5c5c',g='g'+(++gid);
   const line=pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
-  svg.innerHTML=`<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${colHex}" stop-opacity=".28"/><stop offset="1" stop-color="${colHex}" stop-opacity="0"/></linearGradient></defs>
+  svg.innerHTML=`<defs><linearGradient id="${g}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${colHex}" stop-opacity=".28"/><stop offset="1" stop-color="${colHex}" stop-opacity="0"/></linearGradient></defs>
     <line x1="0" x2="${W}" y1="${y(base)}" y2="${y(base)}" stroke="var(--mute)" stroke-opacity=".45" stroke-dasharray="3 4"/>
-    <path d="${line}L${W} ${Hh}L0 ${Hh}Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
-    <line id="cx" y1="${T-4}" y2="${Hh}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/><circle id="cd" r="4.5" fill="${col}" stroke="var(--card)" stroke-width="2" visibility="hidden"/>`;
-  const lbl={'1d':'Dnes','5d':'Za 5 dní','1mo':'Za mesiac','6mo':'Za 6 mesiacov','1y':'Za rok','5y':'Za 5 rokov'}[range];
-  const setR=(v,t)=>{const c=v-base;$('rchg').innerHTML=(t?`<b>${eur(v)}</b> · `:'')+`${t?'':lbl+': '}<span class="${cls(c)}">${sEur(c)} (${sPct(base?c/base*100:0)})</span>${t?' · '+(range==='1d'?tm(t):range==='5d'?dt(t)+' '+tm(t):dt(t,true)):''}`};
-  setR(last);
-  const fx=t=>range==='1d'?tm(t):range==='5d'?dt(t)+' '+tm(t):dt(t,true);$('ax0').textContent=fx(pts[0][0]);$('ax1').textContent=fx(pts.at(-1)[0]);
-  const tip=$('tip');
+    <path d="${line}L${W} ${Hh}L0 ${Hh}Z" fill="url(#${g})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+    <line class="cx" y1="${T-4}" y2="${Hh}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/><circle class="cd" r="4.5" fill="${col}" stroke="var(--card)" stroke-width="2" visibility="hidden"/>`;
+  const fx=t=>rng==='1d'?tm(t):rng==='5d'?dt(t)+' '+tm(t):dt(t,true);
+  const dv=c=>fv===eur?sEur(c):(c>0?'+':c<0?'−':'')+fv(Math.abs(c));
+  const setR=(v,t)=>{const c=v-base;info.innerHTML=(t?`<b>${fv(v)}</b> · `:RL[rng]+': ')+`<span class="${cls(c)}">${dv(c)} (${sPct(base?c/base*100:0)})</span>${t?' · '+fx(t):''}`};
+  setR(last);ax[0].textContent=fx(pts[0][0]);ax[1].textContent=fx(pts.at(-1)[0]);
+  const cx=svg.querySelector('.cx'),cd=svg.querySelector('.cd');
   const move=ev=>{const r=box.getBoundingClientRect(),px=Math.max(0,Math.min(W,(ev.clientX-r.left)/r.width*W)),i=Math.round(px/W*(pts.length-1)),p=pts[i];
-    const cx=$('cx'),cd=$('cd');cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('visibility','visible');cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(p[1]));cd.setAttribute('visibility','visible');
-    tip.style.display='block';tip.style.left=Math.max(50,Math.min(r.width-50,x(i)/W*r.width))+'px';tip.textContent=eur(p[1]);setR(p[1],p[0])};
-  const leave=()=>{tip.style.display='none';const cx=$('cx'),cd=$('cd');cx&&cx.setAttribute('visibility','hidden');cd&&cd.setAttribute('visibility','hidden');setR(last)};
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('visibility','visible');cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(p[1]));cd.setAttribute('visibility','visible');
+    tip.style.display='block';tip.style.left=Math.max(50,Math.min(r.width-50,x(i)/W*r.width))+'px';tip.textContent=fv(p[1]);setR(p[1],p[0])};
+  const leave=()=>{tip.style.display='none';cx.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden');setR(last)};
   box.onpointermove=move;box.onpointerdown=move;box.onpointerleave=leave;box.onpointerup=ev=>{if(ev.pointerType!=='mouse')leave()};box.onpointercancel=leave;
+}
+function drawChart(){
+  document.querySelectorAll('#ranges button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===range));
+  const ok=C&&C.pts&&C.range===range;let pts=ok?C.pts.slice():null;
+  // 1D: keep the live total as the last point so the chart ends where the big number is
+  if(ok&&range==='1d'&&D&&pts.length){const {tot}=calc();pts[pts.length-1]=[pts.at(-1)[0],tot]}
+  lineChart($('mainChart'),pts,ok?C.base:null,range,eur,ok?'Na tento deň zatiaľ nie sú dáta':null);
+}
+const symBox=sym=>{const r=symR[sym]||'1mo';return `<div class="sc" data-s="${esc(sym)}"><div class="ranges sm" role="group">${RB.map(([k,l])=>`<button type="button" data-sr="${k}" aria-pressed="${k===r}">${l}</button>`).join('')}</div>
+  <div class="chart"><svg></svg><div class="tip"></div></div><div class="ax"><span></span><span></span></div><div class="rchg"></div></div>`};
+function drawSym(sym){
+  const el=[...document.querySelectorAll('.sc')].find(e=>e.dataset.s===sym);if(!el)return;
+  const r=symR[sym]||'1mo',k=sym+'|'+r,c=SC[k],isUs=!/\.(DE|L)$/.test(sym);
+  const fv=isUs?(sym==='EURUSD=X'?v=>fmt(v,4):v=>fmt(v,2)):eur;
+  lineChart(el,c&&c.d.pts,c&&c.d.base,r,fv,c?'Pre toto obdobie nie sú dáta':null);
+  if(!c||Date.now()-c.t>(r==='1d'||r==='5d'?60e3:15*60e3)){if(c&&c.loading)return;SC[k]={...(c||{d:{}}),loading:true,t:c?c.t:0};
+    api('q=sym&s='+encodeURIComponent(sym)+'&r='+r).then(d=>{SC[k]={d,t:Date.now()};drawSym(sym)}).catch(()=>{SC[k]={d:{pts:[]},t:Date.now()};drawSym(sym)})}
 }
 
 /* ---------- events ---------- */
 $('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.r===range)return;range=b.dataset.r;localStorage.setItem('pfRange',range);C=null;drawChart();loadChart()});
-$('list').addEventListener('click',e=>{const r=e.target.closest('.row1');if(!r)return;const s=r.dataset.s;open.has(s)?open.delete(s):open.add(s);localStorage.setItem('pfOpen',JSON.stringify([...open]));render()});
+const onList=e=>{const b=e.target.closest('[data-sr]');if(b){const sym=b.closest('.sc').dataset.s;symR[sym]=b.dataset.sr;localStorage.setItem('pfSymR',JSON.stringify(symR));b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSym(sym);return}
+  const r=e.target.closest('.row1');if(!r)return;const s=r.dataset.s;open.has(s)?open.delete(s):open.add(s);localStorage.setItem('pfOpen',JSON.stringify([...open]));render()};
+$('list').addEventListener('click',onList);$('us').addEventListener('click',onList);
 $('refresh').addEventListener('click',load);
 $('menuBtn').addEventListener('click',e=>{e.stopPropagation();const m=$('menu');m.hidden=!m.hidden;$('menuBtn').setAttribute('aria-expanded',!m.hidden)});
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').hidden=true});
 $('menu').addEventListener('click',async e=>{const a=e.target.closest('button')?.dataset.a;$('menu').hidden=true;
   if(a==='logout'){await api('',{akcia:'odhlasenie'}).catch(()=>{});localStorage.removeItem('pfLast');location.reload()}
   if(a==='edit')openEdit()});
-window.addEventListener('resize',()=>drawChart());
+window.addEventListener('resize',()=>{drawChart();document.querySelectorAll('.sc').forEach(el=>drawSym(el.dataset.s))});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>20e3)load()});
 setInterval(()=>{if(!document.hidden)load()},60e3);
 
