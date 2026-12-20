@@ -53,6 +53,10 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
   const [brandSaved, setBrand] = useState("");
   const [modelSaved, setModel] = useState("");
   const [sort, setSort] = useState<Sort>("new");
+  // at most PAGE cards at once – the whole catalogue (278 photos) made Chrome on phones crash ("Táto stránka sa nedá otvoriť")
+  const PAGE = 24;
+  const [limit, setLimit] = useState(PAGE);
+  useEffect(() => setLimit(PAGE), [period, brandSaved, modelSaved, sort]);
 
   // the filters survive a visit to an analysis and closing the browser (localStorage); restored after hydration
   const [restored, setRestored] = useState(false);
@@ -204,7 +208,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
         </div>
       ) : (
         <div className="grid">
-          {shown.map((r, i) => {
+          {shown.slice(0, limit).map((r, i) => {
             const photos = photosFor(r);
             return (
               <Link
@@ -298,6 +302,13 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
               </div>
             </Link>
           )}
+        </div>
+      )}
+      {shown.length > limit && (
+        <div className="more-row">
+          <button type="button" className="btn ghost" onClick={() => setLimit((n) => n + 48)}>
+            Zobraziť ďalšie ({shown.length - limit})
+          </button>
         </div>
       )}
     </>

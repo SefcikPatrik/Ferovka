@@ -575,3 +575,9 @@ section#analyzy { padding: 72px 24px 40px; }
 .about-report .wrap { max-width: 860px; }
 .about-report h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 12px; }
 .about-report p { color: #4a524d; line-height: 1.65; margin: 0 0 12px; }
+
+/* catalogue "show more" + phones: no backdrop blur (GPU memory; Chrome on Android crashed on the home page) */
+.more-row { display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 860px) {
+  *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
