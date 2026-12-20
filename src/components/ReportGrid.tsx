@@ -215,7 +215,18 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
               >
                 <div className={`rimg${photos.length > 1 ? " collage" : ""}`}>
                   {photos.map((p) => (
-                    <img key={p.src} src={p.src} alt="" loading="lazy" />
+                    <img
+                      key={p.src}
+                      // small 640 px thumbnail (full photos are up to 1280 px / 300 kB – 278 of them crashed Chrome on phones)
+                      src={p.src.replace(/^\/img\//, "/img/t/").replace(/\.(png|webp|jpeg)$/i, ".jpg")}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        const im = e.currentTarget;
+                        if (!im.dataset.full) { im.dataset.full = "1"; im.src = p.src; } // no thumbnail yet → full photo
+                      }}
+                    />
                   ))}
                   <span className="rimg-brand">{r.kind === "comparison" ? "Porovnanie modelov" : r.brand}</span>
                   {isFree(r.slug) || promo ? (

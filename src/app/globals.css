@@ -243,6 +243,8 @@ footer.site p { margin: 0; max-width: 640px; }
 section#analyzy { padding-top: 48px; }
 .rcard { padding: 0; overflow: hidden; animation: fade-up .55s cubic-bezier(.2, .7, .2, 1) both;
   transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s; }
+/* off-screen cards are not rendered (saves memory on phones with 278 cards) */
+.grid > .rcard { content-visibility: auto; contain-intrinsic-size: auto 380px; }
 .rcard:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgb(20 22 26 / .45); }
 .rimg { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #14161A; display: flex; }
 .rimg img { flex: 1; min-width: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .4s; }
