@@ -769,8 +769,7 @@ renderTable();
   const lead = (rows) => {
     const n = onMap(rows).length;
     document.getElementById("fvMapLead").textContent =
-      `Na mape je ${fmt(n)} z ${fmt(rows.length)} inzerátov` + (rows.length > n ? " (ostatné majú v inzeráte len kraj alebo sú zo zahraničia)" : "") +
-      ". Klikni na bodku – uvidíš cenu, férovú cenu a odkaz na inzerát. Filtre pri rebríčku platia aj pre mapu.";
+      `${fmt(n)} z ${fmt(rows.length)} inzerátov. Klikni na bodku a uvidíš cenu.`;
   };
   function draw(rows) {
     pending = rows;
