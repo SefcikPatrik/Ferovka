@@ -69,16 +69,14 @@ export default function LinkForm({ items }: { items: Item[] }) {
 
   return (
     <form id="inzerat" className="oa-start oa-lookup" onSubmit={submit} noValidate>
-      <label htmlFor="link">Alebo vlož odkaz na inzerát – nájdeme ho v našich analýzach</label>
+      <label htmlFor="link">Alebo vlož odkaz na inzerát</label>
       <div className="row">
         <input id="link" name="link" type="url" inputMode="url" autoComplete="off" placeholder="https://auto.bazos.sk/inzerat/…" />
         <button type="submit" className="secondary" data-analytics-action="ad_lookup" disabled={result?.kind === "loading"}>
           {result?.kind === "loading" ? "Hľadám…" : "Nájsť inzerát"}
         </button>
       </div>
-      {result === null && (
-        <p className="hint">Inzeráty z bazoša, autobazar.eu a bazar.sk. Ak ho máme, otvoríme ho priamo v rebríčku analýzy s férovou cenou.</p>
-      )}
+      {result === null && <p className="hint">Bazoš, autobazar.eu alebo bazar.sk.</p>}
       {result?.kind === "invalid" && (
         <p className="notice" role="alert">
           Vlož celý odkaz na inzerát, napríklad https://auto.bazos.sk/inzerat/…
@@ -95,7 +93,7 @@ export default function LinkForm({ items }: { items: Item[] }) {
             ? "Zatiaľ vieme overiť inzeráty z bazoša, autobazar.eu a bazar.sk."
             : result.offline
               ? "Vyhľadanie inzerátu sa teraz nepodarilo."
-              : "Tento inzerát v našich analýzach nie je – môže byť nový (analýzy obnovujeme priebežne), mimo rozsahu analýzy (rok, cena, karoséria) alebo bez roku či kilometrov v texte."}{" "}
+              : "Tento inzerát v analýzach zatiaľ nemáme."}{" "}
           {result.item ? (
             <>
               Porovnaj ho s trhom v analýze <Link href={`/analyza/${result.item.slug}/`}>{result.item.name} →</Link>

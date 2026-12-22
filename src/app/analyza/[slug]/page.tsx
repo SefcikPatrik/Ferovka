@@ -117,9 +117,6 @@ export default async function ReportPage({ params }: Props) {
           <div className="chips">
             <span className="chip-stat">Analýza z {formatDate(r.date)}</span>
             <AccessChip free={free} />
-            {r.ads && <span className="chip-stat">{formatNum(r.ads)} inzerátov</span>}
-            {r.median && <span className="chip-stat">medián {r.median}</span>}
-            {r.r2 && <span className="chip-stat">presnosť modelu {r.r2}</span>}
           </div>
         </div>
         {photos.length > 0 && (
@@ -146,13 +143,8 @@ export default async function ReportPage({ params }: Props) {
       )}
       <section className="about-report" aria-labelledby="about-title">
         <div className="wrap">
-          <h2 id="about-title">Ako sme analyzovali ceny – {r.name}</h2>
-          {r.summary && <p>{r.summary}</p>}
-          <p>
-            Férovú cenu počítame pre každé auto zvlášť podľa roku výroby, nájazdu, motora, prevodovky a karosérie z
-            porovnania so všetkými podobnými inzerátmi na slovenskom trhu. Ponuky výrazne pod férovou cenou prečítame a
-            upozorníme na podozrivé – napríklad stočené kilometre, havarované autá alebo ceny len pri financovaní.
-          </p>
+          <h2 id="about-title">{r.name}: férová cena</h2>
+          <p>Počítame ju podľa roku, nájazdu, motora, prevodovky a karosérie z podobných inzerátov na slovenskom trhu.</p>
           <p>
             <Link href="/#analyzy">Analýzy ďalších modelov →</Link>
           </p>

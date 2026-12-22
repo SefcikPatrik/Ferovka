@@ -123,11 +123,9 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
       <div className="section-head" data-reveal>
         <div>
           <h2>Férové ceny podľa modelu</h2>
-          <p>Každá analýza obsahuje odporúčané ponuky, porovnanie motorov a kompletný rebríček inzerátov.</p>
           {!unlocked && (
             <p className="access-note">
-              <b>Zadarmo vidíš {reports.length} analýz.</b> Ďalších {lockedCount} modelov odomkneš na 30 dní
-              za 5 € – <Link href="/ucet/">{user ? "odomknúť" : "prihlásiť sa a odomknúť"}</Link>.
+              <b>Zadarmo vidíš {reports.length} analýz.</b> Ďalších {lockedCount} za 5 € na 30 dní – <Link href="/ucet/">{user ? "odomknúť" : "prihlásiť sa a odomknúť"}</Link>.
             </p>
           )}
         </div>
@@ -135,7 +133,7 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
 
       <div className="filterbar" data-reveal role="search" aria-label="Filtrovanie analýz">
         <label className="field">
-          <span>Kedy bola spravená</span>
+          <span>Obdobie</span>
           <select data-analytics-filter="period" value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
             <option value="">Kedykoľvek</option>
             <option value="7">Nové – posledných 7 dní</option>
@@ -246,13 +244,6 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                 </div>
                 <div className="rbody">
                   <Freshness date={r.date} now={now} />
-                  {r.history && (
-                    <div className="sub">
-                      {r.history.active_count > 0
-                        ? `${r.history.active_count} ponúk videných ${formatDate(r.history.as_of)} · ${r.history.new_count} novo zachytených`
-                        : "Dostupnosť ponúk čaká na nové overenie"}
-                    </div>
-                  )}
                   <h3>{r.name}</h3>
                   {isFree(r.slug) ? (
                     <>
@@ -275,7 +266,6 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                   ) : (
                     <>
                       <p>{r.blurb || r.summary}</p>
-                      {!promo && !unlocked && <p className="premium-note">Odomkneš ju spolu so všetkými ostatnými na 30 dní za 5 €.</p>}
                     </>
                   )}
                   <span className="go">
@@ -293,11 +283,10 @@ export default function ReportGrid({ reports: all }: { reports: Report[] }) {
                 </span>
                 <h3>Škoda, Volkswagen, Audi, Ford, Renault a ďalšie</h3>
                 <p>
-                  Zaregistruj sa, zaplať 5 € a na 30 dní uvidíš analýzy všetkých {all.length} modelov – odporúčané ponuky,
-                  porovnanie motorov a kompletný rebríček inzerátov.
+                  Všetkých {all.length} analýz na 30 dní za 5 €.
                 </p>
                 <span className="go">
-                  Odomknúť všetky modely za 5 € <span className="arrow">→</span>
+                  Odomknúť <span className="arrow">→</span>
                 </span>
               </div>
             </Link>

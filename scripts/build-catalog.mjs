@@ -21,7 +21,12 @@ const totals = {
 // ("Analýza aktuálnych inzerátov Audi A4 (generácie B8 a B9, od roku 2012).")
 const short = (t) => {
   const m = /^(.*?)\s+(?:na|z) (?:auto\.bazos\.sk|bazoši)/.exec(t ?? "");
-  return m ? `${m[1].replace(/[\s,]+$/, "")}.` : (t ?? "").split(/(?<=\.)\s/)[0];
+  const s = m ? `${m[1].replace(/[\s,]+$/, "")}.` : (t ?? "").split(/(?<=\.)\s/)[0];
+  // the card already shows the name: "Analýza aktuálnych inzerátov Audi A4 (generácie B8 a B9)." → "Generácie B8 a B9."
+  const scope = /^Analýza aktuálnych inzerátov [^(]*\((.+)\)([^()]*)\.$/.exec(s);
+  if (!scope) return s.replace(/^Analýza aktuálnych inzerátov /, "");
+  const u = [scope[1], scope[2].trim()].filter(Boolean).join(", ");
+  return `${u[0].toUpperCase()}${u.slice(1)}.`;
 };
 const reports = all.map((r) =>
   free.has(r.slug)

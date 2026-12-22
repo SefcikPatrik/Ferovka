@@ -581,3 +581,6 @@ section#analyzy { padding: 72px 24px 40px; }
 @media (max-width: 860px) {
   *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 }
+
+.oa-credits > summary { cursor: pointer; }
+.oa-credits[open] > summary { margin-bottom: 8px; }

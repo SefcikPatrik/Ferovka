@@ -20,16 +20,11 @@ export default function LockedReport({ src, title, name }: { src: string; title:
               <LockIcon /> Prémiová analýza
             </span>
             <h2 id="gate-title">
-              Odomkni analýzu {name} a všetky ostatné na {PERIOD} za {PRICE}
+              Odomkni {name} a všetky ostatné analýzy
             </h2>
-            <p>
-              Zadarmo je 15 analýz: Octavia, Golf, Fabia, Passat, Superb a k tomu Kia Ceed SW, Toyota Yaris, Peugeot 3008, Hyundai Tucson, Mercedes-Benz GLC, Nissan Qashqai, Dacia Duster, Seat Leon, VW Tiguan a BMW 3.
-              Ostatné analýzy – odporúčané ponuky, porovnanie motorov a kompletný rebríček inzerátov – sú prémiové.
-            </p>
             <ul className="gate-list">
-              <li>Jednorazová platba {PRICE}, žiadne predplatné – nič sa samo neobnovuje</li>
-              <li>Prístup ku všetkým analýzam na {PERIOD}</li>
-              <li>Analýzy priebežne obnovujeme s aktuálnymi inzerátmi</li>
+              <li>{PRICE} jednorazovo, bez predplatného</li>
+              <li>Všetky analýzy na {PERIOD}</li>
             </ul>
           </div>
           {user === undefined ? (
@@ -62,7 +57,7 @@ export function PayBox({ email }: { email: string }) {
         Zaplatiť {PRICE}
       </button>
       <p className="pay-soon" role="status">
-        Online platbu práve spúšťame. Ak chceš prístup hneď, napíš nám cez formulár nižšie (typ „Iné“) a uveď e-mail{" "}
+        Platbu práve spúšťame. Pre prístup hneď nám napíš cez formulár nižšie a uveď e-mail{" "}
         <b>{email}</b>.
       </p>
     </div>

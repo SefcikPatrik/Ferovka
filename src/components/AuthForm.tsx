@@ -67,8 +67,8 @@ export default function AuthForm({ initial = "registracia", onDone }: { initial?
       )}
       <p className="feedback-note">
         {mode === "registracia"
-          ? "Uložíme len tvoj e-mail a zašifrovaný odtlačok hesla – na prihlásenie. Žiadne newslettre. Účet môžeš kedykoľvek zmazať v sekcii Môj účet."
-          : "Zabudnuté heslo? Napíš nám cez formulár na spodku stránky a pomôžeme."}
+          ? "Uložíme len e-mail a odtlačok hesla. Účet môžeš kedykoľvek zmazať."
+          : "Zabudnuté heslo? Napíš nám cez formulár na úvodnej stránke."}
       </p>
     </form>
   );

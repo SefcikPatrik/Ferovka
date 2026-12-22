@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 // Visitors' requests (another model, a sold / outdated ad, wrong data) → api/poziadavka.js → private Vercel Blob store.
 const TYPES = [
-  { value: "model", label: "Pridajte analýzu ďalšieho modelu" },
-  { value: "neaktualne", label: "Inzerát je predaný alebo neaktuálny" },
-  { value: "chyba", label: "Chyba v údajoch (rok, km, cena…)" },
+  { value: "model", label: "Pridať ďalší model" },
+  { value: "neaktualne", label: "Predaný inzerát" },
+  { value: "chyba", label: "Chyba v údajoch" },
   { value: "ine", label: "Iné" },
 ];
 
@@ -58,10 +58,7 @@ export default function FeedbackForm({ context }: { context?: string }) {
         <div className="feedback-card">
           <div className="feedback-intro">
             <h2 id="feedback-title">Napíš nám</h2>
-            <p>
-              Napíš nám, ktorý model máme pridať, alebo ktorý inzerát je už predaný či má zlé údaje. Ak chceš odpoveď, nechaj
-              nám e-mail.
-            </p>
+            <p>Chýba ti model alebo je niekde chyba?</p>
           </div>
           {state.kind === "ok" ? (
             <div className="feedback-done" role="status">
@@ -94,7 +91,7 @@ export default function FeedbackForm({ context }: { context?: string }) {
                 />
               </label>
               <label className="field">
-                <span>E-mail (nepovinné, ak chceš odpoveď)</span>
+                <span>E-mail (nepovinné)</span>
                 <input type="email" name="email" maxLength={200} autoComplete="email" placeholder="meno@example.sk" />
               </label>
               {/* honeypot: hidden from people, bots fill it */}
@@ -109,7 +106,7 @@ export default function FeedbackForm({ context }: { context?: string }) {
                   </p>
                 )}
               </div>
-              <p className="feedback-note">E-mail použijeme len na odpoveď k tejto požiadavke.</p>
+              <p className="feedback-note">E-mail použijeme len na odpoveď.</p>
             </form>
           )}
         </div>

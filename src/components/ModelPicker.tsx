@@ -52,9 +52,6 @@ export default function ModelPicker({ options }: { options: Option[] }) {
           Zobraziť analýzu
         </button>
       </div>
-      <p className="hint">
-        Porovnávame inzeráty z bazos.sk, autobazar.eu a bazar.sk.
-      </p>
     </form>
   );
 }

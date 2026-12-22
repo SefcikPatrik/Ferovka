@@ -1,4 +1,4 @@
-// Build step: puts the current scripts/report-filters.js into every report (<script id="ferovka-filters">), so a change
+// Build step: puts the current scripts/report-filters.js and report-map.js into every report, so a change
 // of the filter bar reaches all reports on the next deploy without re-syncing them from data/reports.
 // Runs only on Vercel (VERCEL=1) or with REFRESH_REPORT_SCRIPTS=1, before lock-reports.mjs.
 import fs from "node:fs";
@@ -7,10 +7,13 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILTERS_JS = fs.readFileSync(path.join(root, "scripts/report-filters.js"), "utf8");
+const MAP_JS = fs.readFileSync(path.join(root, "scripts/report-map.js"), "utf8");
 
 /** The report with its filter script replaced by the current one (reports without it stay as they are). */
-export function refreshScripts(html, js = FILTERS_JS) {
-  return html.replace(/<script id="ferovka-filters">[\s\S]*?<\/script>/, () => `<script id="ferovka-filters">${js}</script>`);
+export function refreshScripts(html, js = FILTERS_JS, map = MAP_JS) {
+  return html
+    .replace(/<script id="ferovka-map">[\s\S]*?<\/script>/, () => `<script id="ferovka-map">${map}</script>`)
+    .replace(/<script id="ferovka-filters">[\s\S]*?<\/script>/, () => `<script id="ferovka-filters">${js}</script>`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
