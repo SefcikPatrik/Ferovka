@@ -6,16 +6,11 @@ import ReportGrid from "@/components/ReportGrid";
 import AccountLink from "@/components/AccountLink";
 import FeedbackForm from "@/components/FeedbackForm";
 import WhenLocked from "@/components/WhenLocked";
-import { FREE_SLUGS, isFree } from "@/lib/access";
-import { allPhotos, getReport, reports, sample as homeSample } from "@/lib/reports";
+import { FREE_SLUGS } from "@/lib/access";
+import { getReport, reports, sample as homeSample } from "@/lib/reports";
 
 export default function Home() {
-  const photos = allPhotos();
-  const options = reports
-    .filter((r) => r.kind !== "comparison")
-    .map((r) => ({ slug: r.slug, name: r.name, free: isFree(r.slug) }))
-    .sort((a, b) => a.name.localeCompare(b.name, "sk"));
-  const items = reports.filter((r) => r.kind !== "comparison").map(({ slug, name, brand, model }) => ({ slug, name, brand, model }));
+  const modelCount = reports.filter((r) => r.kind !== "comparison").length;
   // the hero card shows a real free analysis (numbers of premium models are not in the public catalogue)
   const sample = getReport(homeSample.slug);
   return (
@@ -43,8 +38,8 @@ export default function Home() {
             <p className="eyebrow-plain">Analýzy trhu ojazdených áut</p>
             <h1>Než zavoláš predajcovi, pozri sa na trh.</h1>
             <p className="lede">Férová cena a najlepšie ponuky ojazdených áut z celého slovenského trhu.</p>
-            <ModelPicker options={options} />
-            <LinkForm items={items} />
+            <ModelPicker />
+            <LinkForm />
           </div>
 
           <div className="oa-hero-card">
@@ -88,7 +83,7 @@ export default function Home() {
         </section>
 
         <section id="analyzy" className="wrap">
-          <ReportGrid reports={reports} />
+          <ReportGrid />
         </section>
 
         <section id="ako" className="wrap oa-section">
@@ -97,7 +92,7 @@ export default function Home() {
             <li>
               <span className="n">1</span>
               <span className="t">Vyber model</span>
-              <span className="d">Na výber je {options.length} modelov.</span>
+              <span className="d">Na výber je {modelCount} modelov.</span>
             </li>
             <li>
               <span className="n">2</span>
@@ -160,24 +155,10 @@ export default function Home() {
           <nav aria-label="Právne informácie">
             <Link href="/obchodne-podmienky/">Obchodné podmienky</Link>
             <Link href="/ochrana-osobnych-udajov/">Ochrana osobných údajov</Link>
+            <Link href="/fotografie/">Autori fotografií</Link>
             <a href="#poziadavka">Kontakt</a>
           </nav>
         </div>
-        {photos.length > 0 && (
-          <details className="wrap oa-credits">
-            <summary>Autori fotografií (Wikimedia Commons)</summary>
-            {photos.map((p, i) => (
-              <span key={p.src}>
-                {i > 0 && " · "}
-                {p.name} –{" "}
-                <a href={p.source} target="_blank" rel="noopener">
-                  {p.author}
-                </a>{" "}
-                ({p.license})
-              </span>
-            ))}
-          </details>
-        )}
       </footer>
     </>
   );

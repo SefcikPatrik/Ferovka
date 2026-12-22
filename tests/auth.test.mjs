@@ -62,7 +62,18 @@ test("same-site check", () => {
 const FREE = JSON.parse(fs.readFileSync("src/data/access.json", "utf8")).free;
 const locked = fs.readdirSync("public/reports").find((f) => f.endsWith("-analyza.html") && !FREE.includes(f.replace(/-analyza.html$/, "")));
 
-test("locked report needs active paid access", () => {
+// the promo (access.json allFreeUntil) opens everything, so the lock is tested one day after its end
+const PROMO_END = Date.parse(JSON.parse(fs.readFileSync("src/data/access.json", "utf8")).allFreeUntil ?? 0);
+
+test("during the promo a locked report is open to everyone", { skip: !PROMO_END }, (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: PROMO_END - 1000 });
+  const anon = fakeRes();
+  report({ query: { file: locked }, headers: {} }, anon);
+  assert.equal(anon.statusCode, 200);
+});
+
+test("locked report needs active paid access", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Math.max(Date.now(), PROMO_END + 86_400_000) });
   const anon = fakeRes();
   report({ query: { file: locked }, headers: {} }, anon);
   assert.equal(anon.statusCode, 401);

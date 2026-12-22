@@ -2,12 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { isFree } from "@/lib/access";
 import { hasAccess, useAllFree, useUser } from "@/lib/account";
+import { reports } from "@/lib/reports";
 
-type Option = { slug: string; name: string; free: boolean };
+// from the catalogue in the JS bundle, not a prop: props are written into the HTML once more
+const options = reports
+  .filter((r) => r.kind !== "comparison")
+  .map((r) => ({ slug: r.slug, name: r.name, free: isFree(r.slug) }))
+  .sort((a, b) => a.name.localeCompare(b.name, "sk"));
 
 /** Hero form (in the place of the design's link field): pick a model → its market analysis. */
-export default function ModelPicker({ options }: { options: Option[] }) {
+export default function ModelPicker() {
   const router = useRouter();
   const [slug, setSlug] = useState("");
   const unlocked = hasAccess(useUser());

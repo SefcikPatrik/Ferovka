@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { reports } from "@/lib/reports";
 
 type Item = { slug: string; name: string; brand: string; model: string };
+const items: Item[] = reports.filter((r) => r.kind !== "comparison");
 type Ad = {
   title: string; url: string; price: number; year: number; km: number; engine?: string; trim?: string | null;
   fair?: number; discount?: number; verdict?: string; pick?: string | null; flags?: string[];
@@ -39,7 +41,7 @@ function matchModel(url: string, items: Item[]): Item | undefined {
 
 
 /** "Is my ad in your analyses?" – looks the ad up in the index of every rated ad (api/inzerat.js). */
-export default function LinkForm({ items }: { items: Item[] }) {
+export default function LinkForm() {
   const router = useRouter();
   const [result, setResult] = useState<Result | null>(null);
 

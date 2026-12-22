@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { formatDate, formatNum, photosFor, type Report } from "@/lib/reports";
+import { formatDate, formatNum, photosFor, reports as all } from "@/lib/reports";
 import { isFree } from "@/lib/access";
 import { hasAccess, useAllFree, useUser } from "@/lib/account";
 import { LockIcon } from "@/components/LockedReport";
@@ -39,14 +39,14 @@ function Freshness({ date, now }: { date: string; now: number | null }) {
 }
 
 /** Without paid access only the free analyses are listed; a paying customer sees the whole catalogue. */
-export default function ReportGrid({ reports: all }: { reports: Report[] }) {
+export default function ReportGrid() {
   // "now" only on the client, so the static HTML does not freeze the age at build time
   const [now, setNow] = useState<number | null>(null);
   const user = useUser();
   const unlocked = hasAccess(user);
   const promo = useAllFree(); // all analyses free for now (access.json allFreeUntil)
   useEffect(() => setNow(Date.now()), []);
-  const reports = useMemo(() => (unlocked ? all : all.filter((r) => isFree(r.slug))), [all, unlocked]);
+  const reports = useMemo(() => (unlocked ? all : all.filter((r) => isFree(r.slug))), [unlocked]);
   const lockedCount = all.length - all.filter((r) => isFree(r.slug)).length;
 
   const [period, setPeriod] = useState<Period>("");

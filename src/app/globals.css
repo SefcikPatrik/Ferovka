@@ -445,8 +445,6 @@ section#analyzy { padding: 72px 24px 40px; }
 .oa-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 .oa-footer a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .oa-footer a:hover { color: var(--brand); }
-.oa-credits { padding: 0 24px 40px; font-size: 12px; color: var(--text-2); line-height: 1.6; }
-.oa-credits a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* legal pages */
 .legal { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
@@ -582,5 +580,3 @@ section#analyzy { padding: 72px 24px 40px; }
   *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 }
 
-.oa-credits > summary { cursor: pointer; }
-.oa-credits[open] > summary { margin-bottom: 8px; }

@@ -1,8 +1,10 @@
 // Vercel Function: stores a visitor's request ("pridajte model", "inzerát je predaný", "chyba v údajoch") as a private
-// JSON file in the Vercel Blob store "ferovka-poziadavky" (EU, fra1). No IP address or other tracking data is kept.
+// JSON file in the Vercel Blob store "ferovka-poziadavky" (EU, fra1). No IP address is kept with it
+// (the rate limit keeps a keyed hash for a day, see _limit.js).
 // Read them with: vercel blob list --prefix poziadavky/   and   vercel blob get <pathname>
 import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
+import { HOUR, TOO_MANY, ipOf, limited } from "./_limit.js";
 
 const TYPES = { spustenie: "Chce vedieť o spustení AI analýzy", model: "Analýza ďalšieho modelu", neaktualne: "Neaktuálny / predaný inzerát", chyba: "Chyba v údajoch", ine: "Iné" };
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -40,6 +42,8 @@ export default async function handler(req, res) {
   if (sprava.length < 5) return res.status(400).json({ ok: false, error: "Napíš prosím aspoň pár slov." });
   if (sprava.length > 3000) return res.status(400).json({ ok: false, error: "Správa je príliš dlhá (najviac 3000 znakov)." });
   if (email && !EMAIL.test(email)) return res.status(400).json({ ok: false, error: "E-mail nevyzerá správne." });
+
+  if (await limited([["poziadavka", ipOf(req), 10, HOUR]])) return res.status(429).json({ ok: false, error: TOO_MANY });
 
   const now = new Date();
   const id = `${now.toISOString().replace(/[:.]/g, "-")}-${randomUUID().slice(0, 8)}`;

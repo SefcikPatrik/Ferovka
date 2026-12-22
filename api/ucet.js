@@ -19,6 +19,7 @@ import {
   setSession,
   userPath,
 } from "./_auth.js";
+import { HOUR, MINUTE, TOO_MANY, ipOf, limited } from "./_limit.js";
 
 const WRONG = "Nesprávny e-mail alebo heslo.";
 
@@ -73,6 +74,7 @@ export default async function handler(req, res) {
     if (akcia === "zmazanie") {
       const session = currentUser(req);
       if (!session) return fail(res, 401, "Nie si prihlásený.");
+      if (await limited([["zmazanie", session.email, 10, HOUR]])) return fail(res, 429, TOO_MANY);
       const user = await loadUser(session.email);
       if (user && !(await checkPassword(heslo, user.heslo))) return fail(res, 400, "Nesprávne heslo.");
       if (user) await del(userPath(session.email));
@@ -86,6 +88,7 @@ export default async function handler(req, res) {
     if (akcia === "registracia") {
       if (heslo.length < 8) return fail(res, 400, "Heslo musí mať aspoň 8 znakov.");
       if (heslo.length > 200) return fail(res, 400, "Heslo je príliš dlhé.");
+      if (await limited([["registracia", ipOf(req), 10, HOUR]])) return fail(res, 429, TOO_MANY);
       if (await loadUser(email)) return fail(res, 409, "Tento e-mail je už zaregistrovaný – prihlás sa.");
       const record = { email, heslo: await hashPassword(heslo), registrovany: new Date().toISOString(), platene_do: null };
       try {
@@ -104,6 +107,12 @@ export default async function handler(req, res) {
     }
 
     if (akcia === "prihlasenie") {
+      // per visitor and, against many addresses guessing one password, per account
+      if (await limited([
+        ["prihlasenie", ipOf(req), 30, 15 * MINUTE],
+        ["prihlasenie-ucet-ip", `${email}|${ipOf(req)}`, 10, 15 * MINUTE],
+        ["prihlasenie-ucet", email, 100, HOUR],
+      ])) return fail(res, 429, TOO_MANY);
       const user = await loadUser(email);
       // the hash runs even for an unknown e-mail, so the response time does not reveal which e-mails exist
       const valid = await checkPassword(heslo, user?.heslo ?? "scrypt$AAAAAAAAAAAAAAAAAAAAAA$AAAA");
