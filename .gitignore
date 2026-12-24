@@ -10,3 +10,4 @@ token-vercel*
 *.env
 private/
 src/data/catalog.json
+src/data/prices.json

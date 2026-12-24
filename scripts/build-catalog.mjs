@@ -6,6 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { priceRows } from "./price-rows.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const all = read("src/data/reports.json");
@@ -69,3 +71,18 @@ const sample = { slug: SAMPLE, picks: picksOf(SAMPLE) };
 fs.writeFileSync(path.join(root, "src/data/catalog.json"), JSON.stringify({ totals, reports, sample }, null, 1) + "\n");
 console.log(`catalog: home sample ${SAMPLE} with ${sample.picks.length} offers`);
 console.log(`catalog: ${reports.length} analyses, ${free.size} free with details`);
+
+// Prices by year of manufacture for the text part of an analysis page (the report itself sits in an iframe, so search
+// engines would see almost no content). Premium models only while everything is free (access.json allFreeUntil).
+// Read on the server only (src/lib/prices.ts) – never import it from a client component.
+const access = read("src/data/access.json");
+const promo = Boolean(access.allFreeUntil) && Date.now() < Date.parse(access.allFreeUntil);
+const prices = {};
+for (const r of models) {
+  const file = path.join(root, "public/reports", r.file);
+  if (!(promo || free.has(r.slug)) || !fs.existsSync(file)) continue;
+  const rows = priceRows(fs.readFileSync(file, "utf8"));
+  if (rows.length >= 2) prices[r.slug] = { ads: r.ads, median: r.median, rows };
+}
+fs.writeFileSync(path.join(root, "src/data/prices.json"), JSON.stringify(prices));
+console.log(`prices by year: ${Object.keys(prices).length} models`);

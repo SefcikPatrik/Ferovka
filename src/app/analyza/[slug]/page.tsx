@@ -9,6 +9,8 @@ import LockedReport from "@/components/LockedReport";
 import AccountLink from "@/components/AccountLink";
 import AccessChip from "@/components/AccessChip";
 import { isFree } from "@/lib/access";
+import { pricesOf } from "@/lib/prices";
+import partners from "@/data/partners.json";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,9 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getReport((await params).slug);
   if (!r) return {};
   const photo = photosFor(r)[0];
-  const title = `${r.name} – férová cena ojazdeného auta a výhodné ponuky`;
+  const p = pricesOf(r.slug);
+  const title = `${r.name}: cena ojazdeného auta podľa roku a výhodné ponuky`;
   const description = shorten(
-    `${r.name} z druhej ruky: férová cena podľa roku, nájazdu a motora${r.ads ? ` z ${formatNum(r.ads)} inzerátov` : ""}, ` +
+    `${r.name} z druhej ruky${p?.median ? ` stojí najčastejšie okolo ${p.median}` : ""}. Férová cena podľa roku, nájazdu a motora` +
+      `${p?.ads ? ` z ${formatNum(p.ads)} inzerátov` : ""}, ` +
       `najvýhodnejšie ponuky a podozrivo lacné autá na slovenskom trhu.`,
   );
   const url = `/analyza/${r.slug}/`;
@@ -48,6 +52,9 @@ export default async function ReportPage({ params }: Props) {
   const src = `/reports/${r.file}`;
   const photos = photosFor(r);
   const free = isFree(r.slug);
+  const prices = pricesOf(r.slug);
+  const siblings = reports.filter((x) => x.kind === "model" && x.brand === r.brand && x.slug !== r.slug).slice(0, 12);
+  const vin = partners.vinReport;
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -143,10 +150,54 @@ export default async function ReportPage({ params }: Props) {
       )}
       <section className="about-report" aria-labelledby="about-title">
         <div className="wrap">
-          <h2 id="about-title">{r.name}: férová cena</h2>
-          <p>Počítame ju podľa roku, nájazdu, motora, prevodovky a karosérie z podobných inzerátov na slovenskom trhu.</p>
+          <h2 id="about-title">{prices ? `Koľko stojí ${r.name} podľa roku výroby` : `${r.name}: férová cena`}</h2>
+          {prices ? (
+            <table className="year-prices">
+              <thead>
+                <tr>
+                  <th scope="col">Rok</th>
+                  <th scope="col">Bežná cena</th>
+                  <th scope="col">Bežný nájazd</th>
+                  <th scope="col">Ponúk</th>
+                </tr>
+              </thead>
+              <tbody>
+                {prices.rows.map((y) => (
+                  <tr key={y.year}>
+                    <th scope="row">{y.year}</th>
+                    <td>{formatNum(y.price)} €</td>
+                    <td>{formatNum(y.km)} km</td>
+                    <td>{y.n}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p>Počítame ju podľa roku, nájazdu, motora, prevodovky a karosérie z podobných inzerátov na slovenskom trhu.</p>
+          )}
+          {prices && <p className="year-note">Stredné hodnoty z inzerátov k {formatDate(r.date)}.</p>}
+          {vin.url && (
+            <p>
+              Pred kúpou over históriu auta podľa VIN:{" "}
+              <a href={vin.url} target="_blank" rel="sponsored noopener" data-analytics-action="partner_vin">
+                {vin.name}
+              </a>{" "}
+              <span className="year-note">(reklamný odkaz, máme z neho províziu)</span>
+            </p>
+          )}
+          {siblings.length > 0 && (
+            <p>
+              Ďalšie modely {r.brand}:{" "}
+              {siblings.map((x, i) => (
+                <span key={x.slug}>
+                  {i > 0 && " · "}
+                  <Link href={`/analyza/${x.slug}/`}>{x.model}</Link>
+                </span>
+              ))}
+            </p>
+          )}
           <p>
-            <Link href="/#analyzy">Analýzy ďalších modelov →</Link>
+            <Link href="/#analyzy">Všetky analýzy →</Link>
           </p>
         </div>
       </section>

@@ -573,6 +573,12 @@ section#analyzy { padding: 72px 24px 40px; }
 .about-report .wrap { max-width: 860px; }
 .about-report h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 12px; }
 .about-report p { color: #4a524d; line-height: 1.65; margin: 0 0 12px; }
+.year-prices { width: 100%; border-collapse: collapse; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+.year-prices th, .year-prices td { text-align: right; padding: 9px 6px; border-bottom: 1px solid rgba(0, 0, 0, .09); font-weight: 400; }
+.year-prices th:first-child { text-align: left; font-weight: 600; }
+.year-prices thead th { color: #4a524d; font-size: .85rem; }
+.year-prices td:nth-child(2) { font-weight: 600; }
+.about-report .year-note { color: #4a524d; font-size: .85rem; }
 
 /* catalogue "show more" + phones: no backdrop blur (GPU memory; Chrome on Android crashed on the home page) */
 .more-row { display: flex; justify-content: center; margin-top: 24px; }
