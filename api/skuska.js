@@ -1,4 +1,6 @@
-// Vercel Function: players and the leaderboard of the study test at /skuskovy-test/ (not linked from the site).
+// Vercel Function: players and leaderboards of the study tests at /skuskovy-test/ and /skuskovy-test-2/ (not linked from the site).
+// Every test has its own players' progress, leaderboard and cookie (makeTest below); ?t=2 selects the second one. Its players
+// log in with the account of the first test: the first login copies name + password hash, the progress starts from zero.
 //   GET  /api/skuska                                   → { user: {meno, hist, best} | null, rebricek: [...] }
 //   POST /api/skuska { akcia: "registracia", meno, heslo, email }   → with e-mail verification on: sends a 6-digit code
 //   POST /api/skuska { akcia: "overenie", meno, kod }               → finishes the registration
@@ -20,17 +22,16 @@ import crypto from "node:crypto";
 import { del, get, list, put } from "@vercel/blob";
 import { checkPassword, hashPassword, jsonBody, readCookie, sameSite } from "./_auth.js";
 
-const COOKIE = "sk_session";
 const MAX_AGE = 60 * 60 * 24 * 180;
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,22}[\p{L}\p{N}._-]$/u;
 const MAX_Q = 400; // the test has 246 questions; anything larger is not a real progress record
-const BOARD = "skuska/rebricek.json";
 const MAIL_ON = () => Boolean(process.env.RESEND_API_KEY);
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const CODE_TTL = 15 * 60 * 1000;
 const REG_PER_IP = Number(process.env.SKUSKA_REG_PER_IP || 1); // registrations per IP address per 24 h
 // offensive names: cannot be registered and are hidden from the leaderboard (checked without diacritics / leetspeak)
 const BLOCK = /n[i!y]+g+[ae3]*r|n[ie]gg|negr(?!on)|kurv|p[i!]c[ou]|p[i!]ca(?!ss)|kokot|j[e3]b[ae]|buz[e3]r|hitl[e3]r|nazi(?!m)|f+u+c+k|sh[i!]t|cunt|whore|retard|d[e3]b[i!]l|mrd(?!en|an)|chuj|pussy|kkt/;
+const normName = (n) => String(n ?? "").normalize("NFC").trim().replace(/\s+/g, " ");
 const fold = (n) => normName(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/[0@]/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/[\s._-]+/g, "");
 const offensive = (n) => BLOCK.test(fold(n));
@@ -40,10 +41,15 @@ function secret() {
   if (!s || s.length < 32) throw new Error("AUTH_SECRET is not set");
   return s;
 }
-const mac = (p) => crypto.createHmac("sha256", secret()).update("skuska|" + p).digest();
-const normName = (n) => String(n ?? "").normalize("NFC").trim().replace(/\s+/g, " ");
+/** One test: root = blob prefix, cookie, domain = HMAC domain, TOTAL_Q = number of questions (all correct = a round is finished),
+ *  regEnv = registrations are closed unless this env variable is "1", accountsFrom = prefix of the test whose accounts may log in. */
+function makeTest({ root, COOKIE, domain, TOTAL_Q, regEnv, accountsFrom = null }) {
+const BOARD = `${root}/rebricek.json`;
+const MARKER = new RegExp(`^${root}/lb2?/([0-9a-f]{40})~(\\d+)~(\\d+)~(\\d+)~(\\d+|x)~(?:k(\\d+)~)?([A-Za-z0-9_-]+)$`);
+const REG_OPEN = () => process.env[regEnv] === "1";
+const mac = (p) => crypto.createHmac("sha256", secret()).update(domain + p).digest();
 const playerId = (n) => crypto.createHash("sha256").update(normName(n).toLowerCase()).digest("hex").slice(0, 40);
-const playerPath = (id) => `skuska/hraci/${id}.json`;
+const playerPath = (id) => `${root}/hraci/${id}.json`;
 
 function sign(id, meno) {
   const p = Buffer.from(JSON.stringify({ i: id, m: meno, x: Math.floor(Date.now() / 1000) + MAX_AGE })).toString("base64url");
@@ -94,10 +100,7 @@ function cleanHist(h) {
   return out;
 }
 const LIVE_MS = 3 * 60e3;
-// new registrations are closed; set SKUSKA_REG_OPEN=1 on Vercel to open them again
-const REG_OPEN = () => process.env.SKUSKA_REG_OPEN === "1";
 const REG_CLOSED_MSG = "Registrácia je uzavretá. Prihlásiť sa môžu len existujúci hráči.";
-const TOTAL_Q = 246; // questions in the test; answering all of them correctly finishes a round
 // mast = questions answered correctly at least once in the current round (shown as "x / 246")
 function score(hist) {
   let mast = 0, ok = 0, all = 0;
@@ -109,7 +112,7 @@ function score(hist) {
   return { mast, ok, all };
 }
 
-const LBP = () => (MAIL_ON() ? "skuska/lb2/" : "skuska/lb/");
+const LBP = () => (MAIL_ON() ? `${root}/lb2/` : `${root}/lb/`);
 const b64 = (s) => Buffer.from(s, "utf8").toString("base64url");
 const unb64 = (s) => Buffer.from(s, "base64url").toString("utf8");
 
@@ -121,7 +124,7 @@ async function readBoard() {
   do {
     const r = await list({ prefix: LBP(), limit: 1000, cursor });
     for (const b of r.blobs) {
-      const m = /^skuska\/lb2?\/([0-9a-f]{40})~(\d+)~(\d+)~(\d+)~(\d+|x)~(?:k(\d+)~)?([A-Za-z0-9_-]+)$/.exec(b.pathname);
+      const m = MARKER.exec(b.pathname);
       if (!m) continue;
       const t = new Date(b.uploadedAt).getTime();
       const old = rows.get(m[1]);
@@ -164,7 +167,7 @@ async function migrate() {
   await del(BOARD).catch(() => {});
 }
 async function board() {
-  await migrate().catch((e) => console.error("skuska migrate", e?.message));
+  await migrate().catch((e) => console.error(`${root} migrate`, e?.message));
   let rows = await readBoard();
   const old = rows.filter((r) => r.kola == null);
   if (old.length) {
@@ -172,15 +175,15 @@ async function board() {
     await Promise.all(old.map(async (r) => {
       const { data: rec } = await load(playerPath(r.id), true);
       await updateBoard(r.id, rec && onBoard(rec) ? row(rec) : null);
-    })).catch((e) => console.error("skuska rewrite", e?.message));
+    })).catch((e) => console.error(`${root} rewrite`, e?.message));
     rows = await readBoard();
   }
   return ranking(rows.filter((r) => r.kola != null));
 }
 const row = (rec) => ({ meno: rec.meno, ...score(rec.hist ?? {}), best: rec.best ?? null, kola: rec.kola ?? 0 });
 const normEmail = (e) => String(e ?? "").trim().toLowerCase();
-const emailPath = (e) => `skuska/emaily/${crypto.createHash("sha256").update(normEmail(e)).digest("hex").slice(0, 40)}.json`;
-const pendingPath = (id) => `skuska/cakajuce/${id}.json`;
+const emailPath = (e) => `${root}/emaily/${crypto.createHash("sha256").update(normEmail(e)).digest("hex").slice(0, 40)}.json`;
+const pendingPath = (id) => `${root}/cakajuce/${id}.json`;
 const newCode = () => String(crypto.randomInt(0, 1000000)).padStart(6, "0");
 const codeHash = (scope, code) => mac(`code|${scope}|${String(code).replace(/\D/g, "")}`).toString("base64url");
 const codeOk = (scope, code, stored) => {
@@ -194,7 +197,7 @@ const ipOf = (req) => String(req.headers["x-forwarded-for"] ?? req.headers["x-re
 /** Rate limit: {over, record()} – record() is called only when the action really happened. */
 async function limiter(kind, key, max, windowMs) {
   const h = crypto.createHash("sha256").update(`${kind}|${key}|${secret().slice(0, 12)}`).digest("hex").slice(0, 32);
-  const prefix = `skuska/limit/${kind}/${h}/`;
+  const prefix = `${root}/limit/${kind}/${h}/`;
   const now = Date.now();
   const { blobs } = await list({ prefix, limit: 500 });
   const recent = blobs.filter((b) => now - Number(b.pathname.slice(prefix.length)) < windowMs);
@@ -206,7 +209,7 @@ async function limiter(kind, key, max, windowMs) {
 /** true = over the limit (max actions per window) for this kind+key; otherwise records the action. */
 async function limited(kind, key, max, windowMs) {
   const h = crypto.createHash("sha256").update(`${kind}|${key}|${secret().slice(0, 12)}`).digest("hex").slice(0, 32);
-  const prefix = `skuska/limit/${kind}/${h}/`;
+  const prefix = `${root}/limit/${kind}/${h}/`;
   const now = Date.now();
   const { blobs } = await list({ prefix, limit: 500 });
   const recent = blobs.filter((b) => now - Number(b.pathname.slice(prefix.length)) < windowMs);
@@ -237,7 +240,7 @@ let cache = null;
 const view = (r) => ({ meno: r.meno, hist: r.hist ?? {}, best: r.best ?? null, kola: r.kola ?? 0, overene: Boolean(r.overene) || !MAIL_ON(), email: r.email ? mask(r.email) : null });
 const onBoard = (r) => !MAIL_ON() || Boolean(r.overene);
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
   try {
@@ -273,8 +276,20 @@ export default async function handler(req, res) {
       if (akcia === "registracia" && offensive(meno)) return fail(res, 400, "Toto meno nie je povolené. Vyber si iné.");
       if (heslo.length < 4 || heslo.length > 200) return fail(res, 400, "Heslo musí mať aspoň 4 znaky.");
       const id = playerId(meno);
-      const { data: rec } = await load(playerPath(id), true);
+      let { data: rec } = await load(playerPath(id), true);
       if (akcia === "prihlasenie") {
+        if (!rec && accountsFrom) {
+          // first login here: the account of the other test, with its own progress from zero
+          const { data: src } = await load(`${accountsFrom}/hraci/${id}.json`, true);
+          if (!src || !(await checkPassword(heslo, src.heslo))) return fail(res, 401, "Nesprávne meno alebo heslo.");
+          rec = { meno: src.meno, heslo: src.heslo, vytvorene: new Date().toISOString(), hist: {}, best: null };
+          if (src.overene) rec.overene = true;
+          await save(playerPath(id), rec);
+          await updateBoard(id, onBoard(rec) ? row(rec) : null);
+          cache = null;
+          setCookie(res, id, rec.meno);
+          return res.status(200).json({ ok: true, user: view(rec) });
+        }
         if (!rec || !(await checkPassword(heslo, rec.heslo))) return fail(res, 401, "Nesprávne meno alebo heslo.");
         setCookie(res, id, rec.meno);
         return res.status(200).json({ ok: true, user: view(rec) });
@@ -424,7 +439,7 @@ export default async function handler(req, res) {
         if (rec) await del(playerPath(id)).catch(() => {});
         if (rec?.email) await del(emailPath(rec.email)).catch(() => {});
         await del(pendingPath(id)).catch(() => {});
-        for (const prefix of ["skuska/lb/", "skuska/lb2/"]) {
+        for (const prefix of [`${root}/lb/`, `${root}/lb2/`]) {
           const stale = (await list({ prefix: `${prefix}${id}~`, limit: 100 })).blobs.map((b) => b.pathname);
           if (stale.length) await del(stale).catch(() => {});
         }
@@ -451,4 +466,14 @@ export default async function handler(req, res) {
     console.error("skuska", e?.message);
     return fail(res, 500, "Server je dočasne nedostupný, skús to o chvíľu.");
   }
+}
+return handler;
+}
+
+const TESTS = {
+  1: makeTest({ root: "skuska", COOKIE: "sk_session", domain: "skuska|", TOTAL_Q: 246, regEnv: "SKUSKA_REG_OPEN" }),
+  2: makeTest({ root: "skuska2", COOKIE: "sk2_session", domain: "skuska2|", TOTAL_Q: 92, regEnv: "SKUSKA2_REG_OPEN", accountsFrom: "skuska" }),
+};
+export default function skuska(req, res) {
+  return (req.query?.t === "2" ? TESTS[2] : TESTS[1])(req, res);
 }
